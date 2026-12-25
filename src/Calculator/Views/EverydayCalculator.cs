@@ -1,0 +1,314 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License.
+
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Automation;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Input;
+
+using CalculatorApp.ViewModel.Common;
+
+namespace CalculatorApp
+{
+    /// <summary>
+    /// Age, discount, BMI, loan, investment and tax calculators.
+    /// Every page is a list of inputs followed by results, so the UI is built in code.
+    /// </summary>
+    public sealed class EverydayCalculator : UserControl
+    {
+        private readonly Dictionary<ViewMode, UIElement> m_pages = new Dictionary<ViewMode, UIElement>();
+        private readonly Dictionary<ViewMode, Control> m_firstInputs = new Dictionary<ViewMode, Control>();
+        private readonly ScrollViewer m_scroller = new ScrollViewer();
+        private ViewMode m_mode = ViewMode.None;
+
+        public EverydayCalculator()
+        {
+            // The top margin keeps the content below the mode header.
+            m_scroller.Margin = new Thickness(0, 48, 0, 0);
+            Content = m_scroller;
+        }
+
+        public void SetMode(ViewMode mode)
+        {
+            if (!m_pages.TryGetValue(mode, out var page))
+            {
+                page = CreatePage(mode);
+                m_pages[mode] = page;
+            }
+            m_mode = mode;
+            m_scroller.Content = page;
+            m_scroller.ChangeView(null, 0, null, true);
+        }
+
+        public void SetDefaultFocus()
+        {
+            if (m_firstInputs.TryGetValue(m_mode, out var input))
+            {
+                input.Focus(FocusState.Programmatic);
+            }
+        }
+
+        private UIElement CreatePage(ViewMode mode)
+        {
+            var inputs = new StackPanel { Spacing = 12 };
+            var results = new StackPanel { Spacing = 8, Margin = new Thickness(0, 24, 0, 0) };
+
+            switch (mode)
+            {
+                case ViewMode.Age: BuildAge(mode, inputs, results); break;
+                case ViewMode.Discount: BuildDiscount(mode, inputs, results); break;
+                case ViewMode.Bmi: BuildBmi(mode, inputs, results); break;
+                case ViewMode.Loan: BuildLoan(mode, inputs, results); break;
+                case ViewMode.Investment: BuildInvestment(mode, inputs, results); break;
+                case ViewMode.Vat: BuildTax(mode, inputs, results); break;
+                default: throw new ArgumentOutOfRangeException(nameof(mode));
+            }
+
+            var panel = new StackPanel { MaxWidth = 480, Margin = new Thickness(16, 8, 16, 24) };
+            panel.Children.Add(inputs);
+            panel.Children.Add(results);
+            return panel;
+        }
+
+        private void BuildAge(ViewMode mode, Panel inputs, Panel results)
+        {
+            var birth = DateInput(inputs, "Everyday_BirthDate", null);
+            var asOf = DateInput(inputs, "Everyday_AsOfDate", DateTimeOffset.Now);
+            m_firstInputs[mode] = birth;
+
+            void Update()
+            {
+                results.Children.Clear();
+                if (birth.Date == null || asOf.Date == null)
+                {
+                    Message(results, "Everyday_EnterValues");
+                    return;
+                }
+
+                DateTime from = birth.Date.Value.Date;
+                DateTime to = asOf.Date.Value.Date;
+                if (from > to)
+                {
+                    Message(results, "Everyday_Invalid");
+                    return;
+                }
+
+                var age = EverydayMath.Difference(from, to);
+                DateTime next = EverydayMath.NextBirthday(from, to);
+                var until = EverydayMath.Difference(to, next);
+                int days = (to - from).Days;
+
+                Result(results, "Everyday_Age", Format("Everyday_YMD", age.Years, age.Months, age.Days));
+                Result(results, "Everyday_NextBirthday",
+                    Format("Everyday_MD", (until.Years * 12) + until.Months, until.Days, (next - to).Days));
+                Result(results, "Everyday_TotalYears", Whole(age.Years));
+                Result(results, "Everyday_TotalMonths", Whole((age.Years * 12) + age.Months));
+                Result(results, "Everyday_TotalWeeks", Whole(days / 7));
+                Result(results, "Everyday_TotalDays", Whole(days));
+                Result(results, "Everyday_TotalHours", Whole(days * 24L));
+                Result(results, "Everyday_TotalMinutes", Whole(days * 1440L));
+            }
+
+            birth.DateChanged += (s, e) => Update();
+            asOf.DateChanged += (s, e) => Update();
+            Update();
+        }
+
+        private void BuildDiscount(ViewMode mode, Panel inputs, Panel results)
+        {
+            var price = NumberInput(inputs, "Everyday_Price");
+            var percent = NumberInput(inputs, "Everyday_DiscountPercent");
+            m_firstInputs[mode] = price;
+
+            Bind(results, new[] { price, percent }, v =>
+            {
+                if (v[1] > 100) return false;
+                double savings = v[0] * v[1] / 100;
+                Result(results, "Everyday_FinalPrice", Money(v[0] - savings));
+                Result(results, "Everyday_Savings", Money(savings));
+                return true;
+            });
+        }
+
+        private void BuildBmi(ViewMode mode, Panel inputs, Panel results)
+        {
+            var weight = NumberInput(inputs, "Everyday_WeightKg");
+            var height = NumberInput(inputs, "Everyday_HeightCm");
+            m_firstInputs[mode] = weight;
+
+            Bind(results, new[] { weight, height }, v =>
+            {
+                if (v[0] <= 0 || v[0] > 700 || v[1] < 50 || v[1] > 280) return false;
+                double bmi = EverydayMath.Bmi(v[0], v[1]);
+                // Classify the value as displayed, so "25.0" is never labelled "Normal".
+                double shown = Math.Round(bmi, 1, MidpointRounding.AwayFromZero);
+                double square = (v[1] / 100) * (v[1] / 100);
+
+                Result(results, "Everyday_Bmi", shown.ToString("N1", CultureInfo.CurrentCulture));
+                Result(results, "Everyday_Category", Text("Everyday_" + EverydayMath.Classify(shown)));
+                Result(results, "Everyday_HealthyWeight", Format("Everyday_KgRange",
+                    (18.5 * square).ToString("N1", CultureInfo.CurrentCulture),
+                    (24.9 * square).ToString("N1", CultureInfo.CurrentCulture)));
+                return true;
+            });
+        }
+
+        private void BuildLoan(ViewMode mode, Panel inputs, Panel results)
+        {
+            var amount = NumberInput(inputs, "Everyday_LoanAmount");
+            var rate = NumberInput(inputs, "Everyday_AnnualRate");
+            var term = NumberInput(inputs, "Everyday_TermMonths");
+            m_firstInputs[mode] = amount;
+
+            Bind(results, new[] { amount, rate, term }, v =>
+            {
+                if (v[0] <= 0 || v[0] > 1e15 || v[1] > 1000 || v[2] < 1 || v[2] > 600 || v[2] != Math.Floor(v[2])) return false;
+                int months = (int)v[2];
+                double payment = EverydayMath.AnnuityPayment(v[0], v[1], months);
+                double diffInterest = EverydayMath.DifferentiatedInterest(v[0], v[1], months);
+
+                Result(results, "Everyday_Annuity", Money(payment));
+                Result(results, "Everyday_AnnuityInterest", Money((payment * months) - v[0]));
+                Result(results, "Everyday_AnnuityTotal", Money(payment * months));
+                Result(results, "Everyday_DiffFirst", Money(EverydayMath.DifferentiatedFirstPayment(v[0], v[1], months)));
+                Result(results, "Everyday_DiffLast", Money(EverydayMath.DifferentiatedLastPayment(v[0], v[1], months)));
+                Result(results, "Everyday_DiffInterest", Money(diffInterest));
+                Result(results, "Everyday_DiffTotal", Money(v[0] + diffInterest));
+                return true;
+            });
+        }
+
+        private void BuildInvestment(ViewMode mode, Panel inputs, Panel results)
+        {
+            var initial = NumberInput(inputs, "Everyday_Initial");
+            var monthly = NumberInput(inputs, "Everyday_Monthly");
+            monthly.Text = "0";
+            var rate = NumberInput(inputs, "Everyday_AnnualRate");
+            var years = NumberInput(inputs, "Everyday_TermYears");
+            Message(inputs, "Everyday_InvestNote");
+            m_firstInputs[mode] = initial;
+
+            Bind(results, new[] { initial, monthly, rate, years }, v =>
+            {
+                if (v[0] > 1e15 || v[1] > 1e15 || v[2] > 100 || v[3] <= 0 || v[3] > 100) return false;
+                int months = (int)Math.Round(v[3] * 12);
+                if (months < 1) return false;
+                double total = EverydayMath.FutureValue(v[0], v[1], v[2], months);
+                double invested = v[0] + (v[1] * months);
+
+                Result(results, "Everyday_FutureValue", Money(total));
+                Result(results, "Everyday_Contributed", Money(invested));
+                Result(results, "Everyday_Earnings", Money(total - invested));
+                return true;
+            });
+        }
+
+        private void BuildTax(ViewMode mode, Panel inputs, Panel results)
+        {
+            var amount = NumberInput(inputs, "Everyday_Amount");
+            var rate = NumberInput(inputs, "Everyday_TaxRate");
+            var kind = new ComboBox { Header = Text("Everyday_TaxMode"), HorizontalAlignment = HorizontalAlignment.Stretch };
+            kind.Items.Add(Text("Everyday_TaxAdd"));
+            kind.Items.Add(Text("Everyday_TaxExtract"));
+            kind.SelectedIndex = 0;
+            inputs.Children.Add(kind);
+            m_firstInputs[mode] = amount;
+
+            var update = Bind(results, new[] { amount, rate }, v =>
+            {
+                if (v[0] > 1e15 || v[1] > 100) return false;
+                bool included = kind.SelectedIndex == 1;
+                double tax = included ? EverydayMath.TaxFromGross(v[0], v[1]) : EverydayMath.TaxFromNet(v[0], v[1]);
+                double net = included ? v[0] - tax : v[0];
+
+                Result(results, "Everyday_Net", Money(net));
+                Result(results, "Everyday_Tax", Money(tax));
+                Result(results, "Everyday_Gross", Money(net + tax));
+                return true;
+            });
+            kind.SelectionChanged += (s, e) => update();
+        }
+
+        // Recalculates on every edit. compute returns false when a value is out of range.
+        private static Action Bind(Panel results, TextBox[] boxes, Func<double[], bool> compute)
+        {
+            void Update()
+            {
+                results.Children.Clear();
+                var values = new double[boxes.Length];
+                for (int i = 0; i < boxes.Length; i++)
+                {
+                    if (!EverydayMath.TryParse(boxes[i].Text, out values[i]))
+                    {
+                        Message(results, string.IsNullOrWhiteSpace(boxes[i].Text) ? "Everyday_EnterValues" : "Everyday_Invalid");
+                        return;
+                    }
+                }
+
+                if (!compute(values))
+                {
+                    Message(results, "Everyday_Invalid");
+                }
+            }
+
+            foreach (var box in boxes)
+            {
+                box.TextChanged += (s, e) => Update();
+            }
+            Update();
+            return Update;
+        }
+
+        private static TextBox NumberInput(Panel panel, string key)
+        {
+            var scope = new InputScope();
+            scope.Names.Add(new InputScopeName(InputScopeNameValue.Number));
+            var box = new TextBox { Header = Text(key), InputScope = scope, MaxLength = 24 };
+            panel.Children.Add(box);
+            return box;
+        }
+
+        private static CalendarDatePicker DateInput(Panel panel, string key, DateTimeOffset? date)
+        {
+            var picker = new CalendarDatePicker
+            {
+                Header = Text(key),
+                // The default range starts only 100 years ago.
+                MinDate = new DateTimeOffset(new DateTime(1900, 1, 1)),
+                MaxDate = DateTimeOffset.Now.AddYears(100),
+                Date = date,
+                HorizontalAlignment = HorizontalAlignment.Stretch
+            };
+            panel.Children.Add(picker);
+            return picker;
+        }
+
+        private static void Result(Panel panel, string labelKey, string value)
+        {
+            string label = Text(labelKey);
+            var text = new TextBlock { Text = value, FontSize = 20, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+            AutomationProperties.SetName(text, label + ": " + value);
+
+            var row = new StackPanel();
+            row.Children.Add(new TextBlock { Text = label, Opacity = 0.7, TextWrapping = TextWrapping.Wrap });
+            row.Children.Add(text);
+            panel.Children.Add(row);
+        }
+
+        private static void Message(Panel panel, string key) =>
+            panel.Children.Add(new TextBlock { Text = Text(key), Opacity = 0.7, TextWrapping = TextWrapping.Wrap });
+
+        private static string Text(string key) => AppResourceProvider.GetInstance().GetResourceString(key);
+
+        private static string Format(string key, params object[] args) =>
+            string.Format(CultureInfo.CurrentCulture, Text(key), args);
+
+        private static string Money(double value) => value.ToString("N2", CultureInfo.CurrentCulture);
+
+        private static string Whole(long value) => value.ToString("N0", CultureInfo.CurrentCulture);
+    }
+}

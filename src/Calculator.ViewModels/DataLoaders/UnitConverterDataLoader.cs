@@ -204,6 +204,43 @@ namespace CalculatorApp.ViewModel.DataLoaders
         private const int Energy_Kilowatthour = 166;
         private const int Data_Nibble = 167;
         private const int Length_Angstrom = 168;
+        private const int Length_Picometer = 169;
+        private const int Length_LightYear = 170;
+        private const int Length_AstronomicalUnit = 171;
+        private const int Length_Parsec = 172;
+        private const int Length_ChineseLi = 173;
+        private const int Length_ChineseZhang = 174;
+        private const int Length_ChineseChi = 175;
+        private const int Length_ChineseCun = 176;
+        private const int Length_ChineseFen = 177;
+        private const int Area_SquareDecimeter = 178;
+        private const int Area_Are = 179;
+        private const int Area_ChineseQing = 180;
+        private const int Area_ChineseMu = 181;
+        private const int Area_ChineseFen = 182;
+        private const int Volume_CubicMillimeter = 183;
+        private const int Volume_CubicDecimeter = 184;
+        private const int Volume_Hectoliter = 185;
+        private const int Volume_BarrelOil = 186;
+        private const int Volume_BarrelUSLiquid = 187;
+        private const int Volume_BarrelUK = 188;
+        private const int Weight_Microgram = 189;
+        private const int Weight_Grain = 190;
+        private const int Weight_Centner = 191;
+        private const int Weight_ChineseDan = 192;
+        private const int Weight_ChineseJin = 193;
+        private const int Weight_ChineseLiang = 194;
+        private const int Weight_ChineseQian = 195;
+        private const int Weight_IndianMaund = 196;
+        private const int Weight_IndianSeer = 197;
+        private const int Weight_IndianTola = 198;
+        private const int Weight_IndianMasha = 199;
+        private const int Weight_IndianRatti = 200;
+        private const int Speed_KilometersPerSecond = 201;
+        private const int Speed_SpeedOfLight = 202;
+        private const int Time_Picosecond = 203;
+        private const int Temperature_Rankine = 204;
+        private const int Temperature_Reaumur = 205;
 
         #endregion
 
@@ -251,14 +288,14 @@ namespace CalculatorApp.ViewModel.DataLoaders
             string Loc(string key) => resProvider.GetResourceString(key);
 
             // Build units per category
-            var unitsByCategory = new Dictionary<int, List<(UnitWrapper unit, int order)>>();
+            var unitsByCategory = new Dictionary<int, List<(UnitWrapper unit, double order)>>();
 
-            void AddUnit(ViewMode mode, int id, string nameKey, string abbrKey, int order,
+            void AddUnit(ViewMode mode, int id, string nameKey, string abbrKey, double order,
                 bool isSource = false, bool isTarget = false, bool isWhimsical = false)
             {
                 int catId = NavCategoryStates.Serialize(mode);
                 if (!unitsByCategory.ContainsKey(catId))
-                    unitsByCategory[catId] = new List<(UnitWrapper, int)>();
+                    unitsByCategory[catId] = new List<(UnitWrapper, double)>();
 
                 unitsByCategory[catId].Add((new UnitWrapper
                 {
@@ -291,6 +328,11 @@ namespace CalculatorApp.ViewModel.DataLoaders
             {
                 AddUnit(ViewMode.Area, Area_Pyeong, "UnitName_Pyeong", "UnitAbbreviation_Pyeong", 15);
             }
+            AddUnit(ViewMode.Area, Area_SquareDecimeter, "UnitName_SquareDecimeter", "UnitAbbreviation_SquareDecimeter", 2.5);
+            AddUnit(ViewMode.Area, Area_Are, "UnitName_Are", "UnitAbbreviation_Are", 3.5);
+            AddUnit(ViewMode.Area, Area_ChineseQing, "UnitName_AreaChineseQing", "UnitAbbreviation_AreaChineseQing", 10.1);
+            AddUnit(ViewMode.Area, Area_ChineseMu, "UnitName_AreaChineseMu", "UnitAbbreviation_AreaChineseMu", 10.2);
+            AddUnit(ViewMode.Area, Area_ChineseFen, "UnitName_AreaChineseFen", "UnitAbbreviation_AreaChineseFen", 10.3);
 
             // ---- Data ----
             AddUnit(ViewMode.Data, Data_Bit, "UnitName_Bit", "UnitAbbreviation_Bit", 1);
@@ -361,6 +403,15 @@ namespace CalculatorApp.ViewModel.DataLoaders
             AddUnit(ViewMode.Length, Length_Paperclip, "UnitName_Paperclip", "UnitAbbreviation_Paperclip", 13, false, false, true);
             AddUnit(ViewMode.Length, Length_Hand, "UnitName_Hand", "UnitAbbreviation_Hand", 14, false, false, true);
             AddUnit(ViewMode.Length, Length_JumboJet, "UnitName_JumboJet", "UnitAbbreviation_JumboJet", 15, false, false, true);
+            AddUnit(ViewMode.Length, Length_Picometer, "UnitName_Picometer", "UnitAbbreviation_Picometer", 1.5);
+            AddUnit(ViewMode.Length, Length_LightYear, "UnitName_LightYear", "UnitAbbreviation_LightYear", 12.1);
+            AddUnit(ViewMode.Length, Length_AstronomicalUnit, "UnitName_AstronomicalUnit", "UnitAbbreviation_AstronomicalUnit", 12.2);
+            AddUnit(ViewMode.Length, Length_Parsec, "UnitName_Parsec", "UnitAbbreviation_Parsec", 12.3);
+            AddUnit(ViewMode.Length, Length_ChineseLi, "UnitName_LengthChineseLi", "UnitAbbreviation_LengthChineseLi", 12.4);
+            AddUnit(ViewMode.Length, Length_ChineseZhang, "UnitName_LengthChineseZhang", "UnitAbbreviation_LengthChineseZhang", 12.5);
+            AddUnit(ViewMode.Length, Length_ChineseChi, "UnitName_LengthChineseChi", "UnitAbbreviation_LengthChineseChi", 12.6);
+            AddUnit(ViewMode.Length, Length_ChineseCun, "UnitName_LengthChineseCun", "UnitAbbreviation_LengthChineseCun", 12.7);
+            AddUnit(ViewMode.Length, Length_ChineseFen, "UnitName_LengthChineseFen", "UnitAbbreviation_LengthChineseFen", 12.8);
 
             // ---- Power ----
             AddUnit(ViewMode.Power, Power_BritishThermalUnitPerMinute, "UnitName_BTUPerMinute", "UnitAbbreviation_BTUPerMinute", 5);
@@ -376,6 +427,8 @@ namespace CalculatorApp.ViewModel.DataLoaders
             AddUnit(ViewMode.Temperature, Temperature_DegreesCelsius, "UnitName_DegreesCelsius", "UnitAbbreviation_DegreesCelsius", 1, useFahrenheit, !useFahrenheit);
             AddUnit(ViewMode.Temperature, Temperature_DegreesFahrenheit, "UnitName_DegreesFahrenheit", "UnitAbbreviation_DegreesFahrenheit", 2, !useFahrenheit, useFahrenheit);
             AddUnit(ViewMode.Temperature, Temperature_Kelvin, "UnitName_Kelvin", "UnitAbbreviation_Kelvin", 3);
+            AddUnit(ViewMode.Temperature, Temperature_Rankine, "UnitName_DegreesRankine", "UnitAbbreviation_DegreesRankine", 4);
+            AddUnit(ViewMode.Temperature, Temperature_Reaumur, "UnitName_DegreesReaumur", "UnitAbbreviation_DegreesReaumur", 5);
 
             // ---- Time ----
             AddUnit(ViewMode.Time, Time_Day, "UnitName_Day", "UnitAbbreviation_Day", 6);
@@ -386,6 +439,7 @@ namespace CalculatorApp.ViewModel.DataLoaders
             AddUnit(ViewMode.Time, Time_Second, "UnitName_Second", "UnitAbbreviation_Second", 3);
             AddUnit(ViewMode.Time, Time_Week, "UnitName_Week", "UnitAbbreviation_Week", 7);
             AddUnit(ViewMode.Time, Time_Year, "UnitName_Year", "UnitAbbreviation_Year", 8);
+            AddUnit(ViewMode.Time, Time_Picosecond, "UnitName_Picosecond", "UnitAbbreviation_Picosecond", 0.5);
 
             // ---- Speed ----
             AddUnit(ViewMode.Speed, Speed_CentimetersPerSecond, "UnitName_CentimetersPerSecond", "UnitAbbreviation_CentimetersPerSecond", 1);
@@ -398,6 +452,8 @@ namespace CalculatorApp.ViewModel.DataLoaders
             AddUnit(ViewMode.Speed, Speed_Turtle, "UnitName_Turtle", "UnitAbbreviation_Turtle", 8, false, false, true);
             AddUnit(ViewMode.Speed, Speed_Horse, "UnitName_Horse", "UnitAbbreviation_Horse", 9, false, false, true);
             AddUnit(ViewMode.Speed, Speed_Jet, "UnitName_Jet", "UnitAbbreviation_Jet", 10, false, false, true);
+            AddUnit(ViewMode.Speed, Speed_KilometersPerSecond, "UnitName_KilometersPerSecond", "UnitAbbreviation_KilometersPerSecond", 2.5);
+            AddUnit(ViewMode.Speed, Speed_SpeedOfLight, "UnitName_SpeedOfLight", "UnitAbbreviation_SpeedOfLight", 7.5);
 
             // ---- Volume ----
             AddUnit(ViewMode.Volume, Volume_CubicCentimeter, "UnitName_CubicCentimeter", "UnitAbbreviation_CubicCentimeter", 2);
@@ -423,6 +479,12 @@ namespace CalculatorApp.ViewModel.DataLoaders
             AddUnit(ViewMode.Volume, Volume_CoffeeCup, "UnitName_CoffeeCup", "UnitAbbreviation_CoffeeCup", 22, false, false, true);
             AddUnit(ViewMode.Volume, Volume_Bathtub, "UnitName_Bathtub", "UnitAbbreviation_Bathtub", 23, false, false, true);
             AddUnit(ViewMode.Volume, Volume_SwimmingPool, "UnitName_SwimmingPool", "UnitAbbreviation_SwimmingPool", 24, false, false, true);
+            AddUnit(ViewMode.Volume, Volume_CubicMillimeter, "UnitName_CubicMillimeter", "UnitAbbreviation_CubicMillimeter", 0.5);
+            AddUnit(ViewMode.Volume, Volume_CubicDecimeter, "UnitName_CubicDecimeter", "UnitAbbreviation_CubicDecimeter", 3.5);
+            AddUnit(ViewMode.Volume, Volume_Hectoliter, "UnitName_Hectoliter", "UnitAbbreviation_Hectoliter", 3.7);
+            AddUnit(ViewMode.Volume, Volume_BarrelOil, "UnitName_BarrelOil", "UnitAbbreviation_BarrelOil", 20.1);
+            AddUnit(ViewMode.Volume, Volume_BarrelUSLiquid, "UnitName_BarrelUSLiquid", "UnitAbbreviation_BarrelUSLiquid", 20.2);
+            AddUnit(ViewMode.Volume, Volume_BarrelUK, "UnitName_BarrelUK", "UnitAbbreviation_BarrelUK", 20.3);
 
             // ---- Weight ----
             AddUnit(ViewMode.Weight, Weight_Carat, "UnitName_Carat", "UnitAbbreviation_Carat", 1);
@@ -443,6 +505,18 @@ namespace CalculatorApp.ViewModel.DataLoaders
             AddUnit(ViewMode.Weight, Weight_SoccerBall, "UnitName_SoccerBall", "UnitAbbreviation_SoccerBall", 16, false, false, true);
             AddUnit(ViewMode.Weight, Weight_Elephant, "UnitName_Elephant", "UnitAbbreviation_Elephant", 17, false, false, true);
             AddUnit(ViewMode.Weight, Weight_Whale, "UnitName_Whale", "UnitAbbreviation_Whale", 18, false, false, true);
+            AddUnit(ViewMode.Weight, Weight_Microgram, "UnitName_Microgram", "UnitAbbreviation_Microgram", 1.5);
+            AddUnit(ViewMode.Weight, Weight_Grain, "UnitName_Grain", "UnitAbbreviation_Grain", 1.7);
+            AddUnit(ViewMode.Weight, Weight_Centner, "UnitName_Centner", "UnitAbbreviation_Centner", 8.5);
+            AddUnit(ViewMode.Weight, Weight_ChineseDan, "UnitName_WeightChineseDan", "UnitAbbreviation_WeightChineseDan", 14.1);
+            AddUnit(ViewMode.Weight, Weight_ChineseJin, "UnitName_WeightChineseJin", "UnitAbbreviation_WeightChineseJin", 14.2);
+            AddUnit(ViewMode.Weight, Weight_ChineseLiang, "UnitName_WeightChineseLiang", "UnitAbbreviation_WeightChineseLiang", 14.3);
+            AddUnit(ViewMode.Weight, Weight_ChineseQian, "UnitName_WeightChineseQian", "UnitAbbreviation_WeightChineseQian", 14.4);
+            AddUnit(ViewMode.Weight, Weight_IndianMaund, "UnitName_IndianMaund", "UnitAbbreviation_IndianMaund", 14.5);
+            AddUnit(ViewMode.Weight, Weight_IndianSeer, "UnitName_IndianSeer", "UnitAbbreviation_IndianSeer", 14.6);
+            AddUnit(ViewMode.Weight, Weight_IndianTola, "UnitName_IndianTola", "UnitAbbreviation_IndianTola", 14.7);
+            AddUnit(ViewMode.Weight, Weight_IndianMasha, "UnitName_IndianMasha", "UnitAbbreviation_IndianMasha", 14.8);
+            AddUnit(ViewMode.Weight, Weight_IndianRatti, "UnitName_IndianRatti", "UnitAbbreviation_IndianRatti", 14.9);
 
             // ---- Pressure ----
             AddUnit(ViewMode.Pressure, Pressure_Atmosphere, "UnitName_Atmosphere", "UnitAbbreviation_Atmosphere", 1, true, false);
@@ -477,6 +551,11 @@ namespace CalculatorApp.ViewModel.DataLoaders
             {
                 [ViewMode.Area] = new Dictionary<int, double>
                 {
+                    { Area_SquareDecimeter, 0.01 },
+                    { Area_Are, 100 },
+                    { Area_ChineseQing, 200000.0 / 3 },
+                    { Area_ChineseMu, 2000.0 / 3 },
+                    { Area_ChineseFen, 200.0 / 3 },
                     { Area_Acre, 4046.8564224 },
                     { Area_SquareMeter, 1 },
                     { Area_SquareFoot, 0.09290304 },
@@ -550,6 +629,15 @@ namespace CalculatorApp.ViewModel.DataLoaders
                 },
                 [ViewMode.Length] = new Dictionary<int, double>
                 {
+                    { Length_Picometer, 0.000000000001 },
+                    { Length_LightYear, 9460730472580800 },
+                    { Length_AstronomicalUnit, 149597870700 },
+                    { Length_Parsec, 30856775814913673 },
+                    { Length_ChineseLi, 500 },
+                    { Length_ChineseZhang, 10.0 / 3 },
+                    { Length_ChineseChi, 1.0 / 3 },
+                    { Length_ChineseCun, 1.0 / 30 },
+                    { Length_ChineseFen, 1.0 / 300 },
                     { Length_Inch, 0.0254 },
                     { Length_Foot, 0.3048 },
                     { Length_Yard, 0.9144 },
@@ -579,6 +667,7 @@ namespace CalculatorApp.ViewModel.DataLoaders
                 },
                 [ViewMode.Time] = new Dictionary<int, double>
                 {
+                    { Time_Picosecond, 0.000000000001 },
                     { Time_Day, 86400 },
                     { Time_Second, 1 },
                     { Time_Week, 604800 },
@@ -590,6 +679,12 @@ namespace CalculatorApp.ViewModel.DataLoaders
                 },
                 [ViewMode.Volume] = new Dictionary<int, double>
                 {
+                    { Volume_CubicMillimeter, 0.001 },
+                    { Volume_CubicDecimeter, 1000 },
+                    { Volume_Hectoliter, 100000 },
+                    { Volume_BarrelOil, 158987.294928 },
+                    { Volume_BarrelUSLiquid, 119240.471196 },
+                    { Volume_BarrelUK, 163659.24 },
                     { Volume_CupUS, 236.588237 },
                     { Volume_PintUS, 473.176473 },
                     { Volume_PintUK, 568.26125 },
@@ -616,6 +711,18 @@ namespace CalculatorApp.ViewModel.DataLoaders
                 },
                 [ViewMode.Weight] = new Dictionary<int, double>
                 {
+                    { Weight_Microgram, 0.000000001 },
+                    { Weight_Grain, 0.00006479891 },
+                    { Weight_Centner, 100 },
+                    { Weight_ChineseDan, 50 },
+                    { Weight_ChineseJin, 0.5 },
+                    { Weight_ChineseLiang, 0.05 },
+                    { Weight_ChineseQian, 0.005 },
+                    { Weight_IndianMaund, 37.32417216 },
+                    { Weight_IndianSeer, 0.933104304 },
+                    { Weight_IndianTola, 0.0116638038 },
+                    { Weight_IndianMasha, 0.00097198365 },
+                    { Weight_IndianRatti, 0.00012149795625 },
                     { Weight_Kilogram, 1 },
                     { Weight_Hectogram, 0.1 },
                     { Weight_Decagram, 0.01 },
@@ -637,6 +744,8 @@ namespace CalculatorApp.ViewModel.DataLoaders
                 },
                 [ViewMode.Speed] = new Dictionary<int, double>
                 {
+                    { Speed_KilometersPerSecond, 100000 },
+                    { Speed_SpeedOfLight, 29979245800 },
                     { Speed_CentimetersPerSecond, 1 },
                     { Speed_FeetPerSecond, 30.48 },
                     { Speed_KilometersPerHour, 27.777777777777777777778 },
@@ -665,28 +774,28 @@ namespace CalculatorApp.ViewModel.DataLoaders
                 },
             };
 
-            // Build explicit conversion data (Temperature)
-            var explicitConversions = new Dictionary<int, Dictionary<int, (double ratio, double offset, bool offsetFirst)>>
+            // Build explicit conversion data (Temperature).
+            // Each scale is defined relative to Celsius: value = celsius * scale + zero.
+            var temperatureScales = new Dictionary<int, (double scale, double zero)>
             {
-                [Temperature_DegreesCelsius] = new Dictionary<int, (double, double, bool)>
-                {
-                    { Temperature_DegreesCelsius, (1, 0, false) },
-                    { Temperature_DegreesFahrenheit, (1.8, 32, false) },
-                    { Temperature_Kelvin, (1, 273.15, false) },
-                },
-                [Temperature_DegreesFahrenheit] = new Dictionary<int, (double, double, bool)>
-                {
-                    { Temperature_DegreesCelsius, (0.55555555555555555555555555555556, -32, true) },
-                    { Temperature_DegreesFahrenheit, (1, 0, false) },
-                    { Temperature_Kelvin, (0.55555555555555555555555555555556, 459.67, true) },
-                },
-                [Temperature_Kelvin] = new Dictionary<int, (double, double, bool)>
-                {
-                    { Temperature_DegreesCelsius, (1, -273.15, true) },
-                    { Temperature_DegreesFahrenheit, (1.8, -459.67, false) },
-                    { Temperature_Kelvin, (1, 0, false) },
-                },
+                { Temperature_DegreesCelsius, (1, 0) },
+                { Temperature_DegreesFahrenheit, (1.8, 32) },
+                { Temperature_Kelvin, (1, 273.15) },
+                { Temperature_Rankine, (1.8, 491.67) },
+                { Temperature_Reaumur, (0.8, 0) },
             };
+            var explicitConversions = new Dictionary<int, Dictionary<int, (double ratio, double offset, bool offsetFirst)>>();
+            foreach (var from in temperatureScales)
+            {
+                var targets = new Dictionary<int, (double, double, bool)>();
+                foreach (var to in temperatureScales)
+                {
+                    double ratio = to.Value.scale / from.Value.scale;
+                    // result = (value - from.zero) * ratio + to.zero
+                    targets[to.Key] = (ratio, to.Value.zero - from.Value.zero * ratio, false);
+                }
+                explicitConversions[from.Key] = targets;
+            }
 
             // Build unit lookup by ID
             var allUnitsById = new Dictionary<int, UnitWrapper>();

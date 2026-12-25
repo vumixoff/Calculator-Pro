@@ -190,6 +190,7 @@
     <Compile Include="Views\GraphingCalculator\KeyGraphFeaturesPanel.xaml.cs">
       <DependentUpon>KeyGraphFeaturesPanel.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\EverydayCalculator.cs" />
     <Compile Include="Views\HistoryList.xaml.cs">
       <DependentUpon>HistoryList.xaml</DependentUpon>
     </Compile>

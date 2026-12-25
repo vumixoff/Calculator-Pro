@@ -36,14 +36,21 @@ namespace CalculatorApp.ViewModel.Common
         Pressure = 14,
         Angle = 15,
         Currency = 16,
-        Graphing = 17
+        Graphing = 17,
+        Age = 18,
+        Discount = 19,
+        Bmi = 20,
+        Loan = 21,
+        Investment = 22,
+        Vat = 23
     }
 
     public enum CategoryGroupType
     {
         None = -1,
         Calculator = 0,
-        Converter = 1
+        Converter = 1,
+        Everyday = 2
     }
 
     internal struct NavCategoryInitializer
@@ -130,6 +137,11 @@ namespace CalculatorApp.ViewModel.Common
         public static bool IsConverterViewMode(ViewMode mode)
         {
             return IsModeInCategoryGroup(mode, CategoryGroupType.Converter);
+        }
+
+        public static bool IsEverydayViewMode(ViewMode mode)
+        {
+            return IsModeInCategoryGroup(mode, CategoryGroupType.Everyday);
         }
 
         private static bool IsModeInCategoryGroup(ViewMode mode, CategoryGroupType type)
@@ -238,6 +250,12 @@ namespace CalculatorApp.ViewModel.Common
         private const int AngleId = 15;
         private const int CurrencyId = 16;
         private const int GraphingId = 17;
+        private const int AgeId = 18;
+        private const int DiscountId = 19;
+        private const int BmiId = 20;
+        private const int LoanId = 21;
+        private const int InvestmentId = 22;
+        private const int VatId = 23;
         // ^^^ THESE CONSTANTS SHOULD NEVER CHANGE ^^^
 
         private static string _currentUserId;
@@ -262,6 +280,12 @@ namespace CalculatorApp.ViewModel.Common
             new NavCategoryInitializer { ViewMode = ViewMode.Data, SerializationId = DataId, FriendlyName = "Data", NameResourceKey = "CategoryName_Data", Glyph = "\uF20F", GroupType = CategoryGroupType.Converter, VirtualKey = MyVirtualKey.None, AccessKey = null, SupportsNegative = PositiveOnly },
             new NavCategoryInitializer { ViewMode = ViewMode.Pressure, SerializationId = PressureId, FriendlyName = "Pressure", NameResourceKey = "CategoryName_Pressure", Glyph = "\uEC4A", GroupType = CategoryGroupType.Converter, VirtualKey = MyVirtualKey.None, AccessKey = null, SupportsNegative = PositiveOnly },
             new NavCategoryInitializer { ViewMode = ViewMode.Angle, SerializationId = AngleId, FriendlyName = "Angle", NameResourceKey = "CategoryName_Angle", Glyph = "\uF515", GroupType = CategoryGroupType.Converter, VirtualKey = MyVirtualKey.None, AccessKey = null, SupportsNegative = SupportsNegative },
+            new NavCategoryInitializer { ViewMode = ViewMode.Age, SerializationId = AgeId, FriendlyName = "Age", NameResourceKey = "AgeMode", Glyph = "\uE787", GroupType = CategoryGroupType.Everyday, VirtualKey = MyVirtualKey.None, AccessKey = "XA", SupportsNegative = PositiveOnly },
+            new NavCategoryInitializer { ViewMode = ViewMode.Discount, SerializationId = DiscountId, FriendlyName = "Discount", NameResourceKey = "DiscountMode", Glyph = "\uE8EF", GroupType = CategoryGroupType.Everyday, VirtualKey = MyVirtualKey.None, AccessKey = "XD", SupportsNegative = PositiveOnly },
+            new NavCategoryInitializer { ViewMode = ViewMode.Bmi, SerializationId = BmiId, FriendlyName = "Bmi", NameResourceKey = "BmiMode", Glyph = "\uF4C1", GroupType = CategoryGroupType.Everyday, VirtualKey = MyVirtualKey.None, AccessKey = "XB", SupportsNegative = PositiveOnly },
+            new NavCategoryInitializer { ViewMode = ViewMode.Loan, SerializationId = LoanId, FriendlyName = "Loan", NameResourceKey = "LoanMode", Glyph = "\uEB0D", GroupType = CategoryGroupType.Everyday, VirtualKey = MyVirtualKey.None, AccessKey = "XL", SupportsNegative = PositiveOnly },
+            new NavCategoryInitializer { ViewMode = ViewMode.Investment, SerializationId = InvestmentId, FriendlyName = "Investment", NameResourceKey = "InvestmentMode", Glyph = "\uEB0D", GroupType = CategoryGroupType.Everyday, VirtualKey = MyVirtualKey.None, AccessKey = "XI", SupportsNegative = PositiveOnly },
+            new NavCategoryInitializer { ViewMode = ViewMode.Vat, SerializationId = VatId, FriendlyName = "Vat", NameResourceKey = "VatMode", Glyph = "\uE8EF", GroupType = CategoryGroupType.Everyday, VirtualKey = MyVirtualKey.None, AccessKey = "XV", SupportsNegative = PositiveOnly },
         };
 
         public static void SetCurrentUser(string userId)
@@ -274,6 +298,7 @@ namespace CalculatorApp.ViewModel.Common
             var menuOptions = new List<NavCategoryGroup>();
             menuOptions.Add(CreateCalculatorCategoryGroup());
             menuOptions.Add(CreateConverterCategoryGroup());
+            menuOptions.Add(CreateEverydayCategoryGroup());
             return menuOptions;
         }
 
@@ -296,6 +321,17 @@ namespace CalculatorApp.ViewModel.Common
                 HeaderResourceKey = "ConverterModeTextCaps",
                 ModeResourceKey = "ConverterModeText",
                 AutomationResourceKey = "ConverterModePluralText"
+            });
+        }
+
+        public static NavCategoryGroup CreateEverydayCategoryGroup()
+        {
+            return new NavCategoryGroup(new NavCategoryGroupInitializer
+            {
+                Type = CategoryGroupType.Everyday,
+                HeaderResourceKey = "EverydayModeTextCaps",
+                ModeResourceKey = "EverydayModeText",
+                AutomationResourceKey = "EverydayModePluralText"
             });
         }
 

@@ -126,6 +126,10 @@ namespace CalculatorApp
             {
                 m_converter.SetDefaultFocus();
             }
+            if (m_everyday != null && m_everyday.Visibility == Visibility.Visible)
+            {
+                m_everyday.SetDefaultFocus();
+            }
         }
 
         public void SetHeaderAutomationName()
@@ -137,6 +141,10 @@ namespace CalculatorApp
             if (NavCategory.IsDateCalculatorViewMode(mode))
             {
                 name = resProvider.GetResourceString("HeaderAutomationName_Date");
+            }
+            else if (NavCategory.IsEverydayViewMode(mode))
+            {
+                name = ViewModel.CategoryName;
             }
             else
             {
@@ -323,6 +331,18 @@ namespace CalculatorApp
                                 m_converter.AnimateConverter();
                             }
                         }
+                        else if (NavCategory.IsEverydayViewMode(newValue))
+                        {
+                            if (ViewModel.CalculatorViewModel != null)
+                            {
+                                ViewModel.CalculatorViewModel.HistoryVM.AreHistoryShortcutsEnabled = false;
+                            }
+
+                            EnsureEverydayCalculator();
+                            m_everyday.SetMode(newValue);
+                            // Global calculator shortcuts would swallow typing in the text boxes.
+                            KeyboardShortcutManager.DisableShortcuts(true);
+                        }
                         break;
                 }
 
@@ -381,7 +401,7 @@ namespace CalculatorApp
                 return;
             }
 
-            if (ViewModel.Mode != ViewMode.Graphing)
+            if (ViewModel.Mode != ViewMode.Graphing && !NavCategory.IsEverydayViewMode(ViewModel.Mode))
             {
                 KeyboardShortcutManager.HonorShortcuts(true);
             }
@@ -486,6 +506,13 @@ namespace CalculatorApp
                 m_converter.Visibility = BooleanToVisibilityConverter.Convert(isConverterViewMode);
                 m_converter.IsEnabled = isConverterViewMode;
             }
+
+            if (m_everyday != null)
+            {
+                var isEverydayViewMode = NavCategory.IsEverydayViewMode(mode);
+                m_everyday.Visibility = BooleanToVisibilityConverter.Convert(isEverydayViewMode);
+                m_everyday.IsEnabled = isEverydayViewMode;
+            }
         }
 
         private void UpdateViewState()
@@ -520,7 +547,7 @@ namespace CalculatorApp
 
         private void OnPageLoaded(object sender, RoutedEventArgs args)
         {
-            if (m_converter == null && m_calculator == null && m_dateCalculator == null && m_graphingCalculator == null)
+            if (m_converter == null && m_calculator == null && m_dateCalculator == null && m_graphingCalculator == null && m_everyday == null)
             {
                 // We have just launched into our default mode (standard calc) so ensure calc is loaded
                 EnsureCalculator();
@@ -658,6 +685,21 @@ namespace CalculatorApp
             }
         }
 
+        private void EnsureEverydayCalculator()
+        {
+            if (m_everyday == null)
+            {
+                m_everyday = new EverydayCalculator { Name = "everydayCalculator" };
+                EverydayHolder.Child = m_everyday;
+            }
+
+            if (m_calculator != null)
+            {
+                m_calculator.CloseHistoryFlyout();
+                m_calculator.CloseMemoryFlyout();
+            }
+        }
+
         private void AnnounceCategoryName()
         {
             string categoryName = AutomationProperties.GetName(Header);
@@ -702,6 +744,7 @@ namespace CalculatorApp
         private GraphingCalculator m_graphingCalculator;
         private UnitConverter m_converter;
         private DateCalculator m_dateCalculator;
+        private EverydayCalculator m_everyday;
         private readonly AccessibilitySettings m_accessibilitySettings;
     }
 }

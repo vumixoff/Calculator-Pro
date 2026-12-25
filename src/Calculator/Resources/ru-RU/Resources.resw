@@ -4198,4 +4198,412 @@
     <value>Не удалось восстановить этот моментальный снимок.</value>
     <comment>The error message to notify user that restoring from snapshot has failed.</comment>
   </data>
+  <data name="EverydayModeText" xml:space="preserve">
+    <value>Расчёты</value>
+  </data>
+  <data name="EverydayModeTextCaps" xml:space="preserve">
+    <value>Расчёты</value>
+  </data>
+  <data name="EverydayModePluralText" xml:space="preserve">
+    <value>Расчёты</value>
+  </data>
+  <data name="AgeModeText" xml:space="preserve">
+    <value>Калькулятор возраста</value>
+  </data>
+  <data name="DiscountModeText" xml:space="preserve">
+    <value>Скидки</value>
+  </data>
+  <data name="BmiModeText" xml:space="preserve">
+    <value>ИМТ</value>
+  </data>
+  <data name="LoanModeText" xml:space="preserve">
+    <value>Кредит и ипотека</value>
+  </data>
+  <data name="InvestmentModeText" xml:space="preserve">
+    <value>Инвестиции</value>
+  </data>
+  <data name="VatModeText" xml:space="preserve">
+    <value>НДС / налоги</value>
+  </data>
+  <data name="Everyday_BirthDate" xml:space="preserve">
+    <value>Дата рождения</value>
+  </data>
+  <data name="Everyday_AsOfDate" xml:space="preserve">
+    <value>Возраст на дату</value>
+  </data>
+  <data name="Everyday_Price" xml:space="preserve">
+    <value>Цена</value>
+  </data>
+  <data name="Everyday_DiscountPercent" xml:space="preserve">
+    <value>Скидка, %</value>
+  </data>
+  <data name="Everyday_WeightKg" xml:space="preserve">
+    <value>Вес, кг</value>
+  </data>
+  <data name="Everyday_HeightCm" xml:space="preserve">
+    <value>Рост, см</value>
+  </data>
+  <data name="Everyday_LoanAmount" xml:space="preserve">
+    <value>Сумма кредита</value>
+  </data>
+  <data name="Everyday_AnnualRate" xml:space="preserve">
+    <value>Годовая ставка, %</value>
+  </data>
+  <data name="Everyday_TermMonths" xml:space="preserve">
+    <value>Срок, месяцев</value>
+  </data>
+  <data name="Everyday_Initial" xml:space="preserve">
+    <value>Начальная сумма</value>
+  </data>
+  <data name="Everyday_Monthly" xml:space="preserve">
+    <value>Ежемесячное пополнение</value>
+  </data>
+  <data name="Everyday_TermYears" xml:space="preserve">
+    <value>Срок, лет</value>
+  </data>
+  <data name="Everyday_InvestNote" xml:space="preserve">
+    <value>Проценты капитализируются ежемесячно, пополнения вносятся в конце месяца.</value>
+  </data>
+  <data name="Everyday_Amount" xml:space="preserve">
+    <value>Сумма</value>
+  </data>
+  <data name="Everyday_TaxRate" xml:space="preserve">
+    <value>Ставка налога, %</value>
+  </data>
+  <data name="Everyday_TaxMode" xml:space="preserve">
+    <value>Расчёт</value>
+  </data>
+  <data name="Everyday_TaxAdd" xml:space="preserve">
+    <value>Начислить налог на сумму</value>
+  </data>
+  <data name="Everyday_TaxExtract" xml:space="preserve">
+    <value>Выделить налог из суммы</value>
+  </data>
+  <data name="Everyday_EnterValues" xml:space="preserve">
+    <value>Заполните поля, чтобы увидеть результат.</value>
+  </data>
+  <data name="Everyday_Invalid" xml:space="preserve">
+    <value>Проверьте введённые значения.</value>
+  </data>
+  <data name="Everyday_Age" xml:space="preserve">
+    <value>Возраст</value>
+  </data>
+  <data name="Everyday_YMD" xml:space="preserve">
+    <value>{0} г. {1} мес. {2} дн.</value>
+  </data>
+  <data name="Everyday_NextBirthday" xml:space="preserve">
+    <value>До следующего дня рождения</value>
+  </data>
+  <data name="Everyday_MD" xml:space="preserve">
+    <value>{0} мес. {1} дн. (всего дней: {2})</value>
+  </data>
+  <data name="Everyday_TotalYears" xml:space="preserve">
+    <value>Всего лет</value>
+  </data>
+  <data name="Everyday_TotalMonths" xml:space="preserve">
+    <value>Всего месяцев</value>
+  </data>
+  <data name="Everyday_TotalWeeks" xml:space="preserve">
+    <value>Всего недель</value>
+  </data>
+  <data name="Everyday_TotalDays" xml:space="preserve">
+    <value>Всего дней</value>
+  </data>
+  <data name="Everyday_TotalHours" xml:space="preserve">
+    <value>Всего часов</value>
+  </data>
+  <data name="Everyday_TotalMinutes" xml:space="preserve">
+    <value>Всего минут</value>
+  </data>
+  <data name="Everyday_FinalPrice" xml:space="preserve">
+    <value>Цена со скидкой</value>
+  </data>
+  <data name="Everyday_Savings" xml:space="preserve">
+    <value>Экономия</value>
+  </data>
+  <data name="Everyday_Bmi" xml:space="preserve">
+    <value>Индекс массы тела</value>
+  </data>
+  <data name="Everyday_Category" xml:space="preserve">
+    <value>Категория</value>
+  </data>
+  <data name="Everyday_HealthyWeight" xml:space="preserve">
+    <value>Нормальный вес для этого роста</value>
+  </data>
+  <data name="Everyday_KgRange" xml:space="preserve">
+    <value>{0} – {1} кг</value>
+  </data>
+  <data name="Everyday_Underweight" xml:space="preserve">
+    <value>Недостаток веса</value>
+  </data>
+  <data name="Everyday_Normal" xml:space="preserve">
+    <value>Норма</value>
+  </data>
+  <data name="Everyday_Overweight" xml:space="preserve">
+    <value>Избыток веса</value>
+  </data>
+  <data name="Everyday_Obese" xml:space="preserve">
+    <value>Ожирение</value>
+  </data>
+  <data name="Everyday_Annuity" xml:space="preserve">
+    <value>Аннуитетный: ежемесячный платёж</value>
+  </data>
+  <data name="Everyday_AnnuityInterest" xml:space="preserve">
+    <value>Аннуитетный: переплата</value>
+  </data>
+  <data name="Everyday_AnnuityTotal" xml:space="preserve">
+    <value>Аннуитетный: всего выплат</value>
+  </data>
+  <data name="Everyday_DiffFirst" xml:space="preserve">
+    <value>Дифференцированный: первый платёж</value>
+  </data>
+  <data name="Everyday_DiffLast" xml:space="preserve">
+    <value>Дифференцированный: последний платёж</value>
+  </data>
+  <data name="Everyday_DiffInterest" xml:space="preserve">
+    <value>Дифференцированный: переплата</value>
+  </data>
+  <data name="Everyday_DiffTotal" xml:space="preserve">
+    <value>Дифференцированный: всего выплат</value>
+  </data>
+  <data name="Everyday_FutureValue" xml:space="preserve">
+    <value>Итоговая сумма</value>
+  </data>
+  <data name="Everyday_Contributed" xml:space="preserve">
+    <value>Внесено</value>
+  </data>
+  <data name="Everyday_Earnings" xml:space="preserve">
+    <value>Доход</value>
+  </data>
+  <data name="Everyday_Net" xml:space="preserve">
+    <value>Сумма без налога</value>
+  </data>
+  <data name="Everyday_Tax" xml:space="preserve">
+    <value>Налог</value>
+  </data>
+  <data name="Everyday_Gross" xml:space="preserve">
+    <value>Сумма с налогом</value>
+  </data>
+  <data name="UnitName_Picometer" xml:space="preserve">
+    <value>Пикометры</value>
+  </data>
+  <data name="UnitAbbreviation_Picometer" xml:space="preserve">
+    <value>пм</value>
+  </data>
+  <data name="UnitName_LightYear" xml:space="preserve">
+    <value>Световые годы</value>
+  </data>
+  <data name="UnitAbbreviation_LightYear" xml:space="preserve">
+    <value>св. г.</value>
+  </data>
+  <data name="UnitName_AstronomicalUnit" xml:space="preserve">
+    <value>Астрономические единицы</value>
+  </data>
+  <data name="UnitAbbreviation_AstronomicalUnit" xml:space="preserve">
+    <value>а. е.</value>
+  </data>
+  <data name="UnitName_Parsec" xml:space="preserve">
+    <value>Парсеки</value>
+  </data>
+  <data name="UnitAbbreviation_Parsec" xml:space="preserve">
+    <value>пк</value>
+  </data>
+  <data name="UnitName_LengthChineseLi" xml:space="preserve">
+    <value>Ли (Китай)</value>
+  </data>
+  <data name="UnitAbbreviation_LengthChineseLi" xml:space="preserve">
+    <value>ли</value>
+  </data>
+  <data name="UnitName_LengthChineseZhang" xml:space="preserve">
+    <value>Чжан (Китай)</value>
+  </data>
+  <data name="UnitAbbreviation_LengthChineseZhang" xml:space="preserve">
+    <value>чжан</value>
+  </data>
+  <data name="UnitName_LengthChineseChi" xml:space="preserve">
+    <value>Чи (Китай)</value>
+  </data>
+  <data name="UnitAbbreviation_LengthChineseChi" xml:space="preserve">
+    <value>чи</value>
+  </data>
+  <data name="UnitName_LengthChineseCun" xml:space="preserve">
+    <value>Цунь (Китай)</value>
+  </data>
+  <data name="UnitAbbreviation_LengthChineseCun" xml:space="preserve">
+    <value>цунь</value>
+  </data>
+  <data name="UnitName_LengthChineseFen" xml:space="preserve">
+    <value>Фэнь (Китай)</value>
+  </data>
+  <data name="UnitAbbreviation_LengthChineseFen" xml:space="preserve">
+    <value>фэнь</value>
+  </data>
+  <data name="UnitName_SquareDecimeter" xml:space="preserve">
+    <value>Квадратные дециметры</value>
+  </data>
+  <data name="UnitAbbreviation_SquareDecimeter" xml:space="preserve">
+    <value>дм²</value>
+  </data>
+  <data name="UnitName_Are" xml:space="preserve">
+    <value>Ары (сотки)</value>
+  </data>
+  <data name="UnitAbbreviation_Are" xml:space="preserve">
+    <value>а</value>
+  </data>
+  <data name="UnitName_AreaChineseQing" xml:space="preserve">
+    <value>Цин (Китай)</value>
+  </data>
+  <data name="UnitAbbreviation_AreaChineseQing" xml:space="preserve">
+    <value>цин</value>
+  </data>
+  <data name="UnitName_AreaChineseMu" xml:space="preserve">
+    <value>Му (Китай)</value>
+  </data>
+  <data name="UnitAbbreviation_AreaChineseMu" xml:space="preserve">
+    <value>му</value>
+  </data>
+  <data name="UnitName_AreaChineseFen" xml:space="preserve">
+    <value>Фэнь земельный (Китай)</value>
+  </data>
+  <data name="UnitAbbreviation_AreaChineseFen" xml:space="preserve">
+    <value>фэнь</value>
+  </data>
+  <data name="UnitName_CubicMillimeter" xml:space="preserve">
+    <value>Кубические миллиметры</value>
+  </data>
+  <data name="UnitAbbreviation_CubicMillimeter" xml:space="preserve">
+    <value>мм³</value>
+  </data>
+  <data name="UnitName_CubicDecimeter" xml:space="preserve">
+    <value>Кубические дециметры</value>
+  </data>
+  <data name="UnitAbbreviation_CubicDecimeter" xml:space="preserve">
+    <value>дм³</value>
+  </data>
+  <data name="UnitName_Hectoliter" xml:space="preserve">
+    <value>Гектолитры</value>
+  </data>
+  <data name="UnitAbbreviation_Hectoliter" xml:space="preserve">
+    <value>гл</value>
+  </data>
+  <data name="UnitName_BarrelOil" xml:space="preserve">
+    <value>Баррели (нефтяные)</value>
+  </data>
+  <data name="UnitAbbreviation_BarrelOil" xml:space="preserve">
+    <value>барр.</value>
+  </data>
+  <data name="UnitName_BarrelUSLiquid" xml:space="preserve">
+    <value>Баррели (США жидкостные)</value>
+  </data>
+  <data name="UnitAbbreviation_BarrelUSLiquid" xml:space="preserve">
+    <value>барр. США</value>
+  </data>
+  <data name="UnitName_BarrelUK" xml:space="preserve">
+    <value>Баррели (британские)</value>
+  </data>
+  <data name="UnitAbbreviation_BarrelUK" xml:space="preserve">
+    <value>барр. брит.</value>
+  </data>
+  <data name="UnitName_Microgram" xml:space="preserve">
+    <value>Микрограммы</value>
+  </data>
+  <data name="UnitAbbreviation_Microgram" xml:space="preserve">
+    <value>мкг</value>
+  </data>
+  <data name="UnitName_Grain" xml:space="preserve">
+    <value>Граны</value>
+  </data>
+  <data name="UnitAbbreviation_Grain" xml:space="preserve">
+    <value>гран</value>
+  </data>
+  <data name="UnitName_Centner" xml:space="preserve">
+    <value>Центнеры</value>
+  </data>
+  <data name="UnitAbbreviation_Centner" xml:space="preserve">
+    <value>ц</value>
+  </data>
+  <data name="UnitName_WeightChineseDan" xml:space="preserve">
+    <value>Дань (Китай)</value>
+  </data>
+  <data name="UnitAbbreviation_WeightChineseDan" xml:space="preserve">
+    <value>дань</value>
+  </data>
+  <data name="UnitName_WeightChineseJin" xml:space="preserve">
+    <value>Цзинь (Китай)</value>
+  </data>
+  <data name="UnitAbbreviation_WeightChineseJin" xml:space="preserve">
+    <value>цзинь</value>
+  </data>
+  <data name="UnitName_WeightChineseLiang" xml:space="preserve">
+    <value>Лян (Китай)</value>
+  </data>
+  <data name="UnitAbbreviation_WeightChineseLiang" xml:space="preserve">
+    <value>лян</value>
+  </data>
+  <data name="UnitName_WeightChineseQian" xml:space="preserve">
+    <value>Цянь (Китай)</value>
+  </data>
+  <data name="UnitAbbreviation_WeightChineseQian" xml:space="preserve">
+    <value>цянь</value>
+  </data>
+  <data name="UnitName_IndianMaund" xml:space="preserve">
+    <value>Маунды (Индия)</value>
+  </data>
+  <data name="UnitAbbreviation_IndianMaund" xml:space="preserve">
+    <value>маунд</value>
+  </data>
+  <data name="UnitName_IndianSeer" xml:space="preserve">
+    <value>Сиры (Индия)</value>
+  </data>
+  <data name="UnitAbbreviation_IndianSeer" xml:space="preserve">
+    <value>сир</value>
+  </data>
+  <data name="UnitName_IndianTola" xml:space="preserve">
+    <value>Толы (Индия)</value>
+  </data>
+  <data name="UnitAbbreviation_IndianTola" xml:space="preserve">
+    <value>тола</value>
+  </data>
+  <data name="UnitName_IndianMasha" xml:space="preserve">
+    <value>Маша (Индия)</value>
+  </data>
+  <data name="UnitAbbreviation_IndianMasha" xml:space="preserve">
+    <value>маша</value>
+  </data>
+  <data name="UnitName_IndianRatti" xml:space="preserve">
+    <value>Ратти (Индия)</value>
+  </data>
+  <data name="UnitAbbreviation_IndianRatti" xml:space="preserve">
+    <value>ратти</value>
+  </data>
+  <data name="UnitName_KilometersPerSecond" xml:space="preserve">
+    <value>Километры в секунду</value>
+  </data>
+  <data name="UnitAbbreviation_KilometersPerSecond" xml:space="preserve">
+    <value>км/с</value>
+  </data>
+  <data name="UnitName_SpeedOfLight" xml:space="preserve">
+    <value>Скорость света</value>
+  </data>
+  <data name="UnitAbbreviation_SpeedOfLight" xml:space="preserve">
+    <value>c</value>
+  </data>
+  <data name="UnitName_Picosecond" xml:space="preserve">
+    <value>Пикосекунды</value>
+  </data>
+  <data name="UnitAbbreviation_Picosecond" xml:space="preserve">
+    <value>пс</value>
+  </data>
+  <data name="UnitName_DegreesRankine" xml:space="preserve">
+    <value>Ранкин</value>
+  </data>
+  <data name="UnitAbbreviation_DegreesRankine" xml:space="preserve">
+    <value>°R</value>
+  </data>
+  <data name="UnitName_DegreesReaumur" xml:space="preserve">
+    <value>Реомюр</value>
+  </data>
+  <data name="UnitAbbreviation_DegreesReaumur" xml:space="preserve">
+    <value>°Ré</value>
+  </data>
 </root>

@@ -93,7 +93,7 @@ namespace Calculator.Tests
         {
             var menuOptions = NavCategoryStates.CreateMenuOptions();
 
-            Assert.AreEqual(2, menuOptions.Count);
+            Assert.AreEqual(3, menuOptions.Count);
 
             var calculatorGroup = (NavCategoryGroup)menuOptions[0];
             Assert.AreEqual(CategoryGroupType.Calculator, calculatorGroup.GroupType);

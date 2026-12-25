@@ -142,6 +142,9 @@
                     <Border x:Name="GraphingCalcHolder">
                         <!-- PLACEHOLDER!!!! This is where the graphing calculator goes when it is delay loaded -->
                     </Border>
+                    <Border x:Name="EverydayHolder">
+                        <!-- PLACEHOLDER!!!! This is where the everyday calculators go when delay loaded -->
+                    </Border>
                     <Border x:Name="ConverterHolder">
                         <!-- PLACEHOLDER!!!! This is where the converter goes when it is delay loaded -->
                     </Border>
