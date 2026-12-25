@@ -1,0 +1,48 @@
+; Installs the signed MSIX bundle: trusts the signing certificate, then registers the package for the current user.
+#define AppName "Calculator Pro"
+#define AppVersion "1.0"
+
+[Setup]
+AppId={{7C1F4B0E-52B7-4E0B-9A3E-2D9B7C6E1A44}
+AppName={#AppName}
+AppVersion={#AppVersion}
+AppPublisher=vumixoff
+DefaultDirName={autopf}\CalculatorPro
+DisableDirPage=yes
+DisableProgramGroupPage=yes
+PrivilegesRequired=admin
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+MinVersion=10.0.19041
+LicenseFile=..\..\LICENSE
+OutputDir=..\..\dist
+OutputBaseFilename=CalculatorPro-1.0-x64-Setup
+UninstallDisplayName={#AppName}
+
+[Files]
+Source: "..\..\dist\payload\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
+
+[UninstallRun]
+Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\uninstall.ps1"""; Flags: runhidden; RunOnceId: "RemoveCalculatorPro"
+
+[Code]
+function RunScript(Name: String; AsUser: Boolean): Boolean;
+var
+  Code: Integer;
+  Params: String;
+begin
+  Params := '-NoProfile -ExecutionPolicy Bypass -File "' + ExpandConstant('{app}\') + Name + '"';
+  if AsUser then
+    Result := ExecAsOriginalUser('powershell.exe', Params, '', SW_HIDE, ewWaitUntilTerminated, Code)
+  else
+    Result := Exec('powershell.exe', Params, '', SW_HIDE, ewWaitUntilTerminated, Code);
+  Result := Result and (Code = 0);
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then
+    if not (RunScript('trust.ps1', False) and RunScript('install.ps1', True)) then
+      SuppressibleMsgBox('Calculator Pro was not installed: Windows rejected the certificate or the package.',
+        mbCriticalError, MB_OK, IDOK);
+end;
