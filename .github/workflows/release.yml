@@ -70,6 +70,14 @@ jobs:
         $process = Get-Process | Where-Object { $_.Path -like "$($app.InstallLocation)*" }
         if (-not $process) { Write-Host '::error::The app did not stay running after launch'; exit 1 }
         Write-Host '::notice::The app launched and stayed running'
+
+        # Second run: every framework and the app are already present.
+        $process | Stop-Process -Force
+        Remove-Item "$env:PUBLIC\CalculatorPro-*.log" -ErrorAction SilentlyContinue
+        Start-Process (Get-Item dist\*.exe).FullName -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
+        $reason = (Get-Content "$env:PUBLIC\CalculatorPro-*.log" -ErrorAction SilentlyContinue) -join ' '
+        if ($reason -or -not (Get-AppxPackage -Name Vumixoff.CalculatorPro)) { Write-Host "::error::Reinstall failed: $reason"; exit 1 }
+        Write-Host '::notice::Reinstall over an existing copy succeeded'
     - name: Publish release v1.0
       shell: pwsh
       env:

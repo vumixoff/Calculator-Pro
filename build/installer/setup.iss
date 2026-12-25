@@ -41,11 +41,15 @@ end;
 
 function ReadLog(Name: String): String;
 var
-  Text: AnsiString;
+  Lines: TArrayOfString;
+  I: Integer;
 begin
   Result := '';
-  if LoadStringFromFile(ExpandConstant('{%PUBLIC}\CalculatorPro-') + Name + '.log', Text) then
-    Result := #13#10#13#10 + Copy(String(Text), 1, 1500);
+  // LoadStringsFromFile understands the UTF-8 BOM, so localized Windows messages stay readable.
+  if LoadStringsFromFile(ExpandConstant('{%PUBLIC}\CalculatorPro-') + Name + '.log', Lines) then
+    for I := 0 to GetArrayLength(Lines) - 1 do
+      if Length(Result) < 1500 then
+        Result := Result + #13#10 + Lines[I];
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);

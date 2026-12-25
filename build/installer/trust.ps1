@@ -4,6 +4,6 @@ try {
 }
 catch {
     # Setup shows this text to the user. Separate files: the two scripts may run as different users.
-    $_.Exception.Message | Set-Content "$env:PUBLIC\CalculatorPro-trust.log" -Encoding Default
+    $_.Exception.Message | Set-Content "$env:PUBLIC\CalculatorPro-trust.log" -Encoding UTF8
     exit 1
 }
