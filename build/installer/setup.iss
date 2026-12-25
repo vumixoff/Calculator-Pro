@@ -39,10 +39,24 @@ begin
   Result := Result and (Code = 0);
 end;
 
+function ReadLog(Name: String): String;
+var
+  Text: AnsiString;
+begin
+  Result := '';
+  if LoadStringFromFile(ExpandConstant('{%PUBLIC}\CalculatorPro-') + Name + '.log', Text) then
+    Result := #13#10#13#10 + Copy(String(Text), 1, 1500);
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then
-    if not (RunScript('trust.ps1', False) and RunScript('install.ps1', True)) then
-      SuppressibleMsgBox('Calculator Pro was not installed: Windows rejected the certificate or the package.',
+  begin
+    if not RunScript('trust.ps1', False) then
+      SuppressibleMsgBox('Calculator Pro was not installed: the certificate was not added.' + ReadLog('trust'),
+        mbCriticalError, MB_OK, IDOK)
+    else if not RunScript('install.ps1', True) then
+      SuppressibleMsgBox('Calculator Pro was not installed: Windows rejected the package.' + ReadLog('install'),
         mbCriticalError, MB_OK, IDOK);
+  end;
 end;

@@ -53,11 +53,34 @@ jobs:
       with:
         name: CalculatorPro-Setup
         path: dist/*.exe
+    - name: Test install and launch
+      shell: powershell
+      run: |
+        # Run the real installer, then report through annotations.
+        Start-Process (Get-Item dist\*.exe).FullName -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
+        $app = Get-AppxPackage -Name Vumixoff.CalculatorPro
+        if (-not $app) {
+          $reason = (Get-Content "$env:PUBLIC\CalculatorPro-*.log" -ErrorAction SilentlyContinue) -join ' '
+          Write-Host "::error::Install failed: $reason"
+          exit 1
+        }
+        Write-Host "::notice::Installed $($app.PackageFullName)"
+        Start-Process "shell:AppsFolder\$($app.PackageFamilyName)!App"
+        Start-Sleep -Seconds 20
+        $process = Get-Process | Where-Object { $_.Path -like "$($app.InstallLocation)*" }
+        if (-not $process) { Write-Host '::error::The app did not stay running after launch'; exit 1 }
+        Write-Host '::notice::The app launched and stayed running'
     - name: Publish release v1.0
       shell: pwsh
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
-        gh release create v1.0 (Get-Item dist\*.exe).FullName --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA `
+        gh release view v1.0 --repo $env:GITHUB_REPOSITORY *> $null
+        if ($LASTEXITCODE -eq 0) {
+          gh release upload v1.0 (Get-Item dist\*.exe).FullName --clobber --repo $env:GITHUB_REPOSITORY
+        }
+        else {
+          gh release create v1.0 (Get-Item dist\*.exe).FullName --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA `
           --title 'Calculator Pro 1.0' `
           --notes 'x64 installer. Unofficial build based on the MIT-licensed Windows Calculator. Signed with a self-signed certificate, which Setup adds to Trusted People.'
+        }
