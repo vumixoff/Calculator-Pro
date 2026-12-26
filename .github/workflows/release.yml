@@ -87,11 +87,6 @@ jobs:
         $reason = (Get-Content "$env:PUBLIC\CalculatorPro-*.log" -ErrorAction SilentlyContinue) -join ' '
         if ($reason -or -not (Get-AppxPackage -Name Vumixoff.CalculatorPro)) { Write-Host "::error::Reinstall failed: $reason"; exit 1 }
         Write-Host '::notice::Reinstall over an existing copy succeeded'
-    - name: Screenshots
-      shell: powershell
-      env:
-        GH_TOKEN: ${{ github.token }}
-      run: ./build/installer/Capture-Screens.ps1
     - name: Publish release v1.2
       if: ${{ contains(github.event.head_commit.message, '[release]') }}
       shell: pwsh
