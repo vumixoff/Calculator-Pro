@@ -46,16 +46,15 @@ function Fill($values) {
     Start-Sleep 1
 }
 
-Size 420 700; Shot '01-standard-narrow'
-Size 1400 850; Shot '02-standard-wide'
-Size 500 750
-if (Go 'Bmi') { Fill @('10', '32', '138'); Shot '03-bmi-narrow'; Size 1400 850; Shot '04-bmi-wide'; Size 700 500; Shot '05-bmi-small'; Size 500 750; Shot '06-bmi-back' }
-if (Go 'Loan') { Fill @('100000', '12', '12'); Size 1200 800; Shot '07-loan-wide' }
-if (Go 'Age') { Shot '08-age' }
-if (Go 'Numeral') { Fill @('255'); Shot '09-numeral' }
-if (Go 'Fuel') { Fill @('500', '8', '60'); Size 500 750; Shot '10-fuel' }
+Size 500 750; Shot '01-standard'
 $toggle = Find 'TogglePaneButton'
-$toggle.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 2; Shot '11-menu'
+$toggle.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 1
+$settings = Find 'SettingsItem'
+$settings.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select(); Start-Sleep 3
+Shot '02-settings'
+$update = Find 'UpdateButton'
+if ($update) { $update.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 8; Shot '03-update' }
+else { Write-Host '::warning::no update button' }
 
 Push-Location $shots
 git init -q

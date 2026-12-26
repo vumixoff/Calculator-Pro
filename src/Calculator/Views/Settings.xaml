@@ -160,6 +160,24 @@
                     </toolkit:SettingsExpander.Items>
                 </toolkit:SettingsExpander>
 
+                <toolkit:SettingsCard x:Name="UpdateCard"
+                                      Header="{utils:ResourceString Name=UpdateHeader}">
+                    <toolkit:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE895;"/>
+                    </toolkit:SettingsCard.HeaderIcon>
+                    <Button x:Name="UpdateButton"
+                            AutomationProperties.AutomationId="UpdateButton"
+                            Click="UpdateButton_Click"
+                            Content="{utils:ResourceString Name=UpdateCheck}"/>
+                </toolkit:SettingsCard>
+
+                <HyperlinkButton x:Name="ForkLink"
+                                 Margin="-12,4,0,0"
+                                 FontSize="{StaticResource BodyFontSize}"
+                                 Content="{utils:ResourceString Name=ForkLink}"
+                                 NavigateUri="https://github.com/vumixoff/Calculator-Pro"
+                                 ToolTipService.ToolTip="https://github.com/vumixoff/Calculator-Pro"/>
+
                 <HyperlinkButton x:Name="FeedbackButton"
                                  MinWidth="120"
                                  Margin="-12,4,0,0"

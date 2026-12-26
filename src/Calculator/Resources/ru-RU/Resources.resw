@@ -4705,4 +4705,28 @@
   <data name="Everyday_CostPerKm" xml:space="preserve">
     <value>Стоимость 1 км</value>
   </data>
+  <data name="UpdateHeader" xml:space="preserve">
+    <value>Обновления</value>
+  </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Проверяю…</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Доступна новая версия:</value>
+  </data>
+  <data name="UpdateDownload" xml:space="preserve">
+    <value>Скачать</value>
+  </data>
+  <data name="UpdateNone" xml:space="preserve">
+    <value>У вас последняя версия.</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Не удалось проверить обновления. Проверьте подключение к интернету.</value>
+  </data>
+  <data name="ForkLink" xml:space="preserve">
+    <value>Calculator Pro на GitHub</value>
+  </data>
 </root>

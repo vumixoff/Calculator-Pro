@@ -5277,4 +5277,28 @@
   <data name="Everyday_CostPerKm" xml:space="preserve">
     <value>Cost per km</value>
   </data>
+  <data name="UpdateHeader" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>New version available:</value>
+  </data>
+  <data name="UpdateDownload" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="UpdateNone" xml:space="preserve">
+    <value>You have the latest version.</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Could not check for updates. Check the internet connection.</value>
+  </data>
+  <data name="ForkLink" xml:space="preserve">
+    <value>Calculator Pro on GitHub</value>
+  </data>
 </root>

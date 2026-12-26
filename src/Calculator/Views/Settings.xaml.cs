@@ -7,12 +7,14 @@ using System.Diagnostics;
 using System.Linq;
 
 using Windows.ApplicationModel;
+using Windows.Data.Json;
 using Windows.System;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Automation.Peers;
 using Windows.UI.Xaml.Automation.Provider;
 using Windows.UI.Xaml.Controls;
+using Windows.Web.Http;
 
 // The User Control item template is documented at https://go.microsoft.com/fwlink/?LinkId=234236
 
@@ -90,6 +92,66 @@ namespace CalculatorApp
             AppThemeExpander.IsExpanded = false;
 
             SystemNavigationManager.GetForCurrentView().BackRequested -= System_BackRequested;
+        }
+
+        private const string LatestReleaseApi = "https://api.github.com/repos/vumixoff/Calculator-Pro/releases/latest";
+
+        // Set once a newer release is found; the button then downloads it.
+        private Uri m_updateUri;
+
+        private async void UpdateButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (m_updateUri != null)
+            {
+                // A packaged app cannot run an .exe, so the browser downloads the installer.
+                _ = Launcher.LaunchUriAsync(m_updateUri);
+                return;
+            }
+
+            var resources = AppResourceProvider.GetInstance();
+            UpdateButton.IsEnabled = false;
+            UpdateCard.Description = resources.GetResourceString("UpdateChecking");
+            try
+            {
+                using (var client = new HttpClient())
+                {
+                    // GitHub rejects requests without a user agent.
+                    client.DefaultRequestHeaders.UserAgent.TryParseAdd("CalculatorPro");
+                    var release = JsonObject.Parse(await client.GetStringAsync(new Uri(LatestReleaseApi)));
+                    string tag = release.GetNamedString("tag_name");
+                    PackageVersion installed = Package.Current.Id.Version;
+
+                    if (ReleaseVersion.IsNewer(tag, installed.Major, installed.Minor, installed.Build))
+                    {
+                        // The release page lists the installer; it is also the fallback if no asset is found.
+                        string url = release.GetNamedString("html_url");
+                        foreach (var item in release.GetNamedArray("assets"))
+                        {
+                            var asset = item.GetObject();
+                            if (asset.GetNamedString("name").EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+                            {
+                                url = asset.GetNamedString("browser_download_url");
+                            }
+                        }
+                        m_updateUri = new Uri(url);
+                        UpdateCard.Description = resources.GetResourceString("UpdateAvailable") + " " + tag;
+                        UpdateButton.Content = resources.GetResourceString("UpdateDownload");
+                    }
+                    else
+                    {
+                        UpdateCard.Description = resources.GetResourceString("UpdateNone");
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                // No network, GitHub rate limit, or an unexpected reply.
+                UpdateCard.Description = resources.GetResourceString("UpdateFailed");
+            }
+            finally
+            {
+                UpdateButton.IsEnabled = true;
+            }
         }
 
         private void FeedbackButton_Click(object sender, RoutedEventArgs e)
