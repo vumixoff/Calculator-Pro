@@ -3,6 +3,7 @@
 
 using System;
 using System.Threading.Tasks;
+using Windows.Data.Json;
 
 namespace CalculatorApp.ViewModel.DataLoaders
 {
@@ -16,6 +17,9 @@ namespace CalculatorApp.ViewModel.DataLoaders
         // (required for .NET Native AOT compilation stability).
         private static readonly Windows.Web.Http.HttpClient _sharedClient = new Windows.Web.Http.HttpClient();
         private string _responseLanguage;
+
+        // Unit tests set this to get the fixed data below instead of downloading rates.
+        public static bool UseMockData = false;
 
         // Mock data matching the C++ open-source calculator behavior (fictional planet currencies).
         // The upstream fwlink URLs are dead, so we use hardcoded data as the C++ version does.
@@ -45,6 +49,65 @@ namespace CalculatorApp.ViewModel.DataLoaders
   { ""An"": ""JOD"", ""Rt"": 0.25 }
 ]";
 
+        // Daily rates from the public-domain (CC0) exchange-api; the second address is its official fallback.
+        private static readonly string[] RateUrls =
+        {
+            "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json",
+            "https://latest.currency-api.pages.dev/v1/currencies/usd.min.json"
+        };
+
+        private string BuildMetadata()
+        {
+            bool russian = _responseLanguage != null && _responseLanguage.StartsWith("ru", StringComparison.OrdinalIgnoreCase);
+            var array = new JsonArray();
+            foreach (string row in CurrencyList.Rows)
+            {
+                var field = row.Split('|');
+                array.Add(new JsonObject
+                {
+                    ["CountryCode"] = JsonValue.CreateStringValue(field[0]),
+                    ["CountryName"] = JsonValue.CreateStringValue(field[russian ? 2 : 1]),
+                    ["CurrencyCode"] = JsonValue.CreateStringValue(field[0]),
+                    ["CurrencyName"] = JsonValue.CreateStringValue(field[russian ? 4 : 3]),
+                    ["CurrencySymbol"] = JsonValue.CreateStringValue(field[5])
+                });
+            }
+            return array.Stringify();
+        }
+
+        // Throws when neither address answers; the loader then reports the failure or keeps its cache.
+        private static async Task<string> DownloadRatiosAsync()
+        {
+            Exception failure = null;
+            foreach (string url in RateUrls)
+            {
+                try
+                {
+                    var rates = JsonObject.Parse(await _sharedClient.GetStringAsync(new Uri(url))).GetNamedObject("usd");
+                    var array = new JsonArray();
+                    foreach (string row in CurrencyList.Rows)
+                    {
+                        string code = row.Substring(0, 3);
+                        double rate = rates.GetNamedNumber(code.ToLowerInvariant(), 0);
+                        if (rate > 0)
+                        {
+                            array.Add(new JsonObject
+                            {
+                                ["An"] = JsonValue.CreateStringValue(code),
+                                ["Rt"] = JsonValue.CreateNumberValue(rate)
+                            });
+                        }
+                    }
+                    return array.Stringify();
+                }
+                catch (Exception ex)
+                {
+                    failure = ex;
+                }
+            }
+            throw failure;
+        }
+
         public void Initialize(string sourceCurrencyCode, string responseLanguage)
         {
             _responseLanguage = responseLanguage;
@@ -58,7 +121,7 @@ namespace CalculatorApp.ViewModel.DataLoaders
                 return Task.FromException<string>(new Exception("Forced web failure for unit testing"));
             }
 #endif
-            return Task.FromResult(MockCurrencyStaticData);
+            return UseMockData ? Task.FromResult(MockCurrencyStaticData) : Task.FromResult(BuildMetadata());
         }
 
         public Task<string> GetCurrencyRatiosAsync()
@@ -69,7 +132,7 @@ namespace CalculatorApp.ViewModel.DataLoaders
                 return Task.FromException<string>(new Exception("Forced web failure for unit testing"));
             }
 #endif
-            return Task.FromResult(MockCurrencyConverterData);
+            return UseMockData ? Task.FromResult(MockCurrencyConverterData) : DownloadRatiosAsync();
         }
     }
 }

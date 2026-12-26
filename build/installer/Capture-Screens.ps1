@@ -46,12 +46,8 @@ function Fill($values) {
     Start-Sleep 1
 }
 
-Size 1400 900
-if (Go 'Loan') { Shot '01-loan-wide-empty'; Fill @('1000000','12','60'); Shot '02-loan-wide' }
-if (Go 'Discount') { Fill @('5000','20'); Shot '03-discount-wide' }
-Size 420 800
-if (Go 'Age') { Shot '04-age-narrow' }
-if (Go 'Bmi') { Shot '05-bmi-narrow' }
+Size 420 750
+if (Go 'Currency') { Start-Sleep 10; Shot '01-currency' }
 
 Push-Location $shots
 git init -q

@@ -16,6 +16,10 @@ namespace Calculator.Tests
     [TestClass]
     public class CurrencyConverterLoadTests
     {
+        // Every currency test, in all classes, works on the fixed data set.
+        [AssemblyInitialize]
+        public static void UseMockCurrencies(TestContext context) => CurrencyHttpClient.UseMockData = true;
+
         [TestMethod]
         public async Task LoadFromCache_Fail_NoCacheKey()
         {

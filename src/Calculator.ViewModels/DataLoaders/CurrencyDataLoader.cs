@@ -31,7 +31,7 @@ namespace CalculatorApp.ViewModel.DataLoaders
 
     public static class CurrencyDataLoaderConstants
     {
-        public const string CacheTimestampKey = "CURRENCY_CONVERTER_TIMESTAMP";
+        public const string CacheTimestampKey = "CURRENCY_CONVERTER_TIMESTAMP_V2";
         public const string CacheLangcodeKey = "CURRENCY_CONVERTER_LANGCODE";
         public const string CacheDelimiter = "%";
         public const string StaticDataFilename = "CURRENCY_CONVERTER_STATIC_DATA.txt";
@@ -44,7 +44,8 @@ namespace CalculatorApp.ViewModel.DataLoaders
 
     public sealed class CurrencyDataLoader
     {
-        private const int UnitEnd = 168;
+        // Currency ids must stay clear of the static unit ids, which share one ratio map in CalcManager.
+        private const int UnitEnd = 10000;
         private const string DefaultCurrencyCode = "USD";
         private const string DefaultFromCurrency = DefaultCurrencyCode;
         private const string DefaultToCurrency = "EUR";
