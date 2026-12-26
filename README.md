@@ -21,6 +21,31 @@ Calculator ships regularly with new features and bug fixes. You can get the late
   arithmetic operations (addition, subtraction, multiplication, division) so that calculations
   never lose precision.
 
+## Calculator Pro additions
+
+This fork is an unofficial build. **[Download the latest installer](https://github.com/vumixoff/Calculator-Pro/releases/latest)** (x64, Windows 10 version 2004 or newer).
+
+**More converter units**
+- Length: picometers, light years, astronomical units, parsecs, Chinese units (li, zhang, chi, cun, fen).
+- Area: square decimeters, ares, Chinese units (qing, mu, fen).
+- Volume: cubic millimeters and decimeters, hectoliters, oil, US and UK barrels.
+- Mass: micrograms, grains, centners, Chinese units (dan, jin, liang, qian), Indian units (maund, seer, tola, masha, ratti).
+- Speed: kilometers per second, speed of light. Time: picoseconds. Temperature: Rankine, Réaumur.
+
+**Everyday calculators**
+- Age, with time until the next birthday.
+- Discount, percentages and bill splitting.
+- BMI for any age (WHO growth references for children and teenagers).
+- Loan and mortgage: annuity and differentiated payments.
+- Investment with monthly contributions.
+- VAT / GST.
+- Numeral systems (bases 2 to 36).
+- Fuel consumption.
+
+**App**
+- History and memory stay behind their button instead of docking when the window is resized.
+- Update check and project link in Settings.
+
 ## Getting started
 Prerequisites:
 - Your computer must be running Windows 11, build 22000 or newer.
