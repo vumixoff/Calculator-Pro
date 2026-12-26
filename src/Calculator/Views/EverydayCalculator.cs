@@ -22,11 +22,14 @@ namespace CalculatorApp
     /// </summary>
     public sealed class EverydayCalculator : UserControl
     {
+        private const double TypicalResultsHeight = 360;
+
         private readonly Dictionary<ViewMode, UIElement> m_pages = new Dictionary<ViewMode, UIElement>();
         private readonly Dictionary<ViewMode, Control> m_firstInputs = new Dictionary<ViewMode, Control>();
         private readonly ScrollViewer m_scroller = new ScrollViewer();
         private ViewMode m_mode = ViewMode.None;
         private double m_width = 480;
+        private double m_height;
 
         public EverydayCalculator()
         {
@@ -45,7 +48,7 @@ namespace CalculatorApp
             }
             m_mode = mode;
             m_scroller.Content = page;
-            Arrange((Grid)page, m_width);
+            Arrange((Grid)page);
             m_scroller.ChangeView(null, 0, null, true);
         }
 
@@ -89,7 +92,7 @@ namespace CalculatorApp
 
             var panel = new Grid
             {
-                HorizontalAlignment = HorizontalAlignment.Left,
+                HorizontalAlignment = HorizontalAlignment.Center,
                 Margin = new Thickness(16, 8, 16, 24),
                 ColumnSpacing = 24,
                 RowSpacing = 16
@@ -100,7 +103,10 @@ namespace CalculatorApp
             panel.ColumnDefinitions.Add(new ColumnDefinition());
             panel.Children.Add(inputs);
             panel.Children.Add(card);
-            Arrange(panel, m_width);
+            // The inputs get their height after the first layout pass.
+            inputs.VerticalAlignment = VerticalAlignment.Top;
+            inputs.SizeChanged += (s, e) => Arrange(panel);
+            Arrange(panel);
             return panel;
         }
 
@@ -108,15 +114,16 @@ namespace CalculatorApp
         private void OnControlSizeChanged(object sender, SizeChangedEventArgs e)
         {
             m_width = e.NewSize.Width;
+            m_height = e.NewSize.Height - m_scroller.Margin.Top;
             if (m_scroller.Content is Grid panel)
             {
-                Arrange(panel, m_width);
+                Arrange(panel);
             }
         }
 
-        private static void Arrange(Grid panel, double width)
+        private void Arrange(Grid panel)
         {
-            double available = Math.Max(0, width - 32);
+            double available = Math.Max(0, m_width - 32);
             bool wide = available >= 640;
             panel.Width = Math.Min(available, wide ? 840 : 480);
             panel.ColumnDefinitions[1].Width = wide ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
@@ -125,6 +132,13 @@ namespace CalculatorApp
             var card = (FrameworkElement)panel.Children[1];
             Grid.SetColumn(card, wide ? 1 : 0);
             Grid.SetRow(card, wide ? 0 : 1);
+
+            // Centre the page vertically using a typical result height rather than the
+            // current one, so the inputs do not jump while the results appear.
+            double inputs = ((FrameworkElement)panel.Children[0]).ActualHeight;
+            double content = wide ? Math.Max(inputs, TypicalResultsHeight) : inputs + 16 + TypicalResultsHeight;
+            panel.VerticalAlignment = VerticalAlignment.Top;
+            panel.Margin = new Thickness(16, Math.Max(8, (m_height - content) / 2), 16, 24);
         }
 
         private void BuildAge(ViewMode mode, Panel inputs, Panel results)

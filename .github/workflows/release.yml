@@ -10,7 +10,7 @@ jobs:
     name: Build x64 and publish Setup.exe
     runs-on: windows-2025-vs2026
     env:
-      appVersion: 1.2.0.0
+      appVersion: 1.3.0.0
     steps:
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
     - uses: microsoft/setup-msbuild@6fb02220983dee41ce7ae257b6f4d8f9bf5ed4ce # v2.0.0
@@ -58,11 +58,11 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
-        # Start from the published 1.1, so this run tests a real upgrade.
-        gh release download v1.1 --repo $env:GITHUB_REPOSITORY --pattern *.exe --dir old
+        # Start from the published 1.2, so this run tests a real upgrade.
+        gh release download v1.2 --repo $env:GITHUB_REPOSITORY --pattern *.exe --dir old
         Start-Process (Get-Item old\*.exe).FullName -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
         $old = Get-AppxPackage -Name Vumixoff.CalculatorPro
-        if ($old.Version -ne '1.1.0.0') { Write-Host '::error::Could not install 1.1 for the upgrade test'; exit 1 }
+        if ($old.Version -ne '1.2.0.0') { Write-Host '::error::Could not install 1.2 for the upgrade test'; exit 1 }
         Remove-Item "$env:PUBLIC\CalculatorPro-*.log" -ErrorAction SilentlyContinue
 
         # Run the new installer over it, then report through annotations.
@@ -87,18 +87,23 @@ jobs:
         $reason = (Get-Content "$env:PUBLIC\CalculatorPro-*.log" -ErrorAction SilentlyContinue) -join ' '
         if ($reason -or -not (Get-AppxPackage -Name Vumixoff.CalculatorPro)) { Write-Host "::error::Reinstall failed: $reason"; exit 1 }
         Write-Host '::notice::Reinstall over an existing copy succeeded'
-    - name: Publish release v1.2
+    - name: Screenshots
+      shell: powershell
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: ./build/installer/Capture-Screens.ps1
+    - name: Publish release v1.3
       if: ${{ contains(github.event.head_commit.message, '[release]') }}
       shell: pwsh
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
-        gh release view v1.2 --repo $env:GITHUB_REPOSITORY *> $null
+        gh release view v1.3 --repo $env:GITHUB_REPOSITORY *> $null
         if ($LASTEXITCODE -eq 0) {
-          gh release upload v1.2 (Get-Item dist\*.exe).FullName --clobber --repo $env:GITHUB_REPOSITORY
+          gh release upload v1.3 (Get-Item dist\*.exe).FullName --clobber --repo $env:GITHUB_REPOSITORY
         }
         else {
-          gh release create v1.2 (Get-Item dist\*.exe).FullName --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA `
-          --title 'Calculator Pro 1.2' `
+          gh release create v1.3 (Get-Item dist\*.exe).FullName --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA `
+          --title 'Calculator Pro 1.3' `
           --notes 'x64 installer. Unofficial build based on the MIT-licensed Windows Calculator. Signed with a self-signed certificate, which Setup adds to Trusted People.'
         }

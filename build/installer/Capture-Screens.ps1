@@ -46,15 +46,12 @@ function Fill($values) {
     Start-Sleep 1
 }
 
-Size 500 750; Shot '01-standard'
-$toggle = Find 'TogglePaneButton'
-$toggle.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 1
-$settings = Find 'SettingsItem'
-$settings.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select(); Start-Sleep 3
-Shot '02-settings'
-$update = Find 'UpdateButton'
-if ($update) { $update.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 8; Shot '03-update' }
-else { Write-Host '::warning::no update button' }
+Size 1400 900
+if (Go 'Loan') { Shot '01-loan-wide-empty'; Fill @('1000000','12','60'); Shot '02-loan-wide' }
+if (Go 'Discount') { Fill @('5000','20'); Shot '03-discount-wide' }
+Size 420 800
+if (Go 'Age') { Shot '04-age-narrow' }
+if (Go 'Bmi') { Shot '05-bmi-narrow' }
 
 Push-Location $shots
 git init -q
