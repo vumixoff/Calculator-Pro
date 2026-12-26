@@ -55,11 +55,20 @@ jobs:
         path: dist/*.exe
     - name: Test install and launch
       shell: powershell
+      env:
+        GH_TOKEN: ${{ github.token }}
       run: |
-        # Run the real installer, then report through annotations.
+        # Start from the published 1.0, so this run tests a real upgrade.
+        gh release download v1.0 --repo $env:GITHUB_REPOSITORY --pattern *.exe --dir old
+        Start-Process (Get-Item old\*.exe).FullName -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
+        $old = Get-AppxPackage -Name Vumixoff.CalculatorPro
+        if ($old.Version -ne '1.0.0.0') { Write-Host '::error::Could not install 1.0 for the upgrade test'; exit 1 }
+        Remove-Item "$env:PUBLIC\CalculatorPro-*.log" -ErrorAction SilentlyContinue
+
+        # Run the new installer over it, then report through annotations.
         Start-Process (Get-Item dist\*.exe).FullName -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
         $app = Get-AppxPackage -Name Vumixoff.CalculatorPro
-        if (-not $app) {
+        if (-not $app -or $app.Version -ne $env:appVersion) {
           $reason = (Get-Content "$env:PUBLIC\CalculatorPro-*.log" -ErrorAction SilentlyContinue) -join ' '
           Write-Host "::error::Install failed: $reason"
           exit 1

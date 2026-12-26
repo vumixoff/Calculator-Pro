@@ -20,11 +20,13 @@ try {
         if (-not $present) { $missing += $file.FullName }
     }
 
+    $bundles = @(Get-ChildItem "$PSScriptRoot\*.msixbundle")
+    if ($bundles.Count -ne 1) { throw "Expected one package next to the installer scripts, found $($bundles.Count)." }
+    $arguments = @{ Path = $bundles[0].FullName }
+    if ($missing) { $arguments.DependencyPath = $missing }
+
     # A rebuilt package with the same version number cannot be installed over the old one.
     Get-AppxPackage -Name Vumixoff.CalculatorPro | Remove-AppxPackage
-
-    $arguments = @{ Path = (Get-Item "$PSScriptRoot\*.msixbundle").FullName }
-    if ($missing) { $arguments.DependencyPath = $missing }
     Add-AppxPackage @arguments
 }
 catch {

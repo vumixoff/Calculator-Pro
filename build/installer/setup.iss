@@ -21,6 +21,11 @@ SetupIconFile=app.ico
 UninstallDisplayName={#AppName}
 UninstallDisplayIcon={app}\app.ico
 
+[InstallDelete]
+; Packages left by an earlier version must not sit next to the new ones.
+Type: files; Name: "{app}\*.msixbundle"
+Type: filesandordirs; Name: "{app}\Dependencies"
+
 [Files]
 Source: "..\..\dist\payload\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 
