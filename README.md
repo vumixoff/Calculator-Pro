@@ -1,102 +1,66 @@
-# Calculator
-The Windows Calculator app is a modern Windows app written in C++ and C# that ships pre-installed with Windows.
-The app provides standard, scientific, and programmer calculator functionality, as well as a set of converters between various units of measurement and currencies.
+# Calculator Pro
 
-Calculator ships regularly with new features and bug fixes. You can get the latest version of Calculator in the [Microsoft Store](https://www.microsoft.com/store/apps/9WZDNCRFHVN5).
+Неофициальная сборка на основе [Калькулятора Windows](https://github.com/microsoft/calculator) с открытым кодом. К обычному калькулятору добавлены новые единицы для конвертера и расчёты на каждый день.
 
-[![Continuous Integration](https://github.com/microsoft/calculator/actions/workflows/action-ci.yml/badge.svg)](https://github.com/microsoft/calculator/actions/workflows/action-ci.yml)
+**[Скачать последнюю версию](https://github.com/vumixoff/Calculator-Pro/releases/latest)** (x64, Windows 10 версии 2004 и новее)
 
-<img width="322" height="530" alt="{00020FAF-E6B1-4C57-BC39-FA4D1E79EC30}" src="https://github.com/user-attachments/assets/3f8587f4-4bd7-4d10-9763-16bdc7c2a76b" />
+<img width="322" height="530" alt="Calculator Pro" src="https://github.com/user-attachments/assets/3f8587f4-4bd7-4d10-9763-16bdc7c2a76b" />
 
+## Установка
+1. Скачайте `CalculatorPro-…-x64-Setup.exe` со [страницы релиза](https://github.com/vumixoff/Calculator-Pro/releases/latest).
+2. Запустите его. Приложение подписано самодельным сертификатом, и установщик добавляет его в «Доверенные лица» компьютера, поэтому нужны права администратора.
 
-## Features
-- Standard Calculator functionality which offers basic operations and evaluates commands immediately as they are entered.
-- Scientific Calculator functionality which offers expanded operations and evaluates commands using order of operations.
-- Programmer Calculator functionality which offers common mathematical operations for developers including conversion between common bases.
-- Date Calculation functionality which offers the difference between two dates, as well as the ability to add/subtract years, months and/or days to/from a given input date.
-- Calculation history and memory capabilities.
-- Conversion between many units of measurement.
-- Currency conversion based on data retrieved from [Bing](https://www.bing.com).
-- [Infinite precision](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) for basic
-  arithmetic operations (addition, subtraction, multiplication, division) so that calculations
-  never lose precision.
+Обновления можно проверить в приложении: «Настройки» → «Проверить обновления».
 
-## Calculator Pro additions
+## Возможности
 
-This fork is an unofficial build. **[Download the latest installer](https://github.com/vumixoff/Calculator-Pro/releases/latest)** (x64, Windows 10 version 2004 or newer).
+### Калькулятор
+- Обычный, инженерный и программистский режимы.
+- Вычисление даты: разница между датами, прибавление и вычитание дней, месяцев и лет.
+- Журнал и память.
+- Базовые арифметические действия без потери точности.
 
-**More converter units**
-- Length: picometers, light years, astronomical units, parsecs, Chinese units (li, zhang, chi, cun, fen).
-- Area: square decimeters, ares, Chinese units (qing, mu, fen).
-- Volume: cubic millimeters and decimeters, hectoliters, oil, US and UK barrels.
-- Mass: micrograms, grains, centners, Chinese units (dan, jin, liang, qian), Indian units (maund, seer, tola, masha, ratti).
-- Speed: kilometers per second, speed of light. Time: picoseconds. Temperature: Rankine, Réaumur.
+### Конвертер
+Есть все стандартные величины, а также:
+- **Длина:** пикометры, световые годы, астрономические единицы, парсеки, китайские меры (ли, чжан, чи, цунь, фэнь).
+- **Площадь:** квадратные дециметры, ары, китайские меры (цин, му, фэнь).
+- **Объём:** кубические миллиметры и дециметры, гектолитры, нефтяные, американские и английские баррели.
+- **Масса:** микрограммы, граны, центнеры, китайские меры (дань, цзинь, лян, цянь), индийские меры (маунд, сер, тола, маша, ратти).
+- **Скорость:** километры в секунду, скорость света.
+- **Время:** пикосекунды.
+- **Температура:** Ранкин, Реомюр.
 
-**Everyday calculators**
-- Age, with time until the next birthday.
-- Discount, percentages and bill splitting.
-- BMI for any age (WHO growth references for children and teenagers).
-- Loan and mortgage: annuity and differentiated payments.
-- Investment with monthly contributions.
-- VAT / GST.
-- Numeral systems (bases 2 to 36).
-- Fuel consumption.
+> Конвертер валют пока показывает **выдуманные валюты и курсы** («марсианский доллар» и тому подобное): настоящий источник курсов Microsoft в открытый код не входит.
 
-**App**
-- History and memory stay behind their button instead of docking when the window is resized.
-- Update check and project link in Settings.
+### Расчёты
+- Возраст и время до следующего дня рождения.
+- Скидки, проценты, разделение счёта.
+- ИМТ для любого возраста (для детей и подростков по нормам ВОЗ).
+- Кредит и ипотека: аннуитетные и дифференцированные платежи.
+- Инвестиции с ежемесячным пополнением.
+- НДС и налоги.
+- Системы счисления (от 2 до 36).
+- Расход топлива.
 
-## Getting started
-Prerequisites:
-- Your computer must be running Windows 11, build 22000 or newer.
-- Install the latest version of [Visual Studio](https://developer.microsoft.com/en-us/windows/downloads) (the free community edition is sufficient).
-  - Install the "Universal Windows Platform Development" workload.
-  - Install the optional "C++ Universal Windows Platform tools" component.
-  - Install the latest Windows 11 SDK.
+## Сборка из исходников
+Код Calculator Pro находится в ветке [`everyday-calculators`](https://github.com/vumixoff/Calculator-Pro/tree/everyday-calculators).
 
-  ![Visual Studio Installation Screenshot](docs/Images/VSInstallationScreenshot.png)
-- Install the [XAML Styler](https://marketplace.visualstudio.com/items?itemName=TeamXavalon.XAMLStyler) Visual Studio extension.
+Что нужно:
+- Windows 11 (сборка 22000 или новее).
+- [Visual Studio](https://developer.microsoft.com/en-us/windows/downloads) (хватит бесплатной Community) с компонентами «Разработка для универсальной платформы Windows», «Инструменты C++ для UWP» и последним Windows 11 SDK.
+- Расширение [XAML Styler](https://marketplace.visualstudio.com/items?itemName=TeamXavalon.XAMLStyler).
 
-- Get the code:
-    ```
-    git clone https://github.com/Microsoft/calculator.git
-    ```
+```
+git clone -b everyday-calculators https://github.com/vumixoff/Calculator-Pro.git
+```
 
-- Open [src\Calculator.slnx](/src/Calculator.slnx) in Visual Studio to build and run the Calculator app.
-- For a general description of the Calculator project architecture see [ApplicationArchitecture.md](docs/ApplicationArchitecture.md).
-- To run the UI Tests, you need to make sure that
-  [Windows Application Driver (WinAppDriver)](https://github.com/microsoft/WinAppDriver/releases/latest)
-  is installed.
+Откройте `src\Calculator.slnx` в Visual Studio, соберите и запустите. Устройство проекта описано в [ApplicationArchitecture.md](docs/ApplicationArchitecture.md) (на английском). Для UI-тестов нужен [WinAppDriver](https://github.com/microsoft/WinAppDriver/releases/latest).
 
-## Contributing
-Want to contribute? The team encourages community feedback and contributions. Please follow our [contributing guidelines](CONTRIBUTING.md).
+## Режим графиков
+Графический движок Microsoft закрыт и в репозиторий не входит: вместо него в коде стоит [заглушка](src/GraphingImpl/Mocks), поэтому графики в этой сборке не строятся.
 
-If Calculator is not working properly, please file a report in the [Feedback Hub](https://insider.windows.com/en-us/fb/?contextid=130).
-We also welcome [issues submitted on GitHub](https://github.com/Microsoft/calculator/issues).
+## Диагностические данные
+Исходный проект умеет отправлять Microsoft данные об использовании ([заявление о конфиденциальности](https://go.microsoft.com/fwlink/?LinkId=521839)). В сборках для разработки это по умолчанию выключено и включается флагом `SEND_DIAGNOSTICS`.
 
-## Roadmap
-For information regarding Windows Calculator plans and release schedule, please see the [Windows Calculator Roadmap](docs/Roadmap.md).
-
-### Graphing Mode
-Adding graphing calculator functionality [is on the project roadmap](https://github.com/Microsoft/calculator/issues/338) and we hope that this project can create a great end-user experience around graphing. To that end, the UI from the official in-box Windows Calculator is currently part of this repository, although the proprietary Microsoft-built graphing engine, which also drives graphing in Microsoft Mathematics and OneNote, is not. Community members can still be involved in the creation of the UI, however developer builds will not have graphing functionality due to the use of a [mock implementation of the engine](/src/GraphingImpl/Mocks) built on top of a
-[common graphing API](/src/GraphingInterfaces).
-
-## Diagnostic Data
-This project collects usage data and sends it to Microsoft to help improve our products and services.
-Read our [privacy statement](https://go.microsoft.com/fwlink/?LinkId=521839) to learn more.
-Diagnostic data is disabled in development builds by default, and can be enabled with the `SEND_DIAGNOSTICS`
-build flag.
-
-## Currency Converter
-Windows Calculator includes a currency converter feature that uses mock data in developer builds. The data that
-Microsoft uses for the currency converter feature (e.g., in the retail version of the application) is not licensed
-for your use. The mock data will be clearly identifiable as it references planets instead of countries,
-and remains static regardless of selected inputs.
-
-## Reporting Security Issues
-Please refer to [SECURITY.md](./SECURITY.md).
-
-## License
-Copyright (c) Microsoft Corporation. All rights reserved.
-
-Licensed under the [MIT License](./LICENSE).
+## Лицензия
+© Microsoft Corporation. Код распространяется по [лицензии MIT](LICENSE). Calculator Pro не связан с Microsoft и не поддерживается ею.
