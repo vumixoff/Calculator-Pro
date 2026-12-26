@@ -5,6 +5,14 @@
 **[Скачать последнюю версию](https://github.com/vumixoff/Calculator-Pro/releases/latest)** (x64, Windows 10 версии 2004 и новее)
 
 <img width="322" height="530" alt="Calculator Pro" src="https://github.com/user-attachments/assets/3f8587f4-4bd7-4d10-9763-16bdc7c2a76b" />
+<img width="322" height="530" alt="{63586BC8-D08E-4E8F-9D80-7A4A532E2231}" src="https://github.com/user-attachments/assets/f2f79370-0116-45fe-b1a3-716197b334ce" />
+<img width="320" height="530" alt="{7FE55113-F688-4583-8D2D-6AA19E84E74B}" src="https://github.com/user-attachments/assets/93212377-3e62-469c-8ba3-31019b1c50fa" />
+<img width="320" height="528" alt="{D96CE438-C1CA-4FFE-9588-4BB4908BE0C9}" src="https://github.com/user-attachments/assets/11074ff9-1422-4ce2-ada1-28739f766011" />
+<img width="319" height="526" alt="{AC977C29-971B-4F51-BA10-3A89D27095B6}" src="https://github.com/user-attachments/assets/ae21daa4-1f4b-4f1d-a186-9d364a8d40fc" />
+<img width="320" height="532" alt="{E3664BAF-E31B-4089-8F11-88CEB78504F1}" src="https://github.com/user-attachments/assets/66a7c894-e1e2-4cc6-bcf0-98721d3d05d9" />
+
+
+
 
 ## Установка
 1. Скачайте `CalculatorPro-…-x64-Setup.exe` со [страницы релиза](https://github.com/vumixoff/Calculator-Pro/releases/latest).
