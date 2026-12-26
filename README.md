@@ -6,7 +6,8 @@ Calculator ships regularly with new features and bug fixes. You can get the late
 
 [![Continuous Integration](https://github.com/microsoft/calculator/actions/workflows/action-ci.yml/badge.svg)](https://github.com/microsoft/calculator/actions/workflows/action-ci.yml)
 
-<img src="docs/Images/CalculatorScreenshot.png" alt="Calculator Screenshot" width="450px" />
+<img width="322" height="530" alt="{00020FAF-E6B1-4C57-BC39-FA4D1E79EC30}" src="https://github.com/user-attachments/assets/3f8587f4-4bd7-4d10-9763-16bdc7c2a76b" />
+
 
 ## Features
 - Standard Calculator functionality which offers basic operations and evaluates commands immediately as they are entered.
