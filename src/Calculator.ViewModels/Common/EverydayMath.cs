@@ -3,6 +3,7 @@
 
 using System;
 using System.Globalization;
+using System.Numerics;
 
 namespace CalculatorApp.ViewModel.Common
 {
@@ -89,6 +90,70 @@ namespace CalculatorApp.ViewModel.Common
         {
             double meters = heightCm / 100;
             return weightKg / (meters * meters);
+        }
+
+        /// <summary>
+        /// Category for any age. Under 19 years the WHO BMI-for-age z-score is used, which depends on sex;
+        /// from 19 years the adult thresholds apply.
+        /// </summary>
+        public static BmiCategory Classify(double bmi, double ageYears, bool female)
+        {
+            if (ageYears >= 19)
+            {
+                return Classify(bmi);
+            }
+
+            int months = (int)Math.Floor(ageYears * 12);
+            double z = BmiZScore(bmi, months, female);
+            // WHO uses wider limits for children up to 5 years old.
+            double overweight = months <= 60 ? 2 : 1;
+            if (z < -2) return BmiCategory.Underweight;
+            if (z <= overweight) return BmiCategory.Normal;
+            return z <= overweight + 1 ? BmiCategory.Overweight : BmiCategory.Obese;
+        }
+
+        public static double BmiZScore(double bmi, int ageMonths, bool female)
+        {
+            double[] table = female ? BmiReference.Girls : BmiReference.Boys;
+            int row = Math.Max(0, Math.Min(ageMonths, (table.Length / 3) - 1)) * 3;
+            double l = table[row], m = table[row + 1], s = table[row + 2];
+            return (Math.Pow(bmi / m, l) - 1) / (l * s);
+        }
+
+        /// <summary>
+        /// Reads an unsigned whole number written in the given base (2 to 16).
+        /// </summary>
+        public static bool TryParseInBase(string text, int radix, out BigInteger value)
+        {
+            value = BigInteger.Zero;
+            string s = (text ?? string.Empty).Replace(" ", "").ToUpperInvariant();
+            if (s.Length == 0)
+            {
+                return false;
+            }
+
+            foreach (char c in s)
+            {
+                int digit = "0123456789ABCDEF".IndexOf(c);
+                if (digit < 0 || digit >= radix)
+                {
+                    return false;
+                }
+                value = (value * radix) + digit;
+            }
+            return true;
+        }
+
+        public static string ToBase(BigInteger value, int radix)
+        {
+            string digits = string.Empty;
+            do
+            {
+                digits = "0123456789ABCDEF"[(int)(value % radix)] + digits;
+                value /= radix;
+            }
+            while (value > 0);
+            return digits;
         }
 
         // WHO adult thresholds.

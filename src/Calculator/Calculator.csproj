@@ -809,6 +809,38 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Assets\CalculatorIcons.ttf" />
+    <Content Include="Assets\CalculatorAppList.scale-100.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorAppList.scale-125.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorAppList.scale-150.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorAppList.scale-200.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorAppList.scale-400.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorLargeTile.scale-100.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorLargeTile.scale-125.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorLargeTile.scale-150.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorLargeTile.scale-200.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorLargeTile.scale-400.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorMedTile.scale-100.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorMedTile.scale-125.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorMedTile.scale-150.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorMedTile.scale-200.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorMedTile.scale-400.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorSmallTile.scale-100.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorSmallTile.scale-125.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorSmallTile.scale-150.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorSmallTile.scale-200.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorSmallTile.scale-400.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorSplashScreen.scale-100.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorSplashScreen.scale-125.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorSplashScreen.scale-150.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorSplashScreen.scale-200.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorSplashScreen.scale-400.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorStoreLogo.scale-100.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorStoreLogo.scale-200.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorWideTile.scale-100.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorWideTile.scale-125.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorWideTile.scale-150.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorWideTile.scale-200.png" Condition="'$(IsStoreBuild)' != 'True'" />
+    <Content Include="Assets\CalculatorWideTile.scale-400.png" Condition="'$(IsStoreBuild)' != 'True'" />
   </ItemGroup>
   <PropertyGroup Condition=" '$(VisualStudioVersion)' == '' or '$(VisualStudioVersion)' &lt; '14.0' ">
     <VisualStudioVersion>14.0</VisualStudioVersion>

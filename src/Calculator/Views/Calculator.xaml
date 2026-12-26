@@ -491,34 +491,21 @@
                     <VisualState.StateTriggers>
                         <AdaptiveTrigger MinWindowHeight="1366" MinWindowWidth="768"/>
                     </VisualState.StateTriggers>
-                    <VisualState.Setters>
-                        <Setter Target="ColumnHistory.Width" Value="320"/>
-                        <Setter Target="DockPanel.Visibility" Value="Visible"/>
-                        <Setter Target="M6.Width" Value="0"/>
-                    </VisualState.Setters>
+                    <!-- History and memory stay behind their buttons at every window size. -->
                     <Storyboard Completed="OnLayoutVisualStateCompleted"/>
                 </VisualState>
                 <VisualState x:Name="LargeWideView">
                     <VisualState.StateTriggers>
                         <AdaptiveTrigger MinWindowHeight="768" MinWindowWidth="1024"/>
                     </VisualState.StateTriggers>
-                    <VisualState.Setters>
-                        <Setter Target="ColumnHistory.Width" Value="320"/>
-                        <Setter Target="DockPanel.Visibility" Value="Visible"/>
-                        <Setter Target="M6.Width" Value="0"/>
-                    </VisualState.Setters>
+                    <!-- History and memory stay behind their buttons at every window size. -->
                     <Storyboard Completed="OnLayoutVisualStateCompleted"/>
                 </VisualState>
                 <VisualState x:Name="DockVisible">
                     <VisualState.StateTriggers>
                         <AdaptiveTrigger MinWindowHeight="0" MinWindowWidth="560"/>
                     </VisualState.StateTriggers>
-                    <VisualState.Setters>
-                        <Setter Target="ColumnMain.Width" Value="320*"/>
-                        <Setter Target="ColumnHistory.Width" Value="240*"/>
-                        <Setter Target="DockPanel.Visibility" Value="Visible"/>
-                        <Setter Target="M6.Width" Value="0"/>
-                    </VisualState.Setters>
+                    <!-- History and memory stay behind their buttons at every window size. -->
                     <Storyboard Completed="OnLayoutVisualStateCompleted"/>
                 </VisualState>
                 <VisualState x:Name="MinSizeLayout">

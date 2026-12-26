@@ -1,6 +1,6 @@
 ; Installs the signed MSIX bundle: trusts the signing certificate, then registers the package for the current user.
 #define AppName "Calculator Pro"
-#define AppVersion "1.0"
+#define AppVersion "1.1"
 
 [Setup]
 AppId={{7C1F4B0E-52B7-4E0B-9A3E-2D9B7C6E1A44}
@@ -16,11 +16,15 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.19041
 LicenseFile=..\..\LICENSE
 OutputDir=..\..\dist
-OutputBaseFilename=CalculatorPro-1.0-x64-Setup
+OutputBaseFilename=CalculatorPro-1.1-x64-Setup
+SetupIconFile=app.ico
 UninstallDisplayName={#AppName}
+UninstallDisplayIcon={app}\app.ico
 
 [Files]
 Source: "..\..\dist\payload\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
+
+Source: "app.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [UninstallRun]
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\uninstall.ps1"""; Flags: runhidden; RunOnceId: "RemoveCalculatorPro"

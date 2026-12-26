@@ -1,4 +1,4 @@
-name: Release Calculator Pro 1.0
+name: Release Calculator Pro
 on:
   push:
     branches: [everyday-calculators]
@@ -10,7 +10,7 @@ jobs:
     name: Build x64 and publish Setup.exe
     runs-on: windows-2025-vs2026
     env:
-      appVersion: 1.0.0.0
+      appVersion: 1.1.0.0
     steps:
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
     - uses: microsoft/setup-msbuild@6fb02220983dee41ce7ae257b6f4d8f9bf5ed4ce # v2.0.0
@@ -41,7 +41,7 @@ jobs:
         New-Item -ItemType Directory -Force dist\payload\Dependencies | Out-Null
         Copy-Item $bundle.FullName dist\payload\
         Copy-Item "$($bundle.DirectoryName)\Dependencies\x64\*.appx" dist\payload\Dependencies\
-        Copy-Item build\installer\*.ps1 dist\payload\ -Exclude Set-ReleaseIdentity.ps1
+        Copy-Item build\installer\*.ps1 dist\payload\ -Exclude Set-ReleaseIdentity.ps1, Capture-Screens.ps1
         Export-Certificate -Cert $cert -FilePath dist\payload\CalculatorPro.cer | Out-Null
     - name: Build Setup.exe
       shell: pwsh
@@ -78,17 +78,23 @@ jobs:
         $reason = (Get-Content "$env:PUBLIC\CalculatorPro-*.log" -ErrorAction SilentlyContinue) -join ' '
         if ($reason -or -not (Get-AppxPackage -Name Vumixoff.CalculatorPro)) { Write-Host "::error::Reinstall failed: $reason"; exit 1 }
         Write-Host '::notice::Reinstall over an existing copy succeeded'
-    - name: Publish release v1.0
+    - name: Screenshots
+      shell: powershell
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: ./build/installer/Capture-Screens.ps1
+    - name: Publish release v1.1
+      if: ${{ contains(github.event.head_commit.message, '[release]') }}
       shell: pwsh
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
-        gh release view v1.0 --repo $env:GITHUB_REPOSITORY *> $null
+        gh release view v1.1 --repo $env:GITHUB_REPOSITORY *> $null
         if ($LASTEXITCODE -eq 0) {
-          gh release upload v1.0 (Get-Item dist\*.exe).FullName --clobber --repo $env:GITHUB_REPOSITORY
+          gh release upload v1.1 (Get-Item dist\*.exe).FullName --clobber --repo $env:GITHUB_REPOSITORY
         }
         else {
-          gh release create v1.0 (Get-Item dist\*.exe).FullName --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA `
-          --title 'Calculator Pro 1.0' `
+          gh release create v1.1 (Get-Item dist\*.exe).FullName --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA `
+          --title 'Calculator Pro 1.1' `
           --notes 'x64 installer. Unofficial build based on the MIT-licensed Windows Calculator. Signed with a self-signed certificate, which Setup adds to Trusted People.'
         }

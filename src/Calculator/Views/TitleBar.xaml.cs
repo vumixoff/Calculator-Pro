@@ -29,7 +29,8 @@ namespace CalculatorApp
             AppName.Text = AppResourceProvider.GetInstance().GetResourceString("AppName");
 
 #else
-            AppName.Text = AppResourceProvider.GetInstance().GetResourceString("DevAppName");
+            // The package display name, so unofficial builds are not labelled "Dev".
+            AppName.Text = Windows.ApplicationModel.Package.Current.DisplayName;
 #endif
         }
 

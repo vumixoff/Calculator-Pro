@@ -4606,4 +4606,103 @@
   <data name="UnitAbbreviation_DegreesReaumur" xml:space="preserve">
     <value>°Ré</value>
   </data>
+  <data name="PercentModeText" xml:space="preserve">
+    <value>Проценты</value>
+  </data>
+  <data name="SplitModeText" xml:space="preserve">
+    <value>Разделить счёт</value>
+  </data>
+  <data name="NumeralModeText" xml:space="preserve">
+    <value>Системы счисления</value>
+  </data>
+  <data name="FuelModeText" xml:space="preserve">
+    <value>Расход топлива</value>
+  </data>
+  <data name="Everyday_AgeYears" xml:space="preserve">
+    <value>Возраст, лет</value>
+  </data>
+  <data name="Everyday_Sex" xml:space="preserve">
+    <value>Пол</value>
+  </data>
+  <data name="Everyday_Male" xml:space="preserve">
+    <value>Мужской</value>
+  </data>
+  <data name="Everyday_Female" xml:space="preserve">
+    <value>Женский</value>
+  </data>
+  <data name="Everyday_ChildNote" xml:space="preserve">
+    <value>До 19 лет категория определяется по таблицам ВОЗ для возраста и пола. Развитие ребёнка должен оценивать врач.</value>
+  </data>
+  <data name="Everyday_NumberA" xml:space="preserve">
+    <value>Число A</value>
+  </data>
+  <data name="Everyday_NumberB" xml:space="preserve">
+    <value>Число B (процент)</value>
+  </data>
+  <data name="Everyday_PercentOf" xml:space="preserve">
+    <value>B% от A</value>
+  </data>
+  <data name="Everyday_PercentAdd" xml:space="preserve">
+    <value>A плюс B%</value>
+  </data>
+  <data name="Everyday_PercentSubtract" xml:space="preserve">
+    <value>A минус B%</value>
+  </data>
+  <data name="Everyday_PercentRatio" xml:space="preserve">
+    <value>Сколько процентов A составляет от B</value>
+  </data>
+  <data name="Everyday_Bill" xml:space="preserve">
+    <value>Сумма счёта</value>
+  </data>
+  <data name="Everyday_People" xml:space="preserve">
+    <value>Количество человек</value>
+  </data>
+  <data name="Everyday_Tip" xml:space="preserve">
+    <value>Чаевые, %</value>
+  </data>
+  <data name="Everyday_PerPerson" xml:space="preserve">
+    <value>С каждого</value>
+  </data>
+  <data name="Everyday_TipAmount" xml:space="preserve">
+    <value>Чаевые</value>
+  </data>
+  <data name="Everyday_BillTotal" xml:space="preserve">
+    <value>Итого с чаевыми</value>
+  </data>
+  <data name="Everyday_Number" xml:space="preserve">
+    <value>Число</value>
+  </data>
+  <data name="Everyday_FromBase" xml:space="preserve">
+    <value>Система введённого числа</value>
+  </data>
+  <data name="Everyday_Decimal" xml:space="preserve">
+    <value>Десятичная</value>
+  </data>
+  <data name="Everyday_Binary" xml:space="preserve">
+    <value>Двоичная</value>
+  </data>
+  <data name="Everyday_Octal" xml:space="preserve">
+    <value>Восьмеричная</value>
+  </data>
+  <data name="Everyday_Hex" xml:space="preserve">
+    <value>Шестнадцатеричная</value>
+  </data>
+  <data name="Everyday_Distance" xml:space="preserve">
+    <value>Расстояние, км</value>
+  </data>
+  <data name="Everyday_Consumption" xml:space="preserve">
+    <value>Расход, л на 100 км</value>
+  </data>
+  <data name="Everyday_FuelPrice" xml:space="preserve">
+    <value>Цена за литр</value>
+  </data>
+  <data name="Everyday_Liters" xml:space="preserve">
+    <value>Нужно топлива, л</value>
+  </data>
+  <data name="Everyday_TripCost" xml:space="preserve">
+    <value>Стоимость поездки</value>
+  </data>
+  <data name="Everyday_CostPerKm" xml:space="preserve">
+    <value>Стоимость 1 км</value>
+  </data>
 </root>

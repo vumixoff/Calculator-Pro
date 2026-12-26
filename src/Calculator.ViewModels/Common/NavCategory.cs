@@ -42,7 +42,11 @@ namespace CalculatorApp.ViewModel.Common
         Bmi = 20,
         Loan = 21,
         Investment = 22,
-        Vat = 23
+        Vat = 23,
+        Percent = 24,
+        Split = 25,
+        Numeral = 26,
+        Fuel = 27
     }
 
     public enum CategoryGroupType
@@ -256,6 +260,10 @@ namespace CalculatorApp.ViewModel.Common
         private const int LoanId = 21;
         private const int InvestmentId = 22;
         private const int VatId = 23;
+        private const int PercentId = 24;
+        private const int SplitId = 25;
+        private const int NumeralId = 26;
+        private const int FuelId = 27;
         // ^^^ THESE CONSTANTS SHOULD NEVER CHANGE ^^^
 
         private static string _currentUserId;
@@ -286,6 +294,10 @@ namespace CalculatorApp.ViewModel.Common
             new NavCategoryInitializer { ViewMode = ViewMode.Loan, SerializationId = LoanId, FriendlyName = "Loan", NameResourceKey = "LoanMode", Glyph = "\uEB0D", GroupType = CategoryGroupType.Everyday, VirtualKey = MyVirtualKey.None, AccessKey = "XL", SupportsNegative = PositiveOnly },
             new NavCategoryInitializer { ViewMode = ViewMode.Investment, SerializationId = InvestmentId, FriendlyName = "Investment", NameResourceKey = "InvestmentMode", Glyph = "\uEB0D", GroupType = CategoryGroupType.Everyday, VirtualKey = MyVirtualKey.None, AccessKey = "XI", SupportsNegative = PositiveOnly },
             new NavCategoryInitializer { ViewMode = ViewMode.Vat, SerializationId = VatId, FriendlyName = "Vat", NameResourceKey = "VatMode", Glyph = "\uE8EF", GroupType = CategoryGroupType.Everyday, VirtualKey = MyVirtualKey.None, AccessKey = "XV", SupportsNegative = PositiveOnly },
+            new NavCategoryInitializer { ViewMode = ViewMode.Percent, SerializationId = PercentId, FriendlyName = "Percent", NameResourceKey = "PercentMode", Glyph = "\uE8EF", GroupType = CategoryGroupType.Everyday, VirtualKey = MyVirtualKey.None, AccessKey = "XP", SupportsNegative = PositiveOnly },
+            new NavCategoryInitializer { ViewMode = ViewMode.Split, SerializationId = SplitId, FriendlyName = "Split", NameResourceKey = "SplitMode", Glyph = "\uEB0D", GroupType = CategoryGroupType.Everyday, VirtualKey = MyVirtualKey.None, AccessKey = "XS", SupportsNegative = PositiveOnly },
+            new NavCategoryInitializer { ViewMode = ViewMode.Numeral, SerializationId = NumeralId, FriendlyName = "Numeral", NameResourceKey = "NumeralMode", Glyph = "\uECCE", GroupType = CategoryGroupType.Everyday, VirtualKey = MyVirtualKey.None, AccessKey = "XN", SupportsNegative = PositiveOnly },
+            new NavCategoryInitializer { ViewMode = ViewMode.Fuel, SerializationId = FuelId, FriendlyName = "Fuel", NameResourceKey = "FuelMode", Glyph = "\uEADA", GroupType = CategoryGroupType.Everyday, VirtualKey = MyVirtualKey.None, AccessKey = "XF", SupportsNegative = PositiveOnly },
         };
 
         public static void SetCurrentUser(string userId)

@@ -4,11 +4,13 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Numerics;
 
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Automation;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Input;
+using Windows.UI.Xaml.Media;
 
 using CalculatorApp.ViewModel.Common;
 
@@ -24,11 +26,13 @@ namespace CalculatorApp
         private readonly Dictionary<ViewMode, Control> m_firstInputs = new Dictionary<ViewMode, Control>();
         private readonly ScrollViewer m_scroller = new ScrollViewer();
         private ViewMode m_mode = ViewMode.None;
+        private double m_width = 480;
 
         public EverydayCalculator()
         {
             // The top margin keeps the content below the mode header.
             m_scroller.Margin = new Thickness(0, 48, 0, 0);
+            SizeChanged += OnControlSizeChanged;
             Content = m_scroller;
         }
 
@@ -41,6 +45,7 @@ namespace CalculatorApp
             }
             m_mode = mode;
             m_scroller.Content = page;
+            Arrange((Grid)page, m_width);
             m_scroller.ChangeView(null, 0, null, true);
         }
 
@@ -55,7 +60,7 @@ namespace CalculatorApp
         private UIElement CreatePage(ViewMode mode)
         {
             var inputs = new StackPanel { Spacing = 12 };
-            var results = new StackPanel { Spacing = 8, Margin = new Thickness(0, 24, 0, 0) };
+            var results = new StackPanel { Spacing = 8 };
 
             switch (mode)
             {
@@ -65,13 +70,61 @@ namespace CalculatorApp
                 case ViewMode.Loan: BuildLoan(mode, inputs, results); break;
                 case ViewMode.Investment: BuildInvestment(mode, inputs, results); break;
                 case ViewMode.Vat: BuildTax(mode, inputs, results); break;
+                case ViewMode.Percent: BuildPercent(mode, inputs, results); break;
+                case ViewMode.Split: BuildSplit(mode, inputs, results); break;
+                case ViewMode.Numeral: BuildNumeral(mode, inputs, results); break;
+                case ViewMode.Fuel: BuildFuel(mode, inputs, results); break;
                 default: throw new ArgumentOutOfRangeException(nameof(mode));
             }
 
-            var panel = new StackPanel { MaxWidth = 480, Margin = new Thickness(16, 8, 16, 24) };
+            var card = new Border
+            {
+                Child = results,
+                Padding = new Thickness(16),
+                CornerRadius = new CornerRadius(8),
+                BorderThickness = new Thickness(1),
+                BorderBrush = (Brush)Application.Current.Resources["SystemControlForegroundBaseLowBrush"],
+                VerticalAlignment = VerticalAlignment.Top
+            };
+
+            var panel = new Grid
+            {
+                HorizontalAlignment = HorizontalAlignment.Left,
+                Margin = new Thickness(16, 8, 16, 24),
+                ColumnSpacing = 24,
+                RowSpacing = 16
+            };
+            panel.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            panel.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            panel.ColumnDefinitions.Add(new ColumnDefinition());
+            panel.ColumnDefinitions.Add(new ColumnDefinition());
             panel.Children.Add(inputs);
-            panel.Children.Add(results);
+            panel.Children.Add(card);
+            Arrange(panel, m_width);
             return panel;
+        }
+
+        // The width comes from the control itself, so it follows every window resize.
+        private void OnControlSizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            m_width = e.NewSize.Width;
+            if (m_scroller.Content is Grid panel)
+            {
+                Arrange(panel, m_width);
+            }
+        }
+
+        private static void Arrange(Grid panel, double width)
+        {
+            double available = Math.Max(0, width - 32);
+            bool wide = available >= 640;
+            panel.Width = Math.Min(available, wide ? 840 : 480);
+            panel.ColumnDefinitions[1].Width = wide ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+            panel.ColumnSpacing = wide ? 24 : 0;
+
+            var card = (FrameworkElement)panel.Children[1];
+            Grid.SetColumn(card, wide ? 1 : 0);
+            Grid.SetRow(card, wide ? 0 : 1);
         }
 
         private void BuildAge(ViewMode mode, Panel inputs, Panel results)
@@ -136,25 +189,36 @@ namespace CalculatorApp
 
         private void BuildBmi(ViewMode mode, Panel inputs, Panel results)
         {
+            var age = NumberInput(inputs, "Everyday_AgeYears");
+            var sex = ChoiceInput(inputs, "Everyday_Sex", Text("Everyday_Male"), Text("Everyday_Female"));
             var weight = NumberInput(inputs, "Everyday_WeightKg");
             var height = NumberInput(inputs, "Everyday_HeightCm");
-            m_firstInputs[mode] = weight;
+            m_firstInputs[mode] = age;
 
-            Bind(results, new[] { weight, height }, v =>
+            var update = Bind(results, new[] { age, weight, height }, v =>
             {
-                if (v[0] <= 0 || v[0] > 700 || v[1] < 50 || v[1] > 280) return false;
-                double bmi = EverydayMath.Bmi(v[0], v[1]);
+                if (v[0] > 130 || v[1] <= 0 || v[1] > 700 || v[2] < 30 || v[2] > 280) return false;
+                double bmi = EverydayMath.Bmi(v[1], v[2]);
                 // Classify the value as displayed, so "25.0" is never labelled "Normal".
                 double shown = Math.Round(bmi, 1, MidpointRounding.AwayFromZero);
-                double square = (v[1] / 100) * (v[1] / 100);
+                double square = (v[2] / 100) * (v[2] / 100);
 
                 Result(results, "Everyday_Bmi", shown.ToString("N1", CultureInfo.CurrentCulture));
-                Result(results, "Everyday_Category", Text("Everyday_" + EverydayMath.Classify(shown)));
-                Result(results, "Everyday_HealthyWeight", Format("Everyday_KgRange",
-                    (18.5 * square).ToString("N1", CultureInfo.CurrentCulture),
-                    (24.9 * square).ToString("N1", CultureInfo.CurrentCulture)));
+                Result(results, "Everyday_Category",
+                    Text("Everyday_" + EverydayMath.Classify(shown, v[0], sex.SelectedIndex == 1)));
+                if (v[0] >= 19)
+                {
+                    Result(results, "Everyday_HealthyWeight", Format("Everyday_KgRange",
+                        (18.5 * square).ToString("N1", CultureInfo.CurrentCulture),
+                        (24.9 * square).ToString("N1", CultureInfo.CurrentCulture)));
+                }
+                else
+                {
+                    Message(results, "Everyday_ChildNote");
+                }
                 return true;
             });
+            sex.SelectionChanged += (s, e) => update();
         }
 
         private void BuildLoan(ViewMode mode, Panel inputs, Panel results)
@@ -233,6 +297,93 @@ namespace CalculatorApp
             kind.SelectionChanged += (s, e) => update();
         }
 
+        private void BuildPercent(ViewMode mode, Panel inputs, Panel results)
+        {
+            var number = NumberInput(inputs, "Everyday_NumberA");
+            var other = NumberInput(inputs, "Everyday_NumberB");
+            m_firstInputs[mode] = number;
+
+            Bind(results, new[] { number, other }, v =>
+            {
+                if (v[0] > 1e15 || v[1] > 1e15) return false;
+                double part = v[0] * v[1] / 100;
+                Result(results, "Everyday_PercentOf", Money(part));
+                Result(results, "Everyday_PercentAdd", Money(v[0] + part));
+                Result(results, "Everyday_PercentSubtract", Money(v[0] - part));
+                if (v[1] != 0)
+                {
+                    Result(results, "Everyday_PercentRatio", Money(v[0] / v[1] * 100) + " %");
+                }
+                return true;
+            });
+        }
+
+        private void BuildSplit(ViewMode mode, Panel inputs, Panel results)
+        {
+            var total = NumberInput(inputs, "Everyday_Bill");
+            var people = NumberInput(inputs, "Everyday_People");
+            var tip = NumberInput(inputs, "Everyday_Tip");
+            tip.Text = "0";
+            m_firstInputs[mode] = total;
+
+            Bind(results, new[] { total, people, tip }, v =>
+            {
+                if (v[0] > 1e15 || v[1] < 1 || v[1] > 1000 || v[1] != Math.Floor(v[1]) || v[2] > 100) return false;
+                double tips = v[0] * v[2] / 100;
+                Result(results, "Everyday_PerPerson", Money((v[0] + tips) / v[1]));
+                Result(results, "Everyday_TipAmount", Money(tips));
+                Result(results, "Everyday_BillTotal", Money(v[0] + tips));
+                return true;
+            });
+        }
+
+        private void BuildNumeral(ViewMode mode, Panel inputs, Panel results)
+        {
+            var number = new TextBox { Header = Text("Everyday_Number"), MaxLength = 64 };
+            inputs.Children.Add(number);
+            var from = ChoiceInput(inputs, "Everyday_FromBase",
+                Text("Everyday_Decimal"), Text("Everyday_Binary"), Text("Everyday_Octal"), Text("Everyday_Hex"));
+            int[] bases = { 10, 2, 8, 16 };
+            m_firstInputs[mode] = number;
+
+            void Update()
+            {
+                results.Children.Clear();
+                if (!EverydayMath.TryParseInBase(number.Text, bases[from.SelectedIndex], out BigInteger value))
+                {
+                    Message(results, string.IsNullOrWhiteSpace(number.Text) ? "Everyday_EnterValues" : "Everyday_Invalid");
+                    return;
+                }
+
+                Result(results, "Everyday_Decimal", EverydayMath.ToBase(value, 10));
+                Result(results, "Everyday_Binary", EverydayMath.ToBase(value, 2));
+                Result(results, "Everyday_Octal", EverydayMath.ToBase(value, 8));
+                Result(results, "Everyday_Hex", EverydayMath.ToBase(value, 16));
+            }
+
+            number.TextChanged += (s, e) => Update();
+            from.SelectionChanged += (s, e) => Update();
+            Update();
+        }
+
+        private void BuildFuel(ViewMode mode, Panel inputs, Panel results)
+        {
+            var distance = NumberInput(inputs, "Everyday_Distance");
+            var consumption = NumberInput(inputs, "Everyday_Consumption");
+            var price = NumberInput(inputs, "Everyday_FuelPrice");
+            m_firstInputs[mode] = distance;
+
+            Bind(results, new[] { distance, consumption, price }, v =>
+            {
+                if (v[0] > 1e9 || v[1] > 1000 || v[2] > 1e9) return false;
+                double liters = v[0] * v[1] / 100;
+                Result(results, "Everyday_Liters", Money(liters));
+                Result(results, "Everyday_TripCost", Money(liters * v[2]));
+                Result(results, "Everyday_CostPerKm", Money(v[1] * v[2] / 100));
+                return true;
+            });
+        }
+
         // Recalculates on every edit. compute returns false when a value is out of range.
         private static Action Bind(Panel results, TextBox[] boxes, Func<double[], bool> compute)
         {
@@ -261,6 +412,18 @@ namespace CalculatorApp
             }
             Update();
             return Update;
+        }
+
+        private static ComboBox ChoiceInput(Panel panel, string key, params string[] items)
+        {
+            var box = new ComboBox { Header = Text(key), HorizontalAlignment = HorizontalAlignment.Stretch };
+            foreach (var item in items)
+            {
+                box.Items.Add(item);
+            }
+            box.SelectedIndex = 0;
+            panel.Children.Add(box);
+            return box;
         }
 
         private static TextBox NumberInput(Panel panel, string key)
