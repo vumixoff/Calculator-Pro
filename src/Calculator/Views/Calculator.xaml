@@ -665,7 +665,7 @@
                         ExitDisplayModeOnAccessKeyInvoked="False"
                         TabIndex="2"
                         ToolTipService.ToolTip="{utils:ResourceString Name=HistoryButton/[using:Windows.UI.Xaml.Controls]ToolTipService/ToolTip}"
-                        Visibility="{x:Bind local:Calculator.ShouldDisplayHistoryButton(ViewModel.IsAlwaysOnTop, ViewModel.IsProgrammer, DockPanel.Visibility), Mode=OneWay}"
+                        Visibility="{x:Bind local:Calculator.ShouldDisplayHistoryButton(ViewModel.IsAlwaysOnTop, ViewModel.IsProgrammer), Mode=OneWay}"
                         IsEnabled="{x:Bind ViewModel.IsAlwaysOnTop, Converter={StaticResource BooleanNegationConverter}, Mode=OneWay}">
                     <FlyoutBase.AttachedFlyout>
                         <Flyout x:Name="HistoryFlyout"

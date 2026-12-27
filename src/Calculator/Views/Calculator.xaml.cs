@@ -240,9 +240,9 @@ namespace CalculatorApp
         }
 
         // Methods used by native bindings
-        public static Visibility ShouldDisplayHistoryButton(bool isAlwaysOnTop, bool isProgrammer, Visibility dockPanelVisibility)
+        public static Visibility ShouldDisplayHistoryButton(bool isAlwaysOnTop, bool isProgrammer)
         {
-            return !isAlwaysOnTop && !isProgrammer && dockPanelVisibility == Visibility.Collapsed ? Visibility.Visible : Visibility.Collapsed;
+            return !isAlwaysOnTop && !isProgrammer ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e)
@@ -312,6 +312,38 @@ namespace CalculatorApp
             CloseMemoryFlyout();
 
             VisualStateManager.GoToState(this, state, true);
+            UpdateDock();
+        }
+
+        // The history button docks the panel beside the keypad when the window has room for it.
+        // It never appears by itself: a window that gets too narrow also forgets the choice.
+        private void UpdateDock()
+        {
+            if (ActualWidth < MinDockWidth)
+            {
+                m_historyPinned = false;
+            }
+
+            bool show = m_historyPinned && !IsProgrammer && !IsAlwaysOnTop;
+            if (show == (DockPanel.Visibility == Visibility.Visible))
+            {
+                return;
+            }
+
+            if (show)
+            {
+                CloseHistoryFlyout();
+                CloseMemoryFlyout();
+                // An element can have one parent only.
+                HistoryFlyout.Content = null;
+                MemoryFlyout.Content = null;
+            }
+
+            DockPanel.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+            ColumnMain.Width = new GridLength(show ? 320 : 1, GridUnitType.Star);
+            ColumnHistory.Width = show ? new GridLength(240, GridUnitType.Star) : new GridLength(0);
+            M6.Width = show ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+            AutomationProperties.SetName(HistoryButton, show ? m_closeHistoryFlyoutAutomationName : m_openHistoryFlyoutAutomationName);
         }
 
         private void UpdateMemoryState()
@@ -356,6 +388,7 @@ namespace CalculatorApp
                 // docked view
                 CloseHistoryFlyout();
                 SetChildAsHistory();
+                m_historyList.RowHeight = GridLength.Auto;
 
                 if (!IsProgrammer && m_IsLastFlyoutHistory)
                 {
@@ -637,6 +670,12 @@ namespace CalculatorApp
 
         private void Calculator_SizeChanged(object sender, SizeChangedEventArgs e)
         {
+            if (m_historyPinned && e.NewSize.Width < MinDockWidth)
+            {
+                UpdateDock();
+                UpdatePanelViewState();
+            }
+
             if (ViewModel.IsAlwaysOnTop)
             {
                 AlwaysOnTopResults.UpdateScrollButtons();
@@ -650,6 +689,8 @@ namespace CalculatorApp
         private bool m_isLastAnimatedInProgrammer;
         private bool m_IsLastFlyoutMemory = false;
         private bool m_IsLastFlyoutHistory = false;
+        private const double MinDockWidth = 560;
+        private bool m_historyPinned;
 
         private string m_openMemoryFlyoutAutomationName;
         private string m_closeMemoryFlyoutAutomationName;
@@ -747,8 +788,21 @@ namespace CalculatorApp
 
         private void ToggleHistoryFlyout(object parameter)
         {
-            if (ViewModel.IsProgrammer || DockPanel.Visibility == Visibility.Visible)
+            if (ViewModel.IsProgrammer || ViewModel.IsAlwaysOnTop)
             {
+                return;
+            }
+
+            if (m_historyPinned || (!m_fIsHistoryFlyoutOpen && ActualWidth >= MinDockWidth))
+            {
+                m_historyPinned = !m_historyPinned;
+                if (m_historyPinned)
+                {
+                    m_IsLastFlyoutHistory = true;
+                    m_IsLastFlyoutMemory = false;
+                }
+                UpdateDock();
+                UpdatePanelViewState();
                 return;
             }
 

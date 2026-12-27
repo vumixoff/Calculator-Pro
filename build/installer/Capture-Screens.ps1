@@ -54,38 +54,19 @@ function Fill($values) {
 }
 
 function Keys($text) { [Win]::SetForegroundWindow($handle) | Out-Null; [System.Windows.Forms.SendKeys]::SendWait($text); Start-Sleep 2 }
-Size 500 800
-if (Go 'Currency') { Start-Sleep 10; Keys '1000'; Shot '01-currency' }
-if (Go 'Length') { Keys '5'; Shot '02-length' }
-Size 1100 820
-if (Go 'Age') { Shot '03-age' }
-if (Go 'Discount') { Fill @('1 000,50','20'); Shot '04-discount' }
-if (Go 'Bmi') { Fill @('30','70,5','175'); Shot '05-bmi' }
-if (Go 'Loan') { Fill @('1.000.000','12,5','60'); Shot '06-loan' }
-if (Go 'Investment') { Fill @('100000','5000','10','10'); Shot '07-invest' }
-if (Go 'Vat') { Fill @('1000','20'); Shot '08-vat' }
-if (Go 'Percent') { Fill @('200','15'); Shot '09-percent' }
-if (Go 'Split') { Fill @('3000','4','10'); Shot '10-split' }
-if (Go 'Numeral') { Fill @('255'); Shot '11-numeral' }
-Size 420 700
-if (Go 'Fuel') { Fill @('500','8','60'); Shot '12-fuel-narrow' }
-
-# Restart while an everyday page is open: it has to come back.
-Get-Process | Where-Object { $_.ProcessName -like 'Calculator*' } | Stop-Process -Force
-$app = Get-AppxPackage -Name Vumixoff.CalculatorPro
-Start-Process "shell:AppsFolder\$($app.PackageFamilyName)!App"
-Start-Sleep 10
-$window = $A::RootElement.FindFirst($Scope::Children, (New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, 'Calculator Pro')))
-if ($window) {
-    $handle = [IntPtr]$window.Current.NativeWindowHandle
-    Size 500 800; Shot '13-restart'
-    if (Go 'Standard') { Keys '12{ADD}30{ENTER}'; Shot '14-standard' }
-    $toggle = Find 'TogglePaneButton'
-    $toggle.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 1
-    $settings = Find 'SettingsItem'
-    $settings.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select(); Start-Sleep 3
-    Shot '15-settings'
-} else { Write-Host '::error::the app did not come back after restart' }
+function History { $b = Find 'HistoryButton'; if ($b) { $b.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 2 } else { Write-Host '::warning::no history button' } }
+Size 1600 900
+if (Go 'Standard') {
+    Keys '12{ADD}30{ENTER}'; Shot '01-wide-closed'
+    History; Shot '02-wide-docked'
+    History; Shot '03-wide-closed-again'
+    History; Size 420 750; Shot '04-narrow'
+    History; Shot '05-narrow-flyout'
+    History; Size 1600 900; Shot '06-wide-after-narrow'
+    History; if (Go 'Scientific') { Shot '07-scientific-docked' }
+    if (Go 'Programmer') { Shot '08-programmer' }
+    if (Go 'Standard') { Shot '09-standard-docked'; Keys '5{MULTIPLY}5{ENTER}'; Shot '10-new-entry' }
+}
 
 Push-Location $shots
 git init -q
