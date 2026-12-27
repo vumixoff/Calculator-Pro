@@ -486,7 +486,7 @@ namespace CalculatorApp
         // The converter and the everyday calculators share a journal; it opens at the right when there is room.
         private const double MinJournalDockWidth = 640;
         private readonly JournalView m_journal = new JournalView();
-        private readonly Flyout m_journalFlyout = new Flyout();
+        private readonly wuxc.Flyout m_journalFlyout = new wuxc.Flyout();
         private bool m_journalPinned;
 
         private static bool HasJournal(ViewMode mode) =>
