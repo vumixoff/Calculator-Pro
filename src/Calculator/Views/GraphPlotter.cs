@@ -37,6 +37,11 @@ namespace CalculatorApp
         private readonly Func<double, double>[] m_functions = new Func<double, double>[3];
         private readonly TextBlock m_status = new TextBlock { Opacity = 0.8, TextWrapping = TextWrapping.Wrap };
 
+        private readonly TextBlock m_error = new TextBlock
+        {
+            Foreground = new SolidColorBrush(Palette[1]), TextWrapping = TextWrapping.Wrap, Visibility = Visibility.Collapsed
+        };
+
         private double m_centerX;
         private double m_centerY;
         private double m_scale = DefaultScale;
@@ -73,8 +78,11 @@ namespace CalculatorApp
             }));
 
             var top = new StackPanel { Spacing = 8, MaxWidth = 640, Margin = new Thickness(12, 0, 12, 8) };
+            // In a narrow window the inputs would cover the mode name, so they start below it.
+            SizeChanged += (s, e) => top.Margin = new Thickness(12, e.NewSize.Width < 1100 ? 48 : 0, 12, 8);
             top.Children.Add(inputs);
             top.Children.Add(buttons);
+            top.Children.Add(m_error);
             top.Children.Add(m_status);
 
             var root = new Grid();
@@ -165,7 +173,9 @@ namespace CalculatorApp
                     wrong = Text("Graph_Error") + " y" + (i + 1);
                 }
             }
-            m_status.Text = wrong ?? Text("Graph_Hint");
+            m_error.Text = wrong ?? "";
+            m_error.Visibility = wrong == null ? Visibility.Collapsed : Visibility.Visible;
+            m_status.Text = Text("Graph_Hint");
             Draw();
         }
 

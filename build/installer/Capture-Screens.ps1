@@ -74,7 +74,7 @@ if (Go 'Graphing') {
     [Win]::SetForegroundWindow($handle) | Out-Null
     [Win]::SetCursorPos([int]($r.X + 700), [int]($r.Y + 600)) | Out-Null; Start-Sleep -Milliseconds 300
     [Win]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 200
-    [Win]::SetCursorPos([int]($r.X + 850), [int]($r.Y + 650)) | Out-Null; Start-Sleep -Milliseconds 300
+    foreach ($step in 1..15) { [Win]::mouse_event(1, 12, 4, 0, 0); Start-Sleep -Milliseconds 40 }
     [Win]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 1; Shot '04-graph-dragged'
     [Win]::mouse_event(0x800, 0, 0, 360, 0); Start-Sleep 1
     [Win]::SetCursorPos([int]($r.X + 900), [int]($r.Y + 600)) | Out-Null; Start-Sleep 1; Shot '05-graph-zoom-trace'
@@ -85,6 +85,16 @@ if (Go 'Standard') { Keys '2{ADD}2{ENTER}'; Shot '08-standard' }
 if (Go 'Graphing') { Shot '09-graph-again' }
 Press-Button 'SettingsItem'; Start-Sleep 2; Shot '10-settings'
 if (-not (Find 'BinaryUnitsSwitch')) { Press-Button 'TogglePaneButton'; Press-Button 'SettingsItem'; Start-Sleep 2; Shot '11-settings' }
+$switch = Find 'BinaryUnitsSwitch'
+if ($switch) {
+    $switch.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Toggle(); Start-Sleep 2
+    Get-Process | Where-Object { $_.Path -like "$($app.InstallLocation)*" } | Stop-Process -Force; Start-Sleep 3
+    Start-Process "shell:AppsFolder\$($app.PackageFamilyName)!App"; Start-Sleep 10
+    $window = $A::RootElement.FindFirst($Scope::Children, (New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, 'Calculator Pro')))
+    $handle = [IntPtr]$window.Current.NativeWindowHandle
+    Size 1600 900
+    if (Go 'Data') { Keys '1000'; Start-Sleep 2; Shot '12-data-decimal' }
+}
 Write-Host "::notice::alive=$(@(Get-Process | Where-Object { $_.ProcessName -like 'Calculator*' }).Count)"
 
 Push-Location $shots
