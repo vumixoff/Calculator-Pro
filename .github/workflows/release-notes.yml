@@ -1,0 +1,25 @@
+name: Оформить релизы
+# Запускается только вручную: Actions → «Оформить релизы» → Run workflow.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+    - name: Описания и пометки «бета» / «стабильная»
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        for v in 1.0 1.1 1.2 1.3 1.4 1.5 1.6; do
+          id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$v" -q .id)
+          case $v in
+            1.5) label=стабильная; beta=false; latest=false ;;
+            1.6) label=стабильная; beta=false; latest=true ;;
+            *)   label=бета; beta=true; latest=false ;;
+          esac
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$id" -f name="Calculator Pro $v ($label)" \
+            -F body=@.github/release-notes/$v.md -F prerelease=$beta -f make_latest=$latest -q .name
+        done
