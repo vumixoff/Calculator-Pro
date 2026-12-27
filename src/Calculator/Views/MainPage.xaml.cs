@@ -348,6 +348,7 @@ namespace CalculatorApp
                 }
 
                 Journal.Commit();
+                ResetConverterJournal();
                 ShowHideControls(newValue);
                 UpdateJournal();
 
@@ -494,6 +495,7 @@ namespace CalculatorApp
 
         private void JournalButtonClick(object sender, RoutedEventArgs e)
         {
+            RecordConversion();
             Journal.Commit();
             if (ActualWidth >= MinJournalDockWidth)
             {
@@ -533,25 +535,74 @@ namespace CalculatorApp
         }
 
         // Converter values are recorded from its view model, so the converter itself stays untouched.
+        // They are read once changes pause: in between, units and values may not match each other.
+        private DispatcherTimer m_converterTimer;
+        // What the converter showed right after it was opened; that is not a calculation yet.
+        private string m_converterBaseline;
+
         private void OnConverterPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            var converter = (UnitConverterViewModel)sender;
             if (e.PropertyName != "Value1" && e.PropertyName != "Value2" && e.PropertyName != "Unit1" && e.PropertyName != "Unit2")
             {
                 return;
             }
-            if (!NavCategory.IsConverterViewMode(ViewModel.Mode) || converter.Unit1 == null || converter.Unit2 == null
+
+            if (m_converterTimer == null)
+            {
+                m_converterTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.5) };
+                m_converterTimer.Tick += (s, args) => RecordConversion();
+            }
+            m_converterTimer.Stop();
+            m_converterTimer.Start();
+        }
+
+        // Runs after everything a mode switch has queued.
+        private void ResetConverterJournal()
+        {
+            _ = Dispatcher.RunAsync(CoreDispatcherPriority.Low, () =>
+            {
+                m_converterTimer?.Stop();
+                m_converterBaseline = NavCategory.IsConverterViewMode(ViewModel.Mode) ? Snapshot(out _, out _, out _) : null;
+            });
+        }
+
+        private string Snapshot(out string key, out string from, out string to)
+        {
+            key = from = to = null;
+            var converter = ViewModel.ConverterViewModel;
+            if (converter?.Unit1 == null || converter.Unit2 == null
                 || string.IsNullOrEmpty(converter.Value1) || string.IsNullOrEmpty(converter.Value2)
                 || converter.Value1 == "0" || converter.Value2 == "0")
             {
-                return;
+                return null;
             }
 
             bool reversed = converter.Value2Active;
-            string from = (reversed ? converter.Value2 : converter.Value1) + " " + (reversed ? converter.Unit2 : converter.Unit1).Name;
-            string to = (reversed ? converter.Value1 : converter.Value2) + " " + (reversed ? converter.Unit1 : converter.Unit2).Name;
-            Journal.Propose(ViewModel.CategoryName,
-                ViewModel.CategoryName + converter.Unit1.Name + converter.Unit2.Name, from, "= " + to);
+            key = ViewModel.CategoryName + converter.Unit1.Name + converter.Unit2.Name;
+            from = (reversed ? converter.Value2 : converter.Value1) + " " + (reversed ? converter.Unit2 : converter.Unit1).Name;
+            to = "= " + (reversed ? converter.Value1 : converter.Value2) + " " + (reversed ? converter.Unit1 : converter.Unit2).Name;
+            return from + to;
+        }
+
+        private void RecordConversion()
+        {
+            if (m_converterTimer == null || !m_converterTimer.IsEnabled)
+            {
+                return;
+            }
+            m_converterTimer.Stop();
+
+            if (!NavCategory.IsConverterViewMode(ViewModel.Mode))
+            {
+                return;
+            }
+            string shown = Snapshot(out var key, out var from, out var to);
+            if (shown != null && shown != m_converterBaseline)
+            {
+                m_converterBaseline = null;
+                Journal.Propose(ViewModel.CategoryName, key, from, to);
+                Journal.Commit();
+            }
         }
 
         private void ShowHideControls(ViewMode mode)

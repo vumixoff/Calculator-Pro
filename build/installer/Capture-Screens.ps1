@@ -74,9 +74,9 @@ if (Go 'Length') {
 if (Go 'Temperature') { Keys '100'; Start-Sleep 2; Shot '05-temperature-journal' }
 if (Go 'Data') { Keys '1000'; Start-Sleep 2; Shot '06-data-journal' }
 if (Go 'Discount') { Fill @('2500','15'); Start-Sleep 2; Shot '07-discount-journal' }
-if (Go 'Bmi') { Fill @('180','75'); Start-Sleep 2; Shot '08-bmi-journal' }
+if (Go 'Bmi') { Fill @('25','75','180'); Start-Sleep 2; Shot '08-bmi-journal' }
 if (Go 'Standard') { Shot '09-standard' }
-if (Go 'Length') { Shot '10-length-still-docked'; Size 500 800; Shot '11-narrow'; Press-Button 'JournalButton'; Shot '12-narrow-flyout'; Keys '{ESC}'; Size 1600 900; Shot '13-wide-after-narrow' }
+if (Go 'Length') { Start-Sleep 3; Shot '10-length-still-docked'; Size 500 800; Shot '11-narrow'; Press-Button 'JournalButton'; Shot '12-narrow-flyout'; Keys '{ESC}'; Size 1600 900; Shot '13-wide-after-narrow' }
 Press-Button 'TogglePaneButton'
 $g = Find 'Graphing'
 if (-not $g) { $sc = Find 'MenuItemsScrollViewer'; $g = Find 'Graphing' }
