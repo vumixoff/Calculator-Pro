@@ -963,6 +963,8 @@
     </UserControl.Resources>
 
     <Grid x:Name="DateCalculatorGrid"
+          MaxWidth="456"
+          MaxHeight="440"
           Margin="16,0,16,0"
           AutomationProperties.LandmarkType="Main">
         <Grid.ColumnDefinitions>
@@ -984,8 +986,6 @@
                         <AdaptiveTrigger MinWindowWidth="480"/>
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
-                        <Setter Target="C0.Width" Value="456"/>
-                        <Setter Target="C1.Width" Value="*"/>
                         <Setter Target="DateDiffAllUnitsResultLabel.FontSize" Value="20"/>
                     </VisualState.Setters>
                 </VisualState>

@@ -4729,4 +4729,13 @@
   <data name="ForkLink" xml:space="preserve">
     <value>Calculator Pro на GitHub</value>
   </data>
+  <data name="Journal_Title" xml:space="preserve">
+    <value>Журнал</value>
+  </data>
+  <data name="Journal_Clear" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="Journal_Empty" xml:space="preserve">
+    <value>Здесь пока пусто.</value>
+  </data>
 </root>

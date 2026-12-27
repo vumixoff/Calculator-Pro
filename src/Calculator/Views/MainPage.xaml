@@ -132,6 +132,28 @@
                              UseSystemFocusVisuals="True"
                              Visibility="{x:Bind Popup.IsOpen, Mode=OneWay, Converter={StaticResource BooleanToVisibilityNegationConverter}}">
             <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition x:Name="JournalColumn" Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Border x:Name="JournalHolder"
+                        Grid.Column="1"
+                        Width="300"
+                        Visibility="Collapsed"/>
+
+                <Button x:Name="JournalButton"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Style="{StaticResource SquareIconButtonStyle}"
+                        AutomationProperties.AutomationId="JournalButton"
+                        AutomationProperties.Name="{utils:ResourceString Name=Journal_Title}"
+                        Canvas.ZIndex="1"
+                        Click="JournalButtonClick"
+                        Content="&#xE81C;"
+                        ToolTipService.ToolTip="{utils:ResourceString Name=Journal_Title}"
+                        Visibility="Collapsed"/>
+
                 <Grid>
                     <Border x:Name="CalcHolder">
                         <!-- PLACEHOLDER!!!! This is where the calculator goes when it is delay loaded -->

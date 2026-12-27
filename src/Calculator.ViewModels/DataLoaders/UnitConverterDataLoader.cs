@@ -797,6 +797,21 @@ namespace CalculatorApp.ViewModel.DataLoaders
                 explicitConversions[from.Key] = targets;
             }
 
+            // The pairs of the original calculator keep its own constants.
+            const double FiveNinths = 0.55555555555555555555555555555556;
+            var celsius = explicitConversions[Temperature_DegreesCelsius];
+            celsius[Temperature_DegreesCelsius] = (1, 0, false);
+            celsius[Temperature_DegreesFahrenheit] = (1.8, 32, false);
+            celsius[Temperature_Kelvin] = (1, 273.15, false);
+            var fahrenheit = explicitConversions[Temperature_DegreesFahrenheit];
+            fahrenheit[Temperature_DegreesCelsius] = (FiveNinths, -32, true);
+            fahrenheit[Temperature_DegreesFahrenheit] = (1, 0, false);
+            fahrenheit[Temperature_Kelvin] = (FiveNinths, 459.67, true);
+            var kelvin = explicitConversions[Temperature_Kelvin];
+            kelvin[Temperature_DegreesCelsius] = (1, -273.15, true);
+            kelvin[Temperature_DegreesFahrenheit] = (1.8, -459.67, false);
+            kelvin[Temperature_Kelvin] = (1, 0, false);
+
             // Build unit lookup by ID
             var allUnitsById = new Dictionary<int, UnitWrapper>();
             foreach (var kvp in _unitsByCategory)

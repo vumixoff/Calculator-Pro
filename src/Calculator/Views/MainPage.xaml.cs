@@ -50,6 +50,7 @@ namespace CalculatorApp
 
             Application.Current.Suspending += App_Suspending;
             ViewModel.PropertyChanged += OnAppPropertyChanged;
+            SizeChanged += (s, e) => UpdateJournal();
             m_accessibilitySettings = new AccessibilitySettings();
 
             if (Utilities.GetIntegratedDisplaySize(out var sizeInInches))
@@ -346,10 +347,16 @@ namespace CalculatorApp
                         break;
                 }
 
+                Journal.Commit();
                 ShowHideControls(newValue);
+                UpdateJournal();
 
                 UpdateViewState();
                 SetDefaultFocus();
+            }
+            else if (propertyName == nameof(ApplicationViewModel.IsAlwaysOnTop))
+            {
+                UpdateJournal();
             }
             else if (propertyName == nameof(ApplicationViewModel.CategoryName))
             {
@@ -474,6 +481,77 @@ namespace CalculatorApp
         {
             var bounds = Window.Current.Bounds;
             ViewModel.ToggleAlwaysOnTop(bounds.Width, bounds.Height);
+        }
+
+        // The converter and the everyday calculators share a journal; it opens at the right when there is room.
+        private const double MinJournalDockWidth = 640;
+        private readonly JournalView m_journal = new JournalView();
+        private readonly Flyout m_journalFlyout = new Flyout();
+        private bool m_journalPinned;
+
+        private static bool HasJournal(ViewMode mode) =>
+            NavCategory.IsConverterViewMode(mode) || NavCategory.IsEverydayViewMode(mode);
+
+        private void JournalButtonClick(object sender, RoutedEventArgs e)
+        {
+            Journal.Commit();
+            if (ActualWidth >= MinJournalDockWidth)
+            {
+                m_journalPinned = !m_journalPinned;
+                UpdateJournal();
+            }
+            else
+            {
+                JournalHolder.Child = null;
+                m_journal.Width = Math.Min(320, ActualWidth - 32);
+                m_journal.Height = Math.Max(240, ActualHeight * 0.6);
+                m_journalFlyout.Content = m_journal;
+                m_journalFlyout.ShowAt(JournalButton);
+            }
+        }
+
+        private void UpdateJournal()
+        {
+            // It never appears by itself after the window has been made narrow.
+            if (ActualWidth < MinJournalDockWidth)
+            {
+                m_journalPinned = false;
+            }
+
+            bool available = HasJournal(ViewModel.Mode) && !ViewModel.IsAlwaysOnTop;
+            bool docked = available && m_journalPinned;
+            JournalButton.Visibility = BooleanToVisibilityConverter.Convert(available);
+            if (docked)
+            {
+                m_journalFlyout.Hide();
+                m_journalFlyout.Content = null;
+                m_journal.Width = double.NaN;
+                m_journal.Height = double.NaN;
+                JournalHolder.Child = m_journal;
+            }
+            JournalHolder.Visibility = BooleanToVisibilityConverter.Convert(docked);
+        }
+
+        // Converter values are recorded from its view model, so the converter itself stays untouched.
+        private void OnConverterPropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            var converter = (UnitConverterViewModel)sender;
+            if (e.PropertyName != "Value1" && e.PropertyName != "Value2" && e.PropertyName != "Unit1" && e.PropertyName != "Unit2")
+            {
+                return;
+            }
+            if (!NavCategory.IsConverterViewMode(ViewModel.Mode) || converter.Unit1 == null || converter.Unit2 == null
+                || string.IsNullOrEmpty(converter.Value1) || string.IsNullOrEmpty(converter.Value2)
+                || converter.Value1 == "0" || converter.Value2 == "0")
+            {
+                return;
+            }
+
+            bool reversed = converter.Value2Active;
+            string from = (reversed ? converter.Value2 : converter.Value1) + " " + (reversed ? converter.Unit2 : converter.Unit1).Name;
+            string to = (reversed ? converter.Value1 : converter.Value2) + " " + (reversed ? converter.Unit1 : converter.Unit2).Name;
+            Journal.Propose(ViewModel.CategoryName,
+                ViewModel.CategoryName + converter.Unit1.Name + converter.Unit2.Name, from, "= " + to);
         }
 
         private void ShowHideControls(ViewMode mode)
@@ -681,6 +759,7 @@ namespace CalculatorApp
                 };
                 m_converter.ViewModel = ViewModel.ConverterViewModel;
                 m_converter.DataContext = ViewModel.ConverterViewModel;
+                ViewModel.ConverterViewModel.PropertyChanged += OnConverterPropertyChanged;
                 ConverterHolder.Child = m_converter;
             }
         }

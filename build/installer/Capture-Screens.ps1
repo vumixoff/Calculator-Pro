@@ -54,29 +54,36 @@ function Fill($values) {
 }
 
 function Keys($text) { [Win]::SetForegroundWindow($handle) | Out-Null; [System.Windows.Forms.SendKeys]::SendWait($text); Start-Sleep 2 }
-function Press-HistoryButton {
-    $b = Find 'HistoryButton'
-    if (-not $b) { Write-Host '::warning::no history button'; return }
+function Press-Button($id) {
+    $b = Find $id
+    if (-not $b) { Write-Host '::warning::no button $id'; return }
     [Win]::SetForegroundWindow($handle) | Out-Null
     $r = $b.Current.BoundingRectangle
-    Write-Host "::notice::history button $($r.X),$($r.Y) $($r.Width)x$($r.Height) enabled=$($b.Current.IsEnabled) offscreen=$($b.Current.IsOffscreen) window=$($window.Current.BoundingRectangle.Width)"
+    Write-Host "::notice::$id $($r.X),$($r.Y) $($r.Width)x$($r.Height) enabled=$($b.Current.IsEnabled) offscreen=$($b.Current.IsOffscreen) window=$($window.Current.BoundingRectangle.Width)"
     [Win]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null
     Start-Sleep -Milliseconds 300
     [Win]::mouse_event(2, 0, 0, 0, 0); [Win]::mouse_event(4, 0, 0, 0, 0)
     Start-Sleep 2
 }
 Size 1600 900
-if (Go 'Standard') {
-    Keys '12{ADD}30{ENTER}'; Shot '01-wide-closed'
-    Press-HistoryButton; Shot '02-wide-docked'
-    Press-HistoryButton; Shot '03-wide-closed-again'
-    Press-HistoryButton; Size 420 750; Shot '04-narrow'
-    Press-HistoryButton; Shot '05-narrow-flyout'
-    Press-HistoryButton; Size 1600 900; Shot '06-wide-after-narrow'
-    Press-HistoryButton; if (Go 'Scientific') { Shot '07-scientific-docked' }
-    if (Go 'Programmer') { Shot '08-programmer' }
-    if (Go 'Standard') { Shot '09-standard-docked'; Keys '5{MULTIPLY}5{ENTER}'; Shot '10-new-entry' }
+if (Go 'Date') { Shot '01-date-wide'; Size 420 750; Shot '02-date-narrow'; Size 1600 900 }
+if (Go 'Length') {
+    Keys '125'; Start-Sleep 2; Shot '03-length'
+    Press-Button 'JournalButton'; Shot '04-length-journal'
 }
+if (Go 'Temperature') { Keys '100'; Start-Sleep 2; Shot '05-temperature-journal' }
+if (Go 'Data') { Keys '1000'; Start-Sleep 2; Shot '06-data-journal' }
+if (Go 'Discount') { Fill @('2500','15'); Start-Sleep 2; Shot '07-discount-journal' }
+if (Go 'Bmi') { Fill @('180','75'); Start-Sleep 2; Shot '08-bmi-journal' }
+if (Go 'Standard') { Shot '09-standard' }
+if (Go 'Length') { Shot '10-length-still-docked'; Size 500 800; Shot '11-narrow'; Press-Button 'JournalButton'; Shot '12-narrow-flyout'; Keys '{ESC}'; Size 1600 900; Shot '13-wide-after-narrow' }
+Press-Button 'TogglePaneButton'
+$g = Find 'Graphing'
+if (-not $g) { $sc = Find 'MenuItemsScrollViewer'; $g = Find 'Graphing' }
+Write-Host "::notice::graphing item enabled=$($g.Current.IsEnabled)"
+Shot '14-menu'
+Keys '{ESC}'; Keys '%3'; Shot '15-after-alt3'
+Write-Host "::notice::alive=$(@(Get-Process | Where-Object { $_.ProcessName -like 'Calculator*' }).Count)"
 
 Push-Location $shots
 git init -q

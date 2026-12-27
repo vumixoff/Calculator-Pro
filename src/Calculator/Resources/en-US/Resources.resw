@@ -5301,4 +5301,13 @@
   <data name="ForkLink" xml:space="preserve">
     <value>Calculator Pro on GitHub</value>
   </data>
+  <data name="Journal_Title" xml:space="preserve">
+    <value>Journal</value>
+  </data>
+  <data name="Journal_Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Journal_Empty" xml:space="preserve">
+    <value>Nothing here yet.</value>
+  </data>
 </root>

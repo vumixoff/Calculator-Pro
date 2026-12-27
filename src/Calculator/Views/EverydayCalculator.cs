@@ -80,6 +80,14 @@ namespace CalculatorApp
                 default: throw new ArgumentOutOfRangeException(nameof(mode));
             }
 
+            // Subscribed after the page's own handlers, so the results are already up to date.
+            foreach (var input in inputs.Children)
+            {
+                if (input is TextBox text) text.TextChanged += (s, e) => Record(mode, inputs, results);
+                else if (input is ComboBox combo) combo.SelectionChanged += (s, e) => Record(mode, inputs, results);
+                else if (input is CalendarDatePicker date) date.DateChanged += (s, e) => Record(mode, inputs, results);
+            }
+
             var card = new Border
             {
                 Child = results,
@@ -108,6 +116,36 @@ namespace CalculatorApp
             inputs.SizeChanged += (s, e) => Arrange(panel);
             Arrange(panel);
             return panel;
+        }
+
+        private void Record(ViewMode mode, Panel inputs, Panel results)
+        {
+            var given = new List<string>();
+            foreach (var input in inputs.Children)
+            {
+                if (input is TextBox text && text.Text.Length > 0) given.Add(text.Header + ": " + text.Text);
+                else if (input is ComboBox combo) given.Add(combo.Header + ": " + combo.SelectedItem);
+                else if (input is CalendarDatePicker date && date.Date != null)
+                {
+                    given.Add(date.Header + ": " + date.Date.Value.ToString("d", CultureInfo.CurrentCulture));
+                }
+            }
+
+            // Result rows are panels; a page without them only shows a message.
+            var found = new List<string>();
+            foreach (var row in results.Children)
+            {
+                if (row is StackPanel panel && panel.Children.Count == 2)
+                {
+                    found.Add(((TextBlock)panel.Children[0]).Text + ": " + ((TextBlock)panel.Children[1]).Text);
+                }
+            }
+
+            if (found.Count > 0 && mode == m_mode)
+            {
+                string title = NavCategoryStates.GetNameResourceKey(mode);
+                Journal.Propose(Text(title), title, string.Join("\n", given), string.Join("\n", found));
+            }
         }
 
         // The width comes from the control itself, so it follows every window resize.
