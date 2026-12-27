@@ -170,7 +170,7 @@ namespace CalculatorApp
         private void SetVersionString()
         {
             PackageVersion version = Package.Current.Id.Version;
-            AboutExpander.Header = AppResourceProvider.GetInstance().GetResourceString("AppName");
+            AboutExpander.Header = Package.Current.DisplayName;
             AboutBuildVersion.Text = version.Major + "." + version.Minor + "." + version.Build + "." + version.Revision;
         }
 

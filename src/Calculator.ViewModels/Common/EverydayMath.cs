@@ -37,7 +37,10 @@ namespace CalculatorApp.ViewModel.Common
         /// <summary>
         /// Parses a finite, non-negative number; accepts both "." and "," as the decimal separator.
         /// </summary>
-        public static bool TryParse(string text, out double value)
+        public static bool TryParse(string text, out double value) =>
+            TryParse(text, CultureInfo.CurrentCulture.NumberFormat, out value);
+
+        public static bool TryParse(string text, NumberFormatInfo format, out double value)
         {
             value = 0;
             if (string.IsNullOrWhiteSpace(text))
@@ -52,6 +55,27 @@ namespace CalculatorApp.ViewModel.Common
             if (comma >= 0 && dot >= 0)
             {
                 s = comma > dot ? s.Replace(".", "") : s.Replace(",", "");
+            }
+            else
+            {
+                char separator = comma >= 0 ? ',' : '.';
+                int first = s.IndexOf(separator);
+                int last = s.LastIndexOf(separator);
+                // A separator that repeats ("1,000,000"), or is the culture's group separator
+                // before three digits ("1,000" in English), separates thousands.
+                if (first > 0 && (first != last
+                    || (format.NumberGroupSeparator == separator.ToString() && s.Length - last == 4 && s.TrimStart('0').IndexOf(separator) > 0)))
+                {
+                    var groups = s.Split(separator);
+                    for (int i = 1; i < groups.Length; i++)
+                    {
+                        if (groups[i].Length != 3)
+                        {
+                            return false;
+                        }
+                    }
+                    s = string.Concat(groups);
+                }
             }
             s = s.Replace(',', '.');
 

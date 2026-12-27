@@ -15,8 +15,18 @@ namespace CalculatorApp.ViewModel.DataLoaders
 
         // Keep HttpClient field to ensure Windows.Web.Http assembly is referenced
         // (required for .NET Native AOT compilation stability).
-        private static readonly Windows.Web.Http.HttpClient _sharedClient = new Windows.Web.Http.HttpClient();
+        private static readonly Windows.Web.Http.HttpClient _sharedClient = CreateClient();
         private string _responseLanguage;
+
+        // The CDN lets clients keep the "latest" file for a week, so the HTTP cache is bypassed.
+        // The loader has its own one day cache.
+        private static Windows.Web.Http.HttpClient CreateClient()
+        {
+            var filter = new Windows.Web.Http.Filters.HttpBaseProtocolFilter();
+            filter.CacheControl.ReadBehavior = Windows.Web.Http.Filters.HttpCacheReadBehavior.NoCache;
+            filter.CacheControl.WriteBehavior = Windows.Web.Http.Filters.HttpCacheWriteBehavior.NoCache;
+            return new Windows.Web.Http.HttpClient(filter);
+        }
 
         // Unit tests set this to get the fixed data below instead of downloading rates.
         public static bool UseMockData = false;
