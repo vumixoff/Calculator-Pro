@@ -1,7 +1,7 @@
 # Drives the installed app through UI Automation and saves screenshots to the ci-screenshots branch.
 $ErrorActionPreference = 'Continue'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing
-Add-Type 'using System; using System.Runtime.InteropServices; public static class Win { [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h,int x,int y,int w,int hh,bool r); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h); }'
+Add-Type 'using System; using System.Runtime.InteropServices; public static class Win { [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h,int x,int y,int w,int hh,bool r); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h); [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f,uint x,uint y,uint d,int e); }'
 try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch {}
 $A = [System.Windows.Automation.AutomationElement]
 $Scope = [System.Windows.Automation.TreeScope]
@@ -54,7 +54,17 @@ function Fill($values) {
 }
 
 function Keys($text) { [Win]::SetForegroundWindow($handle) | Out-Null; [System.Windows.Forms.SendKeys]::SendWait($text); Start-Sleep 2 }
-function History { $b = Find 'HistoryButton'; if ($b) { $b.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 2 } else { Write-Host '::warning::no history button' } }
+function History {
+    $b = Find 'HistoryButton'
+    if (-not $b) { Write-Host '::warning::no history button'; return }
+    [Win]::SetForegroundWindow($handle) | Out-Null
+    $r = $b.Current.BoundingRectangle
+    Write-Host "::notice::history button $($r.X),$($r.Y) $($r.Width)x$($r.Height) enabled=$($b.Current.IsEnabled) offscreen=$($b.Current.IsOffscreen) window=$($window.Current.BoundingRectangle.Width)"
+    [Win]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null
+    Start-Sleep -Milliseconds 300
+    [Win]::mouse_event(2, 0, 0, 0, 0); [Win]::mouse_event(4, 0, 0, 0, 0)
+    Start-Sleep 2
+}
 Size 1600 900
 if (Go 'Standard') {
     Keys '12{ADD}30{ENTER}'; Shot '01-wide-closed'
