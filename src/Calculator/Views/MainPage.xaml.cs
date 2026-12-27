@@ -788,11 +788,7 @@ namespace CalculatorApp
         {
             if (m_graphingCalculator == null)
             {
-                m_graphingCalculator = new GraphingCalculator
-                {
-                    Name = "GraphingCalculator",
-                    DataContext = ViewModel.GraphingCalcViewModel
-                };
+                m_graphingCalculator = new GraphPlotter { Name = "GraphingCalculator" };
 
                 GraphingCalcHolder.Child = m_graphingCalculator;
             }
@@ -871,7 +867,7 @@ namespace CalculatorApp
         }
 
         private Calculator m_calculator;
-        private GraphingCalculator m_graphingCalculator;
+        private GraphPlotter m_graphingCalculator;
         private UnitConverter m_converter;
         private DateCalculator m_dateCalculator;
         private EverydayCalculator m_everyday;

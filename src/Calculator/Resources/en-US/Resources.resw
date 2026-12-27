@@ -5310,4 +5310,19 @@
   <data name="Journal_Empty" xml:space="preserve">
     <value>Nothing here yet.</value>
   </data>
+  <data name="Graph_Reset" xml:space="preserve">
+    <value>Reset view</value>
+  </data>
+  <data name="Graph_Hint" xml:space="preserve">
+    <value>Type a function of x. Drag to move, use the wheel to zoom.</value>
+  </data>
+  <data name="Graph_Error" xml:space="preserve">
+    <value>Cannot read function</value>
+  </data>
+  <data name="DataUnitsHeader" xml:space="preserve">
+    <value>Count KB, MB, GB by 1024</value>
+  </data>
+  <data name="DataUnitsDescription" xml:space="preserve">
+    <value>Off: 1 GB = 1000 MB, as in Microsoft Calculator. Takes effect after restarting the app.</value>
+  </data>
 </root>

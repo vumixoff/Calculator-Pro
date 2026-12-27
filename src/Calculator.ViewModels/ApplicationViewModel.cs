@@ -228,10 +228,7 @@ namespace CalculatorApp.ViewModel
             }
             else if (NavCategory.IsGraphingCalculatorViewMode(_mode))
             {
-                if (GraphingCalcViewModel == null)
-                {
-                    GraphingCalcViewModel = new GraphingCalculatorViewModel();
-                }
+                // The plotter keeps its own state; the view model needs Microsoft's closed engine.
             }
             else if (NavCategory.IsDateCalculatorViewMode(_mode))
             {

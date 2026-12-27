@@ -75,7 +75,14 @@ namespace CalculatorApp
             var currentTheme = ThemeHelper.RootTheme.ToString();
             (ThemeRadioButtons.Items.Cast<RadioButton>().FirstOrDefault(c => c?.Tag?.ToString() == currentTheme)).IsChecked = true;
 
+            BinaryUnitsSwitch.IsOn = DataUnits.Binary;
+
             SetDefaultFocus();
+        }
+
+        private void BinaryUnitsSwitch_Toggled(object sender, RoutedEventArgs e)
+        {
+            DataUnits.Binary = BinaryUnitsSwitch.IsOn;
         }
 
         private void AnnouncePageOpened()

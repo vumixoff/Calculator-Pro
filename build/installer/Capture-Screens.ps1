@@ -66,23 +66,25 @@ function Press-Button($id) {
     Start-Sleep 2
 }
 Size 1600 900
-if (Go 'Date') { Shot '01-date-wide'; Size 420 750; Shot '02-date-narrow'; Size 1600 900 }
-if (Go 'Length') {
-    Keys '125'; Start-Sleep 2; Shot '03-length'
-    Press-Button 'JournalButton'; Shot '04-length-journal'
+if (Go 'Data') { Keys '1024'; Start-Sleep 2; Shot '01-data' }
+if (Go 'Graphing') {
+    Start-Sleep 2; Shot '02-graph-empty'
+    Fill @('sin(x)', 'x^2/4', '1/x'); Start-Sleep 2; Shot '03-graph'
+    $r = $window.Current.BoundingRectangle
+    [Win]::SetForegroundWindow($handle) | Out-Null
+    [Win]::SetCursorPos([int]($r.X + 700), [int]($r.Y + 600)) | Out-Null; Start-Sleep -Milliseconds 300
+    [Win]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 200
+    [Win]::SetCursorPos([int]($r.X + 850), [int]($r.Y + 650)) | Out-Null; Start-Sleep -Milliseconds 300
+    [Win]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 1; Shot '04-graph-dragged'
+    [Win]::mouse_event(0x800, 0, 0, 360, 0); Start-Sleep 1
+    [Win]::SetCursorPos([int]($r.X + 900), [int]($r.Y + 600)) | Out-Null; Start-Sleep 1; Shot '05-graph-zoom-trace'
+    Size 420 750; Shot '06-graph-narrow'; Size 1600 900
+    Fill @('sin((', '2x+1', 'sqrt(x)'); Start-Sleep 2; Shot '07-graph-error'
 }
-if (Go 'Temperature') { Keys '100'; Start-Sleep 2; Shot '05-temperature-journal' }
-if (Go 'Data') { Keys '1000'; Start-Sleep 2; Shot '06-data-journal' }
-if (Go 'Discount') { Fill @('2500','15'); Start-Sleep 2; Shot '07-discount-journal' }
-if (Go 'Bmi') { Fill @('25','75','180'); Start-Sleep 2; Shot '08-bmi-journal' }
-if (Go 'Standard') { Shot '09-standard' }
-if (Go 'Length') { Start-Sleep 3; Shot '10-length-still-docked'; Size 500 800; Shot '11-narrow'; Press-Button 'JournalButton'; Shot '12-narrow-flyout'; Keys '{ESC}'; Size 1600 900; Shot '13-wide-after-narrow' }
-Press-Button 'TogglePaneButton'
-$g = Find 'Graphing'
-if (-not $g) { $sc = Find 'MenuItemsScrollViewer'; $g = Find 'Graphing' }
-Write-Host "::notice::graphing item enabled=$($g.Current.IsEnabled)"
-Shot '14-menu'
-Keys '{ESC}'; Keys '%3'; Shot '15-after-alt3'
+if (Go 'Standard') { Keys '2{ADD}2{ENTER}'; Shot '08-standard' }
+if (Go 'Graphing') { Shot '09-graph-again' }
+Press-Button 'SettingsItem'; Start-Sleep 2; Shot '10-settings'
+if (-not (Find 'BinaryUnitsSwitch')) { Press-Button 'TogglePaneButton'; Press-Button 'SettingsItem'; Start-Sleep 2; Shot '11-settings' }
 Write-Host "::notice::alive=$(@(Get-Process | Where-Object { $_.ProcessName -like 'Calculator*' }).Count)"
 
 Push-Location $shots

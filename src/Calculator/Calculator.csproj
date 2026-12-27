@@ -192,6 +192,8 @@
     </Compile>
     <Compile Include="Views\EverydayCalculator.cs" />
     <Compile Include="Views\Journal.cs" />
+    <Compile Include="Views\GraphPlotter.cs" />
+    <Compile Include="Common\MathExpression.cs" />
     <Compile Include="Views\HistoryList.xaml.cs">
       <DependentUpon>HistoryList.xaml</DependentUpon>
     </Compile>

@@ -354,8 +354,8 @@ namespace CalculatorApp.ViewModel.Common
 
         public static bool IsViewModeEnabled(ViewMode mode)
         {
-            // The graphing engine is not part of the open source code, so that mode cannot work here.
-            return mode != ViewMode.Graphing;
+            // Graphing uses this build's own plotter, so every mode is available.
+            return true;
         }
 
         // This function should only be used when storing the mode to app data.

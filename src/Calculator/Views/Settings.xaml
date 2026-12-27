@@ -109,6 +109,17 @@
                     </toolkit:SettingsExpander.Items>
                 </toolkit:SettingsExpander>
 
+                <toolkit:SettingsCard Header="{utils:ResourceString Name=DataUnitsHeader}"
+                                      Description="{utils:ResourceString Name=DataUnitsDescription}">
+                    <toolkit:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xEDA2;"/>
+                    </toolkit:SettingsCard.HeaderIcon>
+                    <ToggleSwitch x:Name="BinaryUnitsSwitch"
+                                  AutomationProperties.AutomationId="BinaryUnitsSwitch"
+                                  AutomationProperties.Name="{utils:ResourceString Name=DataUnitsHeader}"
+                                  Toggled="BinaryUnitsSwitch_Toggled"/>
+                </toolkit:SettingsCard>
+
                 <TextBlock x:Name="AboutGroupTitle"
                            Margin="0,30,0,4"
                            Style="{StaticResource BodyStrongTextBlockStyle}"

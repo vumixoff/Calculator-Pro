@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 try {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
 
@@ -21,7 +21,7 @@ try {
     }
 
     $bundles = @(Get-ChildItem "$PSScriptRoot\*.msixbundle")
-    if ($bundles.Count -ne 1) { throw "Expected one package next to the installer scripts, found $($bundles.Count)." }
+    if ($bundles.Count -ne 1) { throw "Рядом со скриптами установки должен быть один пакет, найдено: $($bundles.Count)." }
     $arguments = @{ Path = $bundles[0].FullName }
     if ($missing) { $arguments.DependencyPath = $missing }
 

@@ -7,6 +7,20 @@ using System.Linq;
 using CalcManager.Interop;
 using CalculatorApp.ViewModel.Common;
 
+namespace CalculatorApp.ViewModel.Common
+{
+    public static class DataUnits
+    {
+        private const string Key = "DataUnitsDecimal";
+
+        public static bool Binary
+        {
+            get => !(Windows.Storage.ApplicationData.Current.LocalSettings.Values[Key] is bool value && value);
+            set => Windows.Storage.ApplicationData.Current.LocalSettings.Values[Key] = !value;
+        }
+    }
+}
+
 namespace CalculatorApp.ViewModel.DataLoaders
 {
     /// <summary>
@@ -773,6 +787,23 @@ namespace CalculatorApp.ViewModel.DataLoaders
                     { Pressure_PSI, 0.068045961016531 },
                 },
             };
+
+            // Like Windows itself, count KB, MB, GB... by 1024 unless the user asks for Microsoft's 1000.
+            if (DataUnits.Binary)
+            {
+                var data = conversionFactors[ViewMode.Data];
+                int[] bytes =
+                {
+                    Data_Kilobyte, Data_Megabyte, Data_Gigabyte, Data_Terabyte,
+                    Data_Petabyte, Data_Exabytes, Data_Zetabytes, Data_Yottabyte
+                };
+                double size = 0.000001; // one byte, in the units of this table
+                foreach (var unit in bytes)
+                {
+                    size *= 1024;
+                    data[unit] = size;
+                }
+            }
 
             // Build explicit conversion data (Temperature).
             // Each scale is defined relative to Celsius: value = celsius * scale + zero.

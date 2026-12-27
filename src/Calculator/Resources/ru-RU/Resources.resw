@@ -4738,4 +4738,19 @@
   <data name="Journal_Empty" xml:space="preserve">
     <value>Здесь пока пусто.</value>
   </data>
+  <data name="Graph_Reset" xml:space="preserve">
+    <value>По центру</value>
+  </data>
+  <data name="Graph_Hint" xml:space="preserve">
+    <value>Введите функцию от x. График можно двигать мышью и приближать колёсиком.</value>
+  </data>
+  <data name="Graph_Error" xml:space="preserve">
+    <value>Не получается разобрать функцию</value>
+  </data>
+  <data name="DataUnitsHeader" xml:space="preserve">
+    <value>Считать КБ, МБ, ГБ по 1024</value>
+  </data>
+  <data name="DataUnitsDescription" xml:space="preserve">
+    <value>Выключено: 1 ГБ = 1000 МБ, как в калькуляторе Microsoft. Применится после перезапуска приложения.</value>
+  </data>
 </root>
