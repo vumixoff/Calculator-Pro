@@ -54,7 +54,7 @@ function Fill($values) {
 }
 
 function Keys($text) { [Win]::SetForegroundWindow($handle) | Out-Null; [System.Windows.Forms.SendKeys]::SendWait($text); Start-Sleep 2 }
-function History {
+function Press-HistoryButton {
     $b = Find 'HistoryButton'
     if (-not $b) { Write-Host '::warning::no history button'; return }
     [Win]::SetForegroundWindow($handle) | Out-Null
@@ -68,12 +68,12 @@ function History {
 Size 1600 900
 if (Go 'Standard') {
     Keys '12{ADD}30{ENTER}'; Shot '01-wide-closed'
-    History; Shot '02-wide-docked'
-    History; Shot '03-wide-closed-again'
-    History; Size 420 750; Shot '04-narrow'
-    History; Shot '05-narrow-flyout'
-    History; Size 1600 900; Shot '06-wide-after-narrow'
-    History; if (Go 'Scientific') { Shot '07-scientific-docked' }
+    Press-HistoryButton; Shot '02-wide-docked'
+    Press-HistoryButton; Shot '03-wide-closed-again'
+    Press-HistoryButton; Size 420 750; Shot '04-narrow'
+    Press-HistoryButton; Shot '05-narrow-flyout'
+    Press-HistoryButton; Size 1600 900; Shot '06-wide-after-narrow'
+    Press-HistoryButton; if (Go 'Scientific') { Shot '07-scientific-docked' }
     if (Go 'Programmer') { Shot '08-programmer' }
     if (Go 'Standard') { Shot '09-standard-docked'; Keys '5{MULTIPLY}5{ENTER}'; Shot '10-new-entry' }
 }
