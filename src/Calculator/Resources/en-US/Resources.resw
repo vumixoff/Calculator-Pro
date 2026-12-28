@@ -5631,4 +5631,16 @@
   <data name="School_NotContinuous" xml:space="preserve">
     <value>the function is not defined on the whole interval</value>
   </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Same as Windows</value>
+  </data>
+  <data name="LanguageRestartNote" xml:space="preserve">
+    <value>The language will change after the app restarts.</value>
+  </data>
+  <data name="LanguageRestartButton" xml:space="preserve">
+    <value>Restart</value>
+  </data>
 </root>

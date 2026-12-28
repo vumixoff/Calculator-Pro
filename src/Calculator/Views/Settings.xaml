@@ -109,6 +109,29 @@
                     </toolkit:SettingsExpander.Items>
                 </toolkit:SettingsExpander>
 
+                <toolkit:SettingsCard x:Name="LanguageCard"
+                                      Header="{utils:ResourceString Name=LanguageHeader}">
+                    <toolkit:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE774;"/>
+                    </toolkit:SettingsCard.HeaderIcon>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="RestartButton"
+                                AutomationProperties.AutomationId="RestartButton"
+                                Click="RestartButton_Click"
+                                Content="{utils:ResourceString Name=LanguageRestartButton}"
+                                Visibility="Collapsed"/>
+                        <ComboBox x:Name="LanguageBox"
+                                  MinWidth="180"
+                                  AutomationProperties.AutomationId="LanguageBox"
+                                  AutomationProperties.Name="{utils:ResourceString Name=LanguageHeader}"
+                                  SelectionChanged="LanguageBox_SelectionChanged">
+                            <ComboBoxItem Content="{utils:ResourceString Name=LanguageSystem}" Tag=""/>
+                            <ComboBoxItem Content="Русский" Tag="ru-RU"/>
+                            <ComboBoxItem Content="English" Tag="en-US"/>
+                        </ComboBox>
+                    </StackPanel>
+                </toolkit:SettingsCard>
+
                 <toolkit:SettingsCard Header="{utils:ResourceString Name=DataUnitsHeader}"
                                       Description="{utils:ResourceString Name=DataUnitsDescription}">
                     <toolkit:SettingsCard.HeaderIcon>

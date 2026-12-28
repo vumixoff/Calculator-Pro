@@ -5059,4 +5059,16 @@
   <data name="School_NotContinuous" xml:space="preserve">
     <value>функция определена не на всём отрезке</value>
   </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Как в Windows</value>
+  </data>
+  <data name="LanguageRestartNote" xml:space="preserve">
+    <value>Язык сменится после перезапуска приложения.</value>
+  </data>
+  <data name="LanguageRestartButton" xml:space="preserve">
+    <value>Перезапустить</value>
+  </data>
 </root>

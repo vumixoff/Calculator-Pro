@@ -162,7 +162,9 @@ namespace CalculatorApp
             var task = new ComboBox { Header = Text("School_Task"), HorizontalAlignment = HorizontalAlignment.Stretch };
             AutomationProperties.SetAutomationId(task, "SchoolTask");
             inputs.Children.Add(task);
+            // Only the chosen task's fields are in the tree: hidden ones would still take up spacing.
             var panels = new StackPanel[tools.Length];
+            var host = new Border();
             var fields = new TextBox[tools.Length][];
 
             void Update(bool record)
@@ -212,7 +214,7 @@ namespace CalculatorApp
             for (int t = 0; t < tools.Length; t++)
             {
                 task.Items.Add(Text("School_Tool_" + tools[t].Id));
-                var panel = new StackPanel { Spacing = 12, Visibility = t == 0 ? Visibility.Visible : Visibility.Collapsed };
+                var panel = new StackPanel { Spacing = 12 };
                 panels[t] = panel;
                 fields[t] = new TextBox[tools[t].Fields.Length];
                 for (int i = 0; i < fields[t].Length; i++)
@@ -229,16 +231,14 @@ namespace CalculatorApp
                     fields[t][i] = box;
                     panel.Children.Add(box);
                 }
-                inputs.Children.Add(panel);
             }
+            host.Child = panels[0];
+            inputs.Children.Add(host);
 
             task.SelectedIndex = 0;
             task.SelectionChanged += (s, e) =>
             {
-                for (int t = 0; t < panels.Length; t++)
-                {
-                    panels[t].Visibility = t == task.SelectedIndex ? Visibility.Visible : Visibility.Collapsed;
-                }
+                host.Child = panels[Math.Max(0, task.SelectedIndex)];
                 Update(false);
             };
             m_firstInputs[mode] = fields[0][0];

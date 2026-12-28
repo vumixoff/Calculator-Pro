@@ -9,7 +9,7 @@ $shots = New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\shots"
 
 # Check the Russian UI: switch the user language, then reinstall so its resources are added.
 Add-Type -AssemblyName System.Windows.Forms
-Set-WinUserLanguageList ru-RU, en-US -Force
+Set-WinUserLanguageList ru-RU -Force
 Set-Culture ru-RU
 Get-Process | Where-Object { $_.ProcessName -like 'Calculator*' } | Stop-Process -Force
 Get-AppxPackage -Name Vumixoff.CalculatorPro | Remove-AppxPackage
@@ -108,6 +108,24 @@ Press-Button 'AppThemeExpander'; Press-Button 'DarkThemeRadioButton'; Shot 'w-se
 Press-Button 'BackButton'
 if (Go 'Geometry') { Fill @('3','4','5'); Shot 'w-dark-geometry' }
 Restart; Size 1600 900; Shot 'w-restart'
+if (Go 'Fraction') { Restart; Size 1600 900; Shot 'w-restart-fraction' }
+if (Go 'Bmi') { Restart; Size 1600 900; Shot 'w-restart-bmi' }
+if (Go 'Length') { Restart; Size 1600 900; Shot 'w-restart-length' }
+function PickLanguage($key) {
+    Press-Button 'SettingsItem'
+    if (-not (Find 'LanguageBox')) { Press-Button 'TogglePaneButton'; Press-Button 'SettingsItem' }
+    $box = Find 'LanguageBox'
+    if (-not $box) { Write-Host '::warning::no language box'; return }
+    $box.SetFocus(); Start-Sleep 1; Keys $key; Shot "w-language-$script:step"
+}
+$script:step = 'picked'; PickLanguage '{END}'
+Press-Button 'RestartButton'; Start-Sleep 12
+$script:window = $A::RootElement.FindFirst($Scope::Children, (New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, 'Calculator Pro')))
+if ($script:window) { $script:handle = [IntPtr]$script:window.Current.NativeWindowHandle; Size 1600 900; Shot 'w-english-after-button' } else { Write-Host '::warning::the restart button did not reopen the app' }
+Restart; Size 1600 900; Shot 'w-english-after-restart'
+if (Go 'Algebra') { Fill @('1','-5','6'); Shot 'w-english-algebra' }
+$script:step = 'back'; PickLanguage '{HOME}'
+Restart; Size 1600 900; Shot 'w-russian-again'
 Write-Host "::notice::alive=$(@(Get-Process | Where-Object { $_.ProcessName -like 'Calculator*' }).Count)"
 
 Push-Location $shots

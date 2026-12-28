@@ -7,7 +7,9 @@ using System.Diagnostics;
 using System.Linq;
 
 using Windows.ApplicationModel;
+using Windows.ApplicationModel.Core;
 using Windows.Data.Json;
+using Windows.Globalization;
 using Windows.System;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
@@ -33,6 +35,9 @@ namespace CalculatorApp
         }
         public static readonly DependencyProperty TitleBarHeightProperty =
             DependencyProperty.Register(nameof(TitleBarHeight), typeof(GridLength), typeof(Settings), new PropertyMetadata(default(GridLength)));
+
+        // The language this run of the app started with; changing it needs a restart.
+        private static readonly string s_startLanguage = ApplicationLanguages.PrimaryLanguageOverride;
 
         public Settings()
         {
@@ -77,7 +82,38 @@ namespace CalculatorApp
 
             BinaryUnitsSwitch.IsOn = DataUnits.Binary;
 
+            string language = ApplicationLanguages.PrimaryLanguageOverride;
+            LanguageBox.SelectedItem = LanguageBox.Items.Cast<ComboBoxItem>().FirstOrDefault(
+                item => (string)item.Tag == language) ?? LanguageBox.Items[0];
+
             SetDefaultFocus();
+        }
+
+        private void LanguageBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!(LanguageBox.SelectedItem is ComboBoxItem item))
+            {
+                return;
+            }
+
+            // Windows keeps this setting for the app between launches. An empty value follows the system.
+            string language = (string)item.Tag;
+            if (language != ApplicationLanguages.PrimaryLanguageOverride)
+            {
+                ApplicationLanguages.PrimaryLanguageOverride = language;
+            }
+
+            bool changed = language != s_startLanguage;
+            LanguageCard.Description = changed
+                ? AppResourceProvider.GetInstance().GetResourceString("LanguageRestartNote")
+                : null;
+            RestartButton.Visibility = changed ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private async void RestartButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Returns only if Windows refused; the note already asks to restart the app.
+            await CoreApplication.RequestRestartAsync(string.Empty);
         }
 
         private void BinaryUnitsSwitch_Toggled(object sender, RoutedEventArgs e)
