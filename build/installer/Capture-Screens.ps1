@@ -65,37 +65,37 @@ function Press-Button($id) {
     [Win]::mouse_event(2, 0, 0, 0, 0); [Win]::mouse_event(4, 0, 0, 0, 0)
     Start-Sleep 2
 }
+function Alive($where) { if (-not @(Get-Process | Where-Object { $_.ProcessName -like 'Calculator*' }).Count) { Write-Host "::error::app died at $where"; return $false }; return $true }
+function DateMode { $c = Find 'DateCalculationOption'; if ($c) { $c.SetFocus(); Start-Sleep 1; Keys '{DOWN}' } else { Write-Host '::warning::no date combo' } }
+foreach ($size in @(@(1600, 900, 'w'), @(420, 700, 'n'), @(900, 520, 's'))) {
+    Size $size[0] $size[1]
+    if (Go 'Date') { Shot "$($size[2])-03-date-diff"; DateMode; Shot "$($size[2])-03-date-add"; DateMode; Keys '{UP}' }
+}
 Size 1600 900
-if (Go 'Data') { Keys '1024'; Start-Sleep 2; Shot '01-data' }
-if (Go 'Graphing') {
-    Start-Sleep 2; Shot '02-graph-empty'
-    Fill @('sin(x)', 'x^2/4', '1/x'); Start-Sleep 2; Shot '03-graph'
-    $r = $window.Current.BoundingRectangle
-    [Win]::SetForegroundWindow($handle) | Out-Null
-    [Win]::SetCursorPos([int]($r.X + 700), [int]($r.Y + 600)) | Out-Null; Start-Sleep -Milliseconds 300
-    [Win]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 200
-    foreach ($step in 1..15) { [Win]::mouse_event(1, 12, 4, 0, 0); Start-Sleep -Milliseconds 40 }
-    [Win]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 1; Shot '04-graph-dragged'
-    [Win]::mouse_event(0x800, 0, 0, 360, 0); Start-Sleep 1
-    [Win]::SetCursorPos([int]($r.X + 900), [int]($r.Y + 600)) | Out-Null; Start-Sleep 1; Shot '05-graph-zoom-trace'
-    Size 420 750; Shot '06-graph-narrow'; Size 1600 900
-    Fill @('sin((', '2x+1', 'sqrt(x)'); Start-Sleep 2; Shot '07-graph-error'
+$n = 0
+foreach ($mode in 'Standard','Scientific','Programmer','Volume','Length','Weight','Temperature','Energy','Area','Speed','Time','Power','Data','Pressure','Angle','Currency','Age','Discount','Bmi','Loan','Investment','Vat','Percent','Split','Numeral','Fuel') {
+    $n++
+    if (Go $mode) {
+        switch ($mode) {
+            'Discount' { Fill @('2500','15') }
+            'Bmi' { Fill @('25','75','180') }
+            'Loan' { Fill @('1000000','12','24') }
+            'Investment' { Fill @('1000','100','10','5') }
+            'Vat' { Fill @('1000','20') }
+            'Percent' { Fill @('200','15') }
+            'Split' { Fill @('3000','4','10') }
+            'Numeral' { Fill @('255') }
+            'Fuel' { Fill @('500','8','60') }
+            'Age' { }
+            default { Keys '12' }
+        }
+        $id = '{0:d2}' -f $n
+        Shot "w-m$id-$mode"
+        Size 420 700; Shot "n-m$id-$mode"; Size 1600 900
+        if (-not (Alive $mode)) { break }
+    }
 }
-if (Go 'Standard') { Keys '2{ADD}2{ENTER}'; Shot '08-standard' }
-if (Go 'Graphing') { Shot '09-graph-again' }
-Press-Button 'SettingsItem'; Start-Sleep 2; Shot '10-settings'
-if (-not (Find 'BinaryUnitsSwitch')) { Press-Button 'TogglePaneButton'; Press-Button 'SettingsItem'; Start-Sleep 2; Shot '11-settings' }
-$switch = Find 'BinaryUnitsSwitch'
-if ($switch) {
-    $switch.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Toggle(); Start-Sleep 2
-    Get-Process | Where-Object { $_.Path -like "$($app.InstallLocation)*" } | Stop-Process -Force; Start-Sleep 3
-    Start-Process "shell:AppsFolder\$($app.PackageFamilyName)!App"; Start-Sleep 10
-    $window = $A::RootElement.FindFirst($Scope::Children, (New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, 'Calculator Pro')))
-    $handle = [IntPtr]$window.Current.NativeWindowHandle
-    Size 1600 900
-    if (Go 'Data') { Keys '1000'; Start-Sleep 2; Shot '12-data-decimal' }
-}
-Write-Host "::notice::alive=$(@(Get-Process | Where-Object { $_.ProcessName -like 'Calculator*' }).Count)"
+Write-Host '::notice::sweep done'
 
 Push-Location $shots
 git init -q
