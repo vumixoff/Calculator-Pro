@@ -47,6 +47,15 @@ namespace CalculatorApp
         private double m_scale = DefaultScale;
         private Point? m_drag;
 
+        // The elements are kept and only their shapes replaced: creating them anew on every
+        // pointer move made dragging stutter.
+        private readonly Path m_gridLines = Stroke(Color.FromArgb(50, 128, 128, 128), 1);
+        private readonly Path m_axisLines = Stroke(Color.FromArgb(220, 128, 128, 128), 1);
+        private readonly Path[] m_curves = { Stroke(Palette[0], 2), Stroke(Palette[1], 2), Stroke(Palette[2], 2) };
+        private readonly List<TextBlock> m_labels = new List<TextBlock>();
+        private int m_labelCount;
+        private bool m_drawPending;
+
         public GraphPlotter()
         {
             var inputs = new StackPanel { Spacing = 6 };
@@ -93,6 +102,13 @@ namespace CalculatorApp
             root.Children.Add(m_canvas);
             Content = root;
 
+            m_canvas.Children.Add(m_gridLines);
+            m_canvas.Children.Add(m_axisLines);
+            foreach (var curve in m_curves)
+            {
+                m_canvas.Children.Add(curve);
+            }
+
             m_canvas.SizeChanged += (s, e) =>
             {
                 m_canvas.Clip = new RectangleGeometry { Rect = new Rect(0, 0, e.NewSize.Width, e.NewSize.Height) };
@@ -104,7 +120,9 @@ namespace CalculatorApp
             m_canvas.PointerCaptureLost += (s, e) => m_drag = null;
             m_canvas.PointerWheelChanged += (s, e) =>
             {
-                Zoom(e.GetCurrentPoint(m_canvas).Properties.MouseWheelDelta > 0 ? 1.2 : 1 / 1.2);
+                var point = e.GetCurrentPoint(m_canvas);
+                // The wheel zooms around the point under the mouse.
+                Zoom(point.Properties.MouseWheelDelta > 0 ? 1.2 : 1 / 1.2, point.Position);
                 e.Handled = true;
             };
 
@@ -122,9 +140,16 @@ namespace CalculatorApp
             return button;
         }
 
-        private void Zoom(double factor)
+        private void Zoom(double factor) => Zoom(factor, new Point(m_canvas.ActualWidth / 2, m_canvas.ActualHeight / 2));
+
+        private void Zoom(double factor, Point around)
         {
-            m_scale = Math.Max(0.001, Math.Min(100000, m_scale * factor));
+            double scale = Math.Max(0.001, Math.Min(100000, m_scale * factor));
+            double dx = around.X - (m_canvas.ActualWidth / 2);
+            double dy = around.Y - (m_canvas.ActualHeight / 2);
+            m_centerX += (dx / m_scale) - (dx / scale);
+            m_centerY -= (dy / m_scale) - (dy / scale);
+            m_scale = scale;
             Draw();
         }
 
@@ -188,18 +213,35 @@ namespace CalculatorApp
             return power * (rest < 2 ? 2 : (rest < 5 ? 5 : 10));
         }
 
+        // Several pointer events arrive between two frames; only one drawing per frame is needed.
         private void Draw()
+        {
+            if (!m_drawPending)
+            {
+                m_drawPending = true;
+                CompositionTarget.Rendering += OnRendering;
+            }
+        }
+
+        private void OnRendering(object sender, object args)
+        {
+            CompositionTarget.Rendering -= OnRendering;
+            m_drawPending = false;
+            Render();
+        }
+
+        private void Render()
         {
             double width = m_canvas.ActualWidth;
             double height = m_canvas.ActualHeight;
-            m_canvas.Children.Clear();
             if (width < 1 || height < 1)
             {
                 return;
             }
 
-            var grid = new SolidColorBrush(Color.FromArgb(50, 128, 128, 128));
-            var axis = new SolidColorBrush(Color.FromArgb(220, 128, 128, 128));
+            var grid = new PathGeometry();
+            var axes = new PathGeometry();
+            m_labelCount = 0;
             double left = m_centerX - width / 2 / m_scale;
             double bottom = m_centerY - height / 2 / m_scale;
             double step = GridStep();
@@ -209,7 +251,7 @@ namespace CalculatorApp
             for (double i = Math.Ceiling(left / step); i * step <= left + width / m_scale; i++)
             {
                 double px = (i * step - left) * m_scale;
-                AddLine(px, 0, px, height, i == 0 ? axis : grid);
+                AddLine(i == 0 ? axes : grid, px, 0, px, height);
                 if (i != 0)
                 {
                     AddLabel(i * step, px + 3, Math.Min(height - 18, axisY + 2));
@@ -218,63 +260,108 @@ namespace CalculatorApp
             for (double i = Math.Ceiling(bottom / step); i * step <= bottom + height / m_scale; i++)
             {
                 double py = height - (i * step - bottom) * m_scale;
-                AddLine(0, py, width, py, i == 0 ? axis : grid);
+                AddLine(i == 0 ? axes : grid, 0, py, width, py);
                 if (i != 0)
                 {
                     AddLabel(i * step, Math.Min(width - 40, axisX + 4), py - 16);
                 }
             }
+            m_gridLines.Data = grid;
+            m_axisLines.Data = axes;
+            for (int i = m_labelCount; i < m_labels.Count; i++)
+            {
+                m_labels[i].Visibility = Visibility.Collapsed;
+            }
 
             for (int f = 0; f < m_functions.Length; f++)
             {
                 var function = m_functions[f];
-                if (function == null)
+                var curve = new PathGeometry();
+                if (function != null)
                 {
-                    continue;
-                }
-
-                var brush = new SolidColorBrush(Palette[f]);
-                var points = new PointCollection();
-                double previous = double.NaN;
-                for (double px = 0; px <= width; px++)
-                {
-                    double py = height - (function(left + px / m_scale) - bottom) * m_scale;
-                    bool valid = !double.IsNaN(py) && !double.IsInfinity(py);
-                    // A jump taller than the view is a break such as 1/x at zero, not a slope.
-                    if (!valid || Math.Abs(py - previous) > height)
+                    var points = new List<Point>();
+                    double previous = double.NaN;
+                    for (double px = 0; px <= width; px++)
                     {
-                        AddCurve(points, brush);
-                        points = new PointCollection();
+                        double py = height - (function(left + px / m_scale) - bottom) * m_scale;
+                        bool valid = !double.IsNaN(py) && !double.IsInfinity(py);
+                        // A jump taller than the view is a break such as 1/x at zero, not a slope.
+                        if (!valid || Math.Abs(py - previous) > height)
+                        {
+                            AddFigure(curve, points);
+                            points.Clear();
+                        }
+                        if (valid)
+                        {
+                            AddPoint(points, new Point(px, Math.Max(-height, Math.Min(2 * height, py))));
+                        }
+                        previous = valid ? py : double.NaN;
                     }
-                    if (valid)
-                    {
-                        points.Add(new Point(px, Math.Max(-height, Math.Min(2 * height, py))));
-                    }
-                    previous = valid ? py : double.NaN;
+                    AddFigure(curve, points);
                 }
-                AddCurve(points, brush);
+                m_curves[f].Data = curve;
             }
         }
 
-        private void AddCurve(PointCollection points, Brush brush)
+        // Points on a straight stretch are merged, which keeps flat curves cheap to draw.
+        private static void AddPoint(List<Point> points, Point next)
         {
-            if (points.Count > 1)
+            int count = points.Count;
+            if (count > 1)
             {
-                m_canvas.Children.Add(new Polyline { Points = points, Stroke = brush, StrokeThickness = 2 });
+                var first = points[count - 2];
+                var middle = points[count - 1];
+                double expected = first.Y + (next.Y - first.Y) * (middle.X - first.X) / (next.X - first.X);
+                if (Math.Abs(middle.Y - expected) < 0.1 && next.X - first.X <= 8)
+                {
+                    points[count - 1] = next;
+                    return;
+                }
             }
+            points.Add(next);
         }
 
-        private void AddLine(double x1, double y1, double x2, double y2, Brush brush)
+        private static void AddFigure(PathGeometry geometry, List<Point> points)
         {
-            m_canvas.Children.Add(new Line { X1 = x1, Y1 = y1, X2 = x2, Y2 = y2, Stroke = brush, StrokeThickness = 1 });
+            if (points.Count < 2)
+            {
+                return;
+            }
+
+            var segment = new PolyLineSegment();
+            for (int i = 1; i < points.Count; i++)
+            {
+                segment.Points.Add(points[i]);
+            }
+            var figure = new PathFigure { StartPoint = points[0], IsClosed = false, IsFilled = false };
+            figure.Segments.Add(segment);
+            geometry.Figures.Add(figure);
         }
+
+        private static void AddLine(PathGeometry geometry, double x1, double y1, double x2, double y2)
+        {
+            var figure = new PathFigure { StartPoint = new Point(x1, y1), IsClosed = false, IsFilled = false };
+            figure.Segments.Add(new LineSegment { Point = new Point(x2, y2) });
+            geometry.Figures.Add(figure);
+        }
+
+        private static Path Stroke(Color color, double thickness) =>
+            new Path { Stroke = new SolidColorBrush(color), StrokeThickness = thickness };
 
         private void AddLabel(double value, double x, double y)
         {
-            var label = new TextBlock { Text = value.ToString("G6", CultureInfo.CurrentCulture), FontSize = 11, Opacity = 0.7 };
+            if (m_labelCount == m_labels.Count)
+            {
+                var created = new TextBlock { FontSize = 11, Opacity = 0.7 };
+                m_labels.Add(created);
+                m_canvas.Children.Add(created);
+            }
+
+            var label = m_labels[m_labelCount++];
+            label.Text = value.ToString("G6", CultureInfo.CurrentCulture);
+            label.Visibility = Visibility.Visible;
             Canvas.SetLeft(label, x);
             Canvas.SetTop(label, y);
-            m_canvas.Children.Add(label);
         }
     }
 }

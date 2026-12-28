@@ -962,21 +962,25 @@
         </ResourceDictionary>
     </UserControl.Resources>
 
+    <!-- A card in the middle of the window, like the pages of the everyday calculators. -->
+    <ScrollViewer Margin="0,48,0,0" VerticalScrollBarVisibility="Auto">
+    <Border MaxWidth="480"
+            Margin="16,8,16,16"
+            Padding="24,8,24,24"
+            VerticalAlignment="Center"
+            BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}"
+            BorderThickness="1"
+            CornerRadius="8">
     <Grid x:Name="DateCalculatorGrid"
-          MaxWidth="456"
-          MaxHeight="440"
-          Margin="16,0,16,0"
           AutomationProperties.LandmarkType="Main">
         <Grid.ColumnDefinitions>
             <ColumnDefinition x:Name="C0" Width="*"/>
             <ColumnDefinition x:Name="C1" Width="0"/>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="1*"
-                           MinHeight="{StaticResource HamburgerHeight}"
-                           MaxHeight="52"/>
+            <RowDefinition Height="0"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="8*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <VisualStateManager.VisualStateGroups>
@@ -1047,19 +1051,20 @@
               Grid.Row="2"
               Visibility="{x:Bind ViewModel.IsDateDiffMode, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}">
             <Grid.RowDefinitions>
-                <RowDefinition Height="1*" MaxHeight="17"/>
+                <RowDefinition Height="16"/>
                 <RowDefinition Height="Auto" MinHeight="32"/>
-                <RowDefinition Height="1*" MaxHeight="24"/>
+                <RowDefinition Height="20"/>
                 <RowDefinition Height="Auto" MinHeight="32"/>
-                <RowDefinition Height="1*" MaxHeight="24"/>
+                <RowDefinition Height="20"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="1*" MaxHeight="8"/>
+                <RowDefinition Height="8"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
             <!-- From Date -->
             <CalendarDatePicker x:Name="DateDiff_FromDate"
+                                HorizontalAlignment="Stretch"
                                 Grid.Row="1"
                                 Style="{StaticResource DateCalculation_CalendarPickerStyle}"
                                 CalendarViewStyle="{StaticResource DateCalculation_CalendarViewStyle}"
@@ -1069,6 +1074,7 @@
 
             <!-- To Date -->
             <CalendarDatePicker x:Name="DateDiff_ToDate"
+                                HorizontalAlignment="Stretch"
                                 Grid.Row="3"
                                 Margin="0,0,0,0"
                                 Style="{StaticResource DateCalculation_CalendarPickerStyle}"
@@ -1107,19 +1113,20 @@
               Visibility="{x:Bind ViewModel.IsDateDiffMode, Converter={StaticResource BooleanToVisibilityNegationConverter}, Mode=OneWay}">
 
             <Grid.RowDefinitions>
-                <RowDefinition Height="1*" MaxHeight="17"/>
+                <RowDefinition Height="16"/>
                 <RowDefinition Height="Auto" MinHeight="32"/>
-                <RowDefinition Height="1*" MaxHeight="23"/>
+                <RowDefinition Height="20"/>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="1*" MaxHeight="29"/>
+                <RowDefinition Height="24"/>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="1*" MaxHeight="35"/>
+                <RowDefinition Height="28"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
             <!-- From Date -->
             <CalendarDatePicker x:Name="AddSubtract_FromDate"
+                                HorizontalAlignment="Stretch"
                                 Grid.Row="1"
                                 Margin="0,0,0,0"
                                 Style="{StaticResource DateCalculation_CalendarPickerStyle}"
@@ -1230,4 +1237,6 @@
                        Text="{x:Bind ViewModel.StrDateResult, Mode=OneWay}"/>
         </Grid>
     </Grid>
+    </Border>
+    </ScrollViewer>
 </UserControl>

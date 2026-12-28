@@ -186,16 +186,23 @@ namespace CalculatorApp.Common
                 return x => number;
             }
 
-            foreach (var function in Functions)
+            // The longest name wins, otherwise "cosh" would be read as "cos" of "h...".
+            string name = null;
+            foreach (var candidate in Functions.Keys)
             {
-                if (string.CompareOrdinal(m_text, m_position, function.Key, 0, function.Key.Length) == 0)
+                if ((name == null || candidate.Length > name.Length)
+                    && string.CompareOrdinal(m_text, m_position, candidate, 0, candidate.Length) == 0)
                 {
-                    m_position += function.Key.Length;
-                    // sin(x) as well as sin x; in sin(x)^2 the power applies to the sine.
-                    var argument = Peek == '(' ? Atom() : Power();
-                    var apply = function.Value;
-                    return argument == null ? null : (Func<double, double>)(x => apply(argument(x)));
+                    name = candidate;
                 }
+            }
+            if (name != null)
+            {
+                m_position += name.Length;
+                // sin(x) as well as sin x; in sin(x)^2 the power applies to the sine.
+                var argument = Peek == '(' ? Atom() : Power();
+                var apply = Functions[name];
+                return argument == null ? null : (Func<double, double>)(x => apply(argument(x)));
             }
 
             if (Take('x'))

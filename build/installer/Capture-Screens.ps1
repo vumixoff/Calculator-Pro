@@ -65,37 +65,40 @@ function Press-Button($id) {
     [Win]::mouse_event(2, 0, 0, 0, 0); [Win]::mouse_event(4, 0, 0, 0, 0)
     Start-Sleep 2
 }
-function Alive($where) { if (-not @(Get-Process | Where-Object { $_.ProcessName -like 'Calculator*' }).Count) { Write-Host "::error::app died at $where"; return $false }; return $true }
 function DateMode { $c = Find 'DateCalculationOption'; if ($c) { $c.SetFocus(); Start-Sleep 1; Keys '{DOWN}' } else { Write-Host '::warning::no date combo' } }
-foreach ($size in @(@(1600, 900, 'w'), @(420, 700, 'n'), @(900, 520, 's'))) {
+function Restart {
+    Get-Process | Where-Object { $_.Path -like "$($app.InstallLocation)*" } | Stop-Process -Force; Start-Sleep 3
+    Start-Process "shell:AppsFolder\$($app.PackageFamilyName)!App"; Start-Sleep 10
+    $script:window = $A::RootElement.FindFirst($Scope::Children, (New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, 'Calculator Pro')))
+    $script:handle = [IntPtr]$script:window.Current.NativeWindowHandle
+}
+foreach ($size in @(@(1600, 900, 'w'), @(420, 700, 'n'), @(900, 420, 's'))) {
     Size $size[0] $size[1]
-    if (Go 'Date') { Shot "$($size[2])-03-date-diff"; DateMode; Shot "$($size[2])-03-date-add"; DateMode; Keys '{UP}' }
+    if (Go 'Date') { Shot "$($size[2])-date-diff"; DateMode; Shot "$($size[2])-date-add"; DateMode; Keys '{UP}' }
 }
 Size 1600 900
-$n = 0
-foreach ($mode in 'Standard','Scientific','Programmer','Volume','Length','Weight','Temperature','Energy','Area','Speed','Time','Power','Data','Pressure','Angle','Currency','Age','Discount','Bmi','Loan','Investment','Vat','Percent','Split','Numeral','Fuel') {
-    $n++
-    if (Go $mode) {
-        switch ($mode) {
-            'Discount' { Fill @('2500','15') }
-            'Bmi' { Fill @('25','75','180') }
-            'Loan' { Fill @('1000000','12','24') }
-            'Investment' { Fill @('1000','100','10','5') }
-            'Vat' { Fill @('1000','20') }
-            'Percent' { Fill @('200','15') }
-            'Split' { Fill @('3000','4','10') }
-            'Numeral' { Fill @('255') }
-            'Fuel' { Fill @('500','8','60') }
-            'Age' { }
-            default { Keys '12' }
-        }
-        $id = '{0:d2}' -f $n
-        Shot "w-m$id-$mode"
-        Size 420 700; Shot "n-m$id-$mode"; Size 1600 900
-        if (-not (Alive $mode)) { break }
-    }
+if (Go 'Graphing') {
+    Fill @('sinh(x)', 'cosh(x)', 'tanh(x)'); Start-Sleep 2; Shot 'w-graph-hyper'
+    $r = $window.Current.BoundingRectangle
+    [Win]::SetForegroundWindow($handle) | Out-Null
+    [Win]::SetCursorPos([int]($r.X + 1200), [int]($r.Y + 500)) | Out-Null; Start-Sleep -Milliseconds 300
+    [Win]::mouse_event(0x800, 0, 0, 720, 0); Start-Sleep 1; Shot 'w-graph-zoom-cursor'
+    [Win]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 200
+    foreach ($step in 1..40) { [Win]::mouse_event(1, 6, 3, 0, 0); Start-Sleep -Milliseconds 10 }
+    [Win]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 1; Shot 'w-graph-dragged'
+    Fill @('1/x', 'tg(x)', 'sqrt(4-x^2)'); Start-Sleep 2; Shot 'w-graph-breaks'
 }
-Write-Host '::notice::sweep done'
+Restart; Size 1600 900; Shot 'w-restart-in-graph'
+Press-Button 'SettingsItem'
+if (-not (Find 'BinaryUnitsSwitch')) { Press-Button 'TogglePaneButton'; Press-Button 'SettingsItem' }
+$theme = Find 'AppThemeExpander'
+if ($theme) { $theme.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Expand(); Start-Sleep 2; Press-Button 'DarkThemeRadioButton'; Shot 'w-settings-dark' }
+Press-Button 'BackButton'
+if (Go 'Graphing') { Fill @('sin(x)', 'x^2', ''); Start-Sleep 2; Shot 'w-dark-graph' }
+if (Go 'Date') { Shot 'w-dark-date' }
+if (Go 'Loan') { Fill @('1000000','12','24'); Start-Sleep 3; Press-Button 'JournalButton'; Shot 'w-dark-loan-journal' }
+Restart; Size 1600 900; Shot 'w-restart-in-loan'
+Write-Host "::notice::alive=$(@(Get-Process | Where-Object { $_.ProcessName -like 'Calculator*' }).Count)"
 
 Push-Location $shots
 git init -q
