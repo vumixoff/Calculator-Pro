@@ -281,10 +281,22 @@ namespace CalculatorApp
                 {
                     var points = new List<Point>();
                     double previous = double.NaN;
+                    double At(double px) => height - (function(left + px / m_scale) - bottom) * m_scale;
+                    Point Clamped(double px, double py) => new Point(px, Math.Max(-height, Math.Min(2 * height, py)));
                     for (double px = 0; px <= width; px++)
                     {
-                        double py = height - (function(left + px / m_scale) - bottom) * m_scale;
-                        bool valid = !double.IsNaN(py) && !double.IsInfinity(py);
+                        double py = At(px);
+                        bool valid = IsFinite(py);
+                        bool wasValid = IsFinite(previous);
+                        // The domain can end between two pixels, as sqrt(4 - x^2) does: draw up to that edge.
+                        if (wasValid && !valid)
+                        {
+                            double edge = DomainEdge(At, px - 1, px);
+                            if (edge - (px - 1) > 0.001 && Math.Abs(At(edge) - previous) <= height)
+                            {
+                                points.Add(Clamped(edge, At(edge)));
+                            }
+                        }
                         // A jump taller than the view is a break such as 1/x at zero, not a slope.
                         if (!valid || Math.Abs(py - previous) > height)
                         {
@@ -293,7 +305,15 @@ namespace CalculatorApp
                         }
                         if (valid)
                         {
-                            AddPoint(points, new Point(px, Math.Max(-height, Math.Min(2 * height, py))));
+                            if (!wasValid && px > 0)
+                            {
+                                double edge = DomainEdge(At, px, px - 1);
+                                if (px - edge > 0.001 && Math.Abs(At(edge) - py) <= height)
+                                {
+                                    points.Add(Clamped(edge, At(edge)));
+                                }
+                            }
+                            AddPoint(points, Clamped(px, py));
                         }
                         previous = valid ? py : double.NaN;
                     }
@@ -301,6 +321,26 @@ namespace CalculatorApp
                 }
                 m_curves[f].Data = curve;
             }
+        }
+
+        private static bool IsFinite(double value) => !double.IsNaN(value) && !double.IsInfinity(value);
+
+        // Bisects between a point inside the domain and one outside it.
+        private static double DomainEdge(Func<double, double> function, double inside, double outside)
+        {
+            for (int i = 0; i < 30; i++)
+            {
+                double middle = (inside + outside) / 2;
+                if (IsFinite(function(middle)))
+                {
+                    inside = middle;
+                }
+                else
+                {
+                    outside = middle;
+                }
+            }
+            return inside;
         }
 
         // Points on a straight stretch are merged, which keeps flat curves cheap to draw.

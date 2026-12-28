@@ -76,28 +76,38 @@ foreach ($size in @(@(1600, 900, 'w'), @(420, 700, 'n'), @(900, 420, 's'))) {
     Size $size[0] $size[1]
     if (Go 'Date') { Shot "$($size[2])-date-diff"; DateMode; Shot "$($size[2])-date-add"; DateMode; Keys '{UP}' }
 }
-Size 1600 900
-if (Go 'Graphing') {
-    Fill @('sinh(x)', 'cosh(x)', 'tanh(x)'); Start-Sleep 2; Shot 'w-graph-hyper'
-    $r = $window.Current.BoundingRectangle
-    [Win]::SetForegroundWindow($handle) | Out-Null
-    [Win]::SetCursorPos([int]($r.X + 1200), [int]($r.Y + 500)) | Out-Null; Start-Sleep -Milliseconds 300
-    [Win]::mouse_event(0x800, 0, 0, 720, 0); Start-Sleep 1; Shot 'w-graph-zoom-cursor'
-    [Win]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 200
-    foreach ($step in 1..40) { [Win]::mouse_event(1, 6, 3, 0, 0); Start-Sleep -Milliseconds 10 }
-    [Win]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 1; Shot 'w-graph-dragged'
-    Fill @('1/x', 'tg(x)', 'sqrt(4-x^2)'); Start-Sleep 2; Shot 'w-graph-breaks'
+$tools = [ordered]@{
+    Fraction = @(@('1 2/3 + 5/6'), @('3/4', '5/7'))
+    Algebra = @(@('1','-5','6'), @('2','3','8','1','-1','-1'), @('12 18 30'), @('360'), @('2','3','10'), @('3','2','8'), @('5 4 3 5 5 4'))
+    Geometry = @(@('3','4','5'), @('3','4'), @('5'), @('4','6'), @('8','4','3'), @('2','3','4'), @('3','5'), @('3','4'), @('5'))
+    Trigonometry = @(@('30'), @('pi/6'), @('0,5'), @('0,5'), @('0,5'), @('1'))
+    Calculus = @(@('x^2 + 3x','2'), @('x^2','0','3'), @('x^2 - 4','-10','10'), @('x^3 - 3x','-2','3'))
 }
-Restart; Size 1600 900; Shot 'w-restart-in-graph'
+function NextTask { $c = Find 'SchoolTask'; if ($c) { $c.SetFocus(); Start-Sleep -Milliseconds 500; Keys '{DOWN}' } else { Write-Host '::warning::no task combo' } }
+Size 1600 900
+foreach ($mode in $tools.Keys) {
+    if (Go $mode) {
+        Shot "w-$mode-empty"
+        for ($i = 0; $i -lt $tools[$mode].Count; $i++) {
+            if ($i -gt 0) { NextTask }
+            Fill $tools[$mode][$i]; Shot "w-$mode-$i"
+        }
+    }
+}
+Start-Sleep 3; Press-Button 'JournalButton'; Shot 'w-school-journal'; Press-Button 'JournalButton'
+if (Go 'Fraction') { Fill @('1/0'); Shot 'w-Fraction-bad' }
+Size 420 700
+if (Go 'Algebra') { Shot 'n-Algebra' }
+if (Go 'Calculus') { Shot 'n-Calculus' }
+$toggle = Find 'TogglePaneButton'; Press-Button 'TogglePaneButton'; Shot 'n-menu'; Press-Button 'TogglePaneButton'
+Size 1600 900
+if (Go 'Graphing') { Fill @('sqrt(4-x^2)', 'ln(x)', 'sqrt(x)'); Start-Sleep 2; Shot 'w-graph-edges' }
 Press-Button 'SettingsItem'
 if (-not (Find 'BinaryUnitsSwitch')) { Press-Button 'TogglePaneButton'; Press-Button 'SettingsItem' }
-$theme = Find 'AppThemeExpander'
-if ($theme) { $theme.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Expand(); Start-Sleep 2; Press-Button 'DarkThemeRadioButton'; Shot 'w-settings-dark' }
+Press-Button 'AppThemeExpander'; Press-Button 'DarkThemeRadioButton'; Shot 'w-settings-dark'
 Press-Button 'BackButton'
-if (Go 'Graphing') { Fill @('sin(x)', 'x^2', ''); Start-Sleep 2; Shot 'w-dark-graph' }
-if (Go 'Date') { Shot 'w-dark-date' }
-if (Go 'Loan') { Fill @('1000000','12','24'); Start-Sleep 3; Press-Button 'JournalButton'; Shot 'w-dark-loan-journal' }
-Restart; Size 1600 900; Shot 'w-restart-in-loan'
+if (Go 'Geometry') { Fill @('3','4','5'); Shot 'w-dark-geometry' }
+Restart; Size 1600 900; Shot 'w-restart'
 Write-Host "::notice::alive=$(@(Get-Process | Where-Object { $_.ProcessName -like 'Calculator*' }).Count)"
 
 Push-Location $shots

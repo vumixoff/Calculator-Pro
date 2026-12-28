@@ -46,7 +46,12 @@ namespace CalculatorApp.ViewModel.Common
         Percent = 24,
         Split = 25,
         Numeral = 26,
-        Fuel = 27
+        Fuel = 27,
+        Fraction = 28,
+        Algebra = 29,
+        Geometry = 30,
+        Trigonometry = 31,
+        Calculus = 32
     }
 
     public enum CategoryGroupType
@@ -54,7 +59,8 @@ namespace CalculatorApp.ViewModel.Common
         None = -1,
         Calculator = 0,
         Converter = 1,
-        Everyday = 2
+        Everyday = 2,
+        School = 3
     }
 
     internal struct NavCategoryInitializer
@@ -145,7 +151,8 @@ namespace CalculatorApp.ViewModel.Common
 
         public static bool IsEverydayViewMode(ViewMode mode)
         {
-            return IsModeInCategoryGroup(mode, CategoryGroupType.Everyday);
+            // The school pages are built and hosted the same way as the everyday ones.
+            return IsModeInCategoryGroup(mode, CategoryGroupType.Everyday) || IsModeInCategoryGroup(mode, CategoryGroupType.School);
         }
 
         private static bool IsModeInCategoryGroup(ViewMode mode, CategoryGroupType type)
@@ -264,6 +271,11 @@ namespace CalculatorApp.ViewModel.Common
         private const int SplitId = 25;
         private const int NumeralId = 26;
         private const int FuelId = 27;
+        private const int FractionId = 28;
+        private const int AlgebraId = 29;
+        private const int GeometryId = 30;
+        private const int TrigonometryId = 31;
+        private const int CalculusId = 32;
         // ^^^ THESE CONSTANTS SHOULD NEVER CHANGE ^^^
 
         private static string _currentUserId;
@@ -298,6 +310,11 @@ namespace CalculatorApp.ViewModel.Common
             new NavCategoryInitializer { ViewMode = ViewMode.Split, SerializationId = SplitId, FriendlyName = "Split", NameResourceKey = "SplitMode", Glyph = "\uEB0D", GroupType = CategoryGroupType.Everyday, VirtualKey = MyVirtualKey.None, AccessKey = "XS", SupportsNegative = PositiveOnly },
             new NavCategoryInitializer { ViewMode = ViewMode.Numeral, SerializationId = NumeralId, FriendlyName = "Numeral", NameResourceKey = "NumeralMode", Glyph = "\uECCE", GroupType = CategoryGroupType.Everyday, VirtualKey = MyVirtualKey.None, AccessKey = "XN", SupportsNegative = PositiveOnly },
             new NavCategoryInitializer { ViewMode = ViewMode.Fuel, SerializationId = FuelId, FriendlyName = "Fuel", NameResourceKey = "FuelMode", Glyph = "\uEADA", GroupType = CategoryGroupType.Everyday, VirtualKey = MyVirtualKey.None, AccessKey = "XF", SupportsNegative = PositiveOnly },
+            new NavCategoryInitializer { ViewMode = ViewMode.Fraction, SerializationId = FractionId, FriendlyName = "Fraction", NameResourceKey = "FractionMode", Glyph = "\uE94A", GroupType = CategoryGroupType.School, VirtualKey = MyVirtualKey.None, AccessKey = "XR", SupportsNegative = PositiveOnly },
+            new NavCategoryInitializer { ViewMode = ViewMode.Algebra, SerializationId = AlgebraId, FriendlyName = "Algebra", NameResourceKey = "AlgebraMode", Glyph = "\uE948", GroupType = CategoryGroupType.School, VirtualKey = MyVirtualKey.None, AccessKey = "XQ", SupportsNegative = PositiveOnly },
+            new NavCategoryInitializer { ViewMode = ViewMode.Geometry, SerializationId = GeometryId, FriendlyName = "Geometry", NameResourceKey = "GeometryMode", Glyph = "\uED5E", GroupType = CategoryGroupType.School, VirtualKey = MyVirtualKey.None, AccessKey = "XG", SupportsNegative = PositiveOnly },
+            new NavCategoryInitializer { ViewMode = ViewMode.Trigonometry, SerializationId = TrigonometryId, FriendlyName = "Trigonometry", NameResourceKey = "TrigonometryMode", Glyph = "\uE9D9", GroupType = CategoryGroupType.School, VirtualKey = MyVirtualKey.None, AccessKey = "XT", SupportsNegative = PositiveOnly },
+            new NavCategoryInitializer { ViewMode = ViewMode.Calculus, SerializationId = CalculusId, FriendlyName = "Calculus", NameResourceKey = "CalculusMode", Glyph = "\uE9D2", GroupType = CategoryGroupType.School, VirtualKey = MyVirtualKey.None, AccessKey = "XC", SupportsNegative = PositiveOnly },
         };
 
         public static void SetCurrentUser(string userId)
@@ -309,6 +326,7 @@ namespace CalculatorApp.ViewModel.Common
         {
             var menuOptions = new List<NavCategoryGroup>();
             menuOptions.Add(CreateCalculatorCategoryGroup());
+            menuOptions.Add(CreateSchoolCategoryGroup());
             menuOptions.Add(CreateConverterCategoryGroup());
             menuOptions.Add(CreateEverydayCategoryGroup());
             return menuOptions;
@@ -333,6 +351,17 @@ namespace CalculatorApp.ViewModel.Common
                 HeaderResourceKey = "ConverterModeTextCaps",
                 ModeResourceKey = "ConverterModeText",
                 AutomationResourceKey = "ConverterModePluralText"
+            });
+        }
+
+        public static NavCategoryGroup CreateSchoolCategoryGroup()
+        {
+            return new NavCategoryGroup(new NavCategoryGroupInitializer
+            {
+                Type = CategoryGroupType.School,
+                HeaderResourceKey = "SchoolModeTextCaps",
+                ModeResourceKey = "SchoolModeText",
+                AutomationResourceKey = "SchoolModePluralText"
             });
         }
 

@@ -4753,4 +4753,310 @@
   <data name="DataUnitsDescription" xml:space="preserve">
     <value>Выключено: 1 ГБ = 1000 МБ, как в калькуляторе Microsoft. Применится после перезапуска приложения.</value>
   </data>
+  <data name="SchoolModeTextCaps" xml:space="preserve">
+    <value>ШКОЛА</value>
+  </data>
+  <data name="SchoolModeText" xml:space="preserve">
+    <value>Школа</value>
+  </data>
+  <data name="SchoolModePluralText" xml:space="preserve">
+    <value>Школьные инструменты</value>
+  </data>
+  <data name="FractionModeText" xml:space="preserve">
+    <value>Дроби</value>
+  </data>
+  <data name="AlgebraModeText" xml:space="preserve">
+    <value>Алгебра</value>
+  </data>
+  <data name="GeometryModeText" xml:space="preserve">
+    <value>Геометрия</value>
+  </data>
+  <data name="TrigonometryModeText" xml:space="preserve">
+    <value>Тригонометрия</value>
+  </data>
+  <data name="CalculusModeText" xml:space="preserve">
+    <value>Исчисление</value>
+  </data>
+  <data name="School_Task" xml:space="preserve">
+    <value>Что решаем</value>
+  </data>
+  <data name="School_Tool_Expression" xml:space="preserve">
+    <value>Действия с дробями</value>
+  </data>
+  <data name="School_Tool_Compare" xml:space="preserve">
+    <value>Сравнить дроби</value>
+  </data>
+  <data name="School_Tool_Quadratic" xml:space="preserve">
+    <value>Квадратное уравнение ax² + bx + c = 0</value>
+  </data>
+  <data name="School_Tool_System" xml:space="preserve">
+    <value>Система двух уравнений ax + by = c</value>
+  </data>
+  <data name="School_Tool_Gcd" xml:space="preserve">
+    <value>НОД и НОК</value>
+  </data>
+  <data name="School_Tool_Primes" xml:space="preserve">
+    <value>Разложить на простые множители</value>
+  </data>
+  <data name="School_Tool_Arithmetic" xml:space="preserve">
+    <value>Арифметическая прогрессия</value>
+  </data>
+  <data name="School_Tool_Geometric" xml:space="preserve">
+    <value>Геометрическая прогрессия</value>
+  </data>
+  <data name="School_Tool_Statistics" xml:space="preserve">
+    <value>Среднее, медиана, мода</value>
+  </data>
+  <data name="School_Tool_Triangle" xml:space="preserve">
+    <value>Треугольник по трём сторонам</value>
+  </data>
+  <data name="School_Tool_RightTriangle" xml:space="preserve">
+    <value>Прямоугольный треугольник по катетам</value>
+  </data>
+  <data name="School_Tool_Circle" xml:space="preserve">
+    <value>Круг и окружность</value>
+  </data>
+  <data name="School_Tool_Rectangle" xml:space="preserve">
+    <value>Прямоугольник</value>
+  </data>
+  <data name="School_Tool_Trapezoid" xml:space="preserve">
+    <value>Трапеция</value>
+  </data>
+  <data name="School_Tool_Box" xml:space="preserve">
+    <value>Параллелепипед</value>
+  </data>
+  <data name="School_Tool_Cylinder" xml:space="preserve">
+    <value>Цилиндр</value>
+  </data>
+  <data name="School_Tool_Cone" xml:space="preserve">
+    <value>Конус</value>
+  </data>
+  <data name="School_Tool_Sphere" xml:space="preserve">
+    <value>Шар</value>
+  </data>
+  <data name="School_Tool_Degrees" xml:space="preserve">
+    <value>Угол в градусах</value>
+  </data>
+  <data name="School_Tool_Radians" xml:space="preserve">
+    <value>Угол в радианах</value>
+  </data>
+  <data name="School_Tool_Arc" xml:space="preserve">
+    <value>Обратные функции (arcsin, arccos, arctg)</value>
+  </data>
+  <data name="School_Tool_SinEquation" xml:space="preserve">
+    <value>Уравнение sin x = a</value>
+  </data>
+  <data name="School_Tool_CosEquation" xml:space="preserve">
+    <value>Уравнение cos x = a</value>
+  </data>
+  <data name="School_Tool_TanEquation" xml:space="preserve">
+    <value>Уравнение tg x = a</value>
+  </data>
+  <data name="School_Tool_Derivative" xml:space="preserve">
+    <value>Производная в точке</value>
+  </data>
+  <data name="School_Tool_Integral" xml:space="preserve">
+    <value>Определённый интеграл</value>
+  </data>
+  <data name="School_Tool_Roots" xml:space="preserve">
+    <value>Корни уравнения f(x) = 0 на отрезке</value>
+  </data>
+  <data name="School_Tool_Extremes" xml:space="preserve">
+    <value>Наименьшее и наибольшее на отрезке</value>
+  </data>
+  <data name="School_Expression" xml:space="preserve">
+    <value>Пример, например 1 2/3 + 5/6</value>
+  </data>
+  <data name="School_First" xml:space="preserve">
+    <value>Первая дробь</value>
+  </data>
+  <data name="School_Second" xml:space="preserve">
+    <value>Вторая дробь</value>
+  </data>
+  <data name="School_Integers" xml:space="preserve">
+    <value>Натуральные числа через пробел</value>
+  </data>
+  <data name="School_Integer" xml:space="preserve">
+    <value>Натуральное число</value>
+  </data>
+  <data name="School_Numbers" xml:space="preserve">
+    <value>Числа через пробел</value>
+  </data>
+  <data name="School_Leg1" xml:space="preserve">
+    <value>Катет a</value>
+  </data>
+  <data name="School_Leg2" xml:space="preserve">
+    <value>Катет b</value>
+  </data>
+  <data name="School_Radius" xml:space="preserve">
+    <value>Радиус</value>
+  </data>
+  <data name="School_AngleDegrees" xml:space="preserve">
+    <value>Угол, градусы</value>
+  </data>
+  <data name="School_AngleRadians" xml:space="preserve">
+    <value>Угол, радианы (pi/6)</value>
+  </data>
+  <data name="School_Value" xml:space="preserve">
+    <value>Значение</value>
+  </data>
+  <data name="School_Result" xml:space="preserve">
+    <value>Ответ</value>
+  </data>
+  <data name="School_Answer" xml:space="preserve">
+    <value>Ответ</value>
+  </data>
+  <data name="School_Mixed" xml:space="preserve">
+    <value>Смешанное число</value>
+  </data>
+  <data name="School_Decimal" xml:space="preserve">
+    <value>Десятичная дробь</value>
+  </data>
+  <data name="School_Solution" xml:space="preserve">
+    <value>Решение</value>
+  </data>
+  <data name="School_CommonDenominator" xml:space="preserve">
+    <value>Общий знаменатель</value>
+  </data>
+  <data name="School_AnyX" xml:space="preserve">
+    <value>x — любое число</value>
+  </data>
+  <data name="School_NoSolutions" xml:space="preserve">
+    <value>решений нет</value>
+  </data>
+  <data name="School_NoRealRoots" xml:space="preserve">
+    <value>действительных корней нет</value>
+  </data>
+  <data name="School_Exact" xml:space="preserve">
+    <value>Точные корни</value>
+  </data>
+  <data name="School_Vertex" xml:space="preserve">
+    <value>Вершина параболы</value>
+  </data>
+  <data name="School_InfiniteSolutions" xml:space="preserve">
+    <value>бесконечно много решений</value>
+  </data>
+  <data name="School_Gcd" xml:space="preserve">
+    <value>НОД</value>
+  </data>
+  <data name="School_Lcm" xml:space="preserve">
+    <value>НОК</value>
+  </data>
+  <data name="School_Factors" xml:space="preserve">
+    <value>Разложение</value>
+  </data>
+  <data name="School_Kind" xml:space="preserve">
+    <value>Вид</value>
+  </data>
+  <data name="School_Prime" xml:space="preserve">
+    <value>простое</value>
+  </data>
+  <data name="School_Composite" xml:space="preserve">
+    <value>составное</value>
+  </data>
+  <data name="School_DivisorCount" xml:space="preserve">
+    <value>Количество делителей</value>
+  </data>
+  <data name="School_InfiniteSum" xml:space="preserve">
+    <value>Сумма бесконечной прогрессии</value>
+  </data>
+  <data name="School_Count" xml:space="preserve">
+    <value>Количество</value>
+  </data>
+  <data name="School_Sum" xml:space="preserve">
+    <value>Сумма</value>
+  </data>
+  <data name="School_Mean" xml:space="preserve">
+    <value>Среднее арифметическое</value>
+  </data>
+  <data name="School_Median" xml:space="preserve">
+    <value>Медиана</value>
+  </data>
+  <data name="School_Mode" xml:space="preserve">
+    <value>Мода</value>
+  </data>
+  <data name="School_Min" xml:space="preserve">
+    <value>Наименьшее</value>
+  </data>
+  <data name="School_Max" xml:space="preserve">
+    <value>Наибольшее</value>
+  </data>
+  <data name="School_Range" xml:space="preserve">
+    <value>Размах</value>
+  </data>
+  <data name="School_Circumference" xml:space="preserve">
+    <value>Длина окружности</value>
+  </data>
+  <data name="School_Area" xml:space="preserve">
+    <value>Площадь</value>
+  </data>
+  <data name="School_Perimeter" xml:space="preserve">
+    <value>Периметр</value>
+  </data>
+  <data name="School_Diagonal" xml:space="preserve">
+    <value>Диагональ</value>
+  </data>
+  <data name="School_Midline" xml:space="preserve">
+    <value>Средняя линия</value>
+  </data>
+  <data name="School_Volume" xml:space="preserve">
+    <value>Объём</value>
+  </data>
+  <data name="School_Surface" xml:space="preserve">
+    <value>Площадь полной поверхности</value>
+  </data>
+  <data name="School_Lateral" xml:space="preserve">
+    <value>Площадь боковой поверхности</value>
+  </data>
+  <data name="School_Slant" xml:space="preserve">
+    <value>Образующая</value>
+  </data>
+  <data name="School_Hypotenuse" xml:space="preserve">
+    <value>Гипотенуза</value>
+  </data>
+  <data name="School_NoTriangle" xml:space="preserve">
+    <value>такого треугольника не существует</value>
+  </data>
+  <data name="School_Right" xml:space="preserve">
+    <value>прямоугольный</value>
+  </data>
+  <data name="School_Obtuse" xml:space="preserve">
+    <value>тупоугольный</value>
+  </data>
+  <data name="School_Acute" xml:space="preserve">
+    <value>остроугольный</value>
+  </data>
+  <data name="School_Inradius" xml:space="preserve">
+    <value>Радиус вписанной окружности</value>
+  </data>
+  <data name="School_Circumradius" xml:space="preserve">
+    <value>Радиус описанной окружности</value>
+  </data>
+  <data name="School_InRadians" xml:space="preserve">
+    <value>В радианах</value>
+  </data>
+  <data name="School_InDegrees" xml:space="preserve">
+    <value>В градусах</value>
+  </data>
+  <data name="School_AnyInteger" xml:space="preserve">
+    <value>любое целое число</value>
+  </data>
+  <data name="School_NoDerivative" xml:space="preserve">
+    <value>в этой точке производной нет</value>
+  </data>
+  <data name="School_Tangent" xml:space="preserve">
+    <value>Касательная</value>
+  </data>
+  <data name="School_NoIntegral" xml:space="preserve">
+    <value>посчитать нельзя: на отрезке функция разрывается</value>
+  </data>
+  <data name="School_NoRootsFound" xml:space="preserve">
+    <value>на отрезке корней нет</value>
+  </data>
+  <data name="School_TooManyRoots" xml:space="preserve">
+    <value>корней больше 20, сузьте отрезок</value>
+  </data>
+  <data name="School_NotContinuous" xml:space="preserve">
+    <value>функция определена не на всём отрезке</value>
+  </data>
 </root>

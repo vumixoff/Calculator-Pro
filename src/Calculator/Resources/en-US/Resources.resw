@@ -5325,4 +5325,310 @@
   <data name="DataUnitsDescription" xml:space="preserve">
     <value>Off: 1 GB = 1000 MB, as in Microsoft Calculator. Takes effect after restarting the app.</value>
   </data>
+  <data name="SchoolModeTextCaps" xml:space="preserve">
+    <value>SCHOOL</value>
+  </data>
+  <data name="SchoolModeText" xml:space="preserve">
+    <value>School</value>
+  </data>
+  <data name="SchoolModePluralText" xml:space="preserve">
+    <value>School tools</value>
+  </data>
+  <data name="FractionModeText" xml:space="preserve">
+    <value>Fractions</value>
+  </data>
+  <data name="AlgebraModeText" xml:space="preserve">
+    <value>Algebra</value>
+  </data>
+  <data name="GeometryModeText" xml:space="preserve">
+    <value>Geometry</value>
+  </data>
+  <data name="TrigonometryModeText" xml:space="preserve">
+    <value>Trigonometry</value>
+  </data>
+  <data name="CalculusModeText" xml:space="preserve">
+    <value>Calculus</value>
+  </data>
+  <data name="School_Task" xml:space="preserve">
+    <value>Task</value>
+  </data>
+  <data name="School_Tool_Expression" xml:space="preserve">
+    <value>Fraction calculator</value>
+  </data>
+  <data name="School_Tool_Compare" xml:space="preserve">
+    <value>Compare fractions</value>
+  </data>
+  <data name="School_Tool_Quadratic" xml:space="preserve">
+    <value>Quadratic equation ax² + bx + c = 0</value>
+  </data>
+  <data name="School_Tool_System" xml:space="preserve">
+    <value>System of two equations ax + by = c</value>
+  </data>
+  <data name="School_Tool_Gcd" xml:space="preserve">
+    <value>GCD and LCM</value>
+  </data>
+  <data name="School_Tool_Primes" xml:space="preserve">
+    <value>Prime factors</value>
+  </data>
+  <data name="School_Tool_Arithmetic" xml:space="preserve">
+    <value>Arithmetic progression</value>
+  </data>
+  <data name="School_Tool_Geometric" xml:space="preserve">
+    <value>Geometric progression</value>
+  </data>
+  <data name="School_Tool_Statistics" xml:space="preserve">
+    <value>Mean, median, mode</value>
+  </data>
+  <data name="School_Tool_Triangle" xml:space="preserve">
+    <value>Triangle by three sides</value>
+  </data>
+  <data name="School_Tool_RightTriangle" xml:space="preserve">
+    <value>Right triangle by legs</value>
+  </data>
+  <data name="School_Tool_Circle" xml:space="preserve">
+    <value>Circle</value>
+  </data>
+  <data name="School_Tool_Rectangle" xml:space="preserve">
+    <value>Rectangle</value>
+  </data>
+  <data name="School_Tool_Trapezoid" xml:space="preserve">
+    <value>Trapezoid</value>
+  </data>
+  <data name="School_Tool_Box" xml:space="preserve">
+    <value>Cuboid</value>
+  </data>
+  <data name="School_Tool_Cylinder" xml:space="preserve">
+    <value>Cylinder</value>
+  </data>
+  <data name="School_Tool_Cone" xml:space="preserve">
+    <value>Cone</value>
+  </data>
+  <data name="School_Tool_Sphere" xml:space="preserve">
+    <value>Sphere</value>
+  </data>
+  <data name="School_Tool_Degrees" xml:space="preserve">
+    <value>Angle in degrees</value>
+  </data>
+  <data name="School_Tool_Radians" xml:space="preserve">
+    <value>Angle in radians</value>
+  </data>
+  <data name="School_Tool_Arc" xml:space="preserve">
+    <value>Inverse functions</value>
+  </data>
+  <data name="School_Tool_SinEquation" xml:space="preserve">
+    <value>Equation sin x = a</value>
+  </data>
+  <data name="School_Tool_CosEquation" xml:space="preserve">
+    <value>Equation cos x = a</value>
+  </data>
+  <data name="School_Tool_TanEquation" xml:space="preserve">
+    <value>Equation tg x = a</value>
+  </data>
+  <data name="School_Tool_Derivative" xml:space="preserve">
+    <value>Derivative at a point</value>
+  </data>
+  <data name="School_Tool_Integral" xml:space="preserve">
+    <value>Definite integral</value>
+  </data>
+  <data name="School_Tool_Roots" xml:space="preserve">
+    <value>Roots on an interval</value>
+  </data>
+  <data name="School_Tool_Extremes" xml:space="preserve">
+    <value>Minimum and maximum on an interval</value>
+  </data>
+  <data name="School_Expression" xml:space="preserve">
+    <value>Expression, e.g. 1 2/3 + 5/6</value>
+  </data>
+  <data name="School_First" xml:space="preserve">
+    <value>First fraction</value>
+  </data>
+  <data name="School_Second" xml:space="preserve">
+    <value>Second fraction</value>
+  </data>
+  <data name="School_Integers" xml:space="preserve">
+    <value>Whole numbers separated by spaces</value>
+  </data>
+  <data name="School_Integer" xml:space="preserve">
+    <value>Whole number</value>
+  </data>
+  <data name="School_Numbers" xml:space="preserve">
+    <value>Numbers separated by spaces</value>
+  </data>
+  <data name="School_Leg1" xml:space="preserve">
+    <value>Leg a</value>
+  </data>
+  <data name="School_Leg2" xml:space="preserve">
+    <value>Leg b</value>
+  </data>
+  <data name="School_Radius" xml:space="preserve">
+    <value>Radius</value>
+  </data>
+  <data name="School_AngleDegrees" xml:space="preserve">
+    <value>Angle, degrees</value>
+  </data>
+  <data name="School_AngleRadians" xml:space="preserve">
+    <value>Angle, radians (pi/6)</value>
+  </data>
+  <data name="School_Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="School_Result" xml:space="preserve">
+    <value>Answer</value>
+  </data>
+  <data name="School_Answer" xml:space="preserve">
+    <value>Answer</value>
+  </data>
+  <data name="School_Mixed" xml:space="preserve">
+    <value>Mixed number</value>
+  </data>
+  <data name="School_Decimal" xml:space="preserve">
+    <value>Decimal</value>
+  </data>
+  <data name="School_Solution" xml:space="preserve">
+    <value>Solution</value>
+  </data>
+  <data name="School_CommonDenominator" xml:space="preserve">
+    <value>Common denominator</value>
+  </data>
+  <data name="School_AnyX" xml:space="preserve">
+    <value>any x</value>
+  </data>
+  <data name="School_NoSolutions" xml:space="preserve">
+    <value>no solutions</value>
+  </data>
+  <data name="School_NoRealRoots" xml:space="preserve">
+    <value>no real roots</value>
+  </data>
+  <data name="School_Exact" xml:space="preserve">
+    <value>Exact roots</value>
+  </data>
+  <data name="School_Vertex" xml:space="preserve">
+    <value>Vertex of the parabola</value>
+  </data>
+  <data name="School_InfiniteSolutions" xml:space="preserve">
+    <value>infinitely many solutions</value>
+  </data>
+  <data name="School_Gcd" xml:space="preserve">
+    <value>GCD</value>
+  </data>
+  <data name="School_Lcm" xml:space="preserve">
+    <value>LCM</value>
+  </data>
+  <data name="School_Factors" xml:space="preserve">
+    <value>Factorization</value>
+  </data>
+  <data name="School_Kind" xml:space="preserve">
+    <value>Kind</value>
+  </data>
+  <data name="School_Prime" xml:space="preserve">
+    <value>prime</value>
+  </data>
+  <data name="School_Composite" xml:space="preserve">
+    <value>composite</value>
+  </data>
+  <data name="School_DivisorCount" xml:space="preserve">
+    <value>Number of divisors</value>
+  </data>
+  <data name="School_InfiniteSum" xml:space="preserve">
+    <value>Sum of the infinite progression</value>
+  </data>
+  <data name="School_Count" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="School_Sum" xml:space="preserve">
+    <value>Sum</value>
+  </data>
+  <data name="School_Mean" xml:space="preserve">
+    <value>Mean</value>
+  </data>
+  <data name="School_Median" xml:space="preserve">
+    <value>Median</value>
+  </data>
+  <data name="School_Mode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="School_Min" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="School_Max" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="School_Range" xml:space="preserve">
+    <value>Range</value>
+  </data>
+  <data name="School_Circumference" xml:space="preserve">
+    <value>Circumference</value>
+  </data>
+  <data name="School_Area" xml:space="preserve">
+    <value>Area</value>
+  </data>
+  <data name="School_Perimeter" xml:space="preserve">
+    <value>Perimeter</value>
+  </data>
+  <data name="School_Diagonal" xml:space="preserve">
+    <value>Diagonal</value>
+  </data>
+  <data name="School_Midline" xml:space="preserve">
+    <value>Midline</value>
+  </data>
+  <data name="School_Volume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="School_Surface" xml:space="preserve">
+    <value>Full surface area</value>
+  </data>
+  <data name="School_Lateral" xml:space="preserve">
+    <value>Lateral area</value>
+  </data>
+  <data name="School_Slant" xml:space="preserve">
+    <value>Slant height</value>
+  </data>
+  <data name="School_Hypotenuse" xml:space="preserve">
+    <value>Hypotenuse</value>
+  </data>
+  <data name="School_NoTriangle" xml:space="preserve">
+    <value>such a triangle does not exist</value>
+  </data>
+  <data name="School_Right" xml:space="preserve">
+    <value>right</value>
+  </data>
+  <data name="School_Obtuse" xml:space="preserve">
+    <value>obtuse</value>
+  </data>
+  <data name="School_Acute" xml:space="preserve">
+    <value>acute</value>
+  </data>
+  <data name="School_Inradius" xml:space="preserve">
+    <value>Inradius</value>
+  </data>
+  <data name="School_Circumradius" xml:space="preserve">
+    <value>Circumradius</value>
+  </data>
+  <data name="School_InRadians" xml:space="preserve">
+    <value>In radians</value>
+  </data>
+  <data name="School_InDegrees" xml:space="preserve">
+    <value>In degrees</value>
+  </data>
+  <data name="School_AnyInteger" xml:space="preserve">
+    <value>any integer</value>
+  </data>
+  <data name="School_NoDerivative" xml:space="preserve">
+    <value>no derivative at this point</value>
+  </data>
+  <data name="School_Tangent" xml:space="preserve">
+    <value>Tangent line</value>
+  </data>
+  <data name="School_NoIntegral" xml:space="preserve">
+    <value>the integral cannot be computed: the function breaks on the interval</value>
+  </data>
+  <data name="School_NoRootsFound" xml:space="preserve">
+    <value>no roots on the interval</value>
+  </data>
+  <data name="School_TooManyRoots" xml:space="preserve">
+    <value>more than 20 roots, narrow the interval</value>
+  </data>
+  <data name="School_NotContinuous" xml:space="preserve">
+    <value>the function is not defined on the whole interval</value>
+  </data>
 </root>

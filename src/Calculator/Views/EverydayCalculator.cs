@@ -12,6 +12,7 @@ using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Input;
 using Windows.UI.Xaml.Media;
 
+using CalculatorApp.Common;
 using CalculatorApp.ViewModel.Common;
 
 namespace CalculatorApp
@@ -77,11 +78,18 @@ namespace CalculatorApp
                 case ViewMode.Split: BuildSplit(mode, inputs, results); break;
                 case ViewMode.Numeral: BuildNumeral(mode, inputs, results); break;
                 case ViewMode.Fuel: BuildFuel(mode, inputs, results); break;
+                case ViewMode.Fraction: BuildSchool(mode, inputs, results, SchoolMath.Fractions); break;
+                case ViewMode.Algebra: BuildSchool(mode, inputs, results, SchoolMath.Algebra); break;
+                case ViewMode.Geometry: BuildSchool(mode, inputs, results, SchoolMath.Geometry); break;
+                case ViewMode.Trigonometry: BuildSchool(mode, inputs, results, SchoolMath.Trigonometry); break;
+                case ViewMode.Calculus: BuildSchool(mode, inputs, results, SchoolMath.Calculus); break;
                 default: throw new ArgumentOutOfRangeException(nameof(mode));
             }
 
             // Subscribed after the page's own handlers, so the results are already up to date.
-            foreach (var input in inputs.Children)
+            // School pages keep their fields per task and write to the journal themselves.
+            bool school = NavCategoryStates.GetGroupType(mode) == CategoryGroupType.School;
+            foreach (var input in school ? new List<UIElement>() : new List<UIElement>(inputs.Children))
             {
                 if (input is TextBox text) text.TextChanged += (s, e) => Record(mode, inputs, results);
                 else if (input is ComboBox combo) combo.SelectionChanged += (s, e) => Record(mode, inputs, results);
@@ -147,6 +155,98 @@ namespace CalculatorApp
                 Journal.Propose(Text(title), title, string.Join("\n", given), string.Join("\n", found));
             }
         }
+
+        // A page of school tasks: the list of tasks, the fields of the chosen one and the answer.
+        private void BuildSchool(ViewMode mode, Panel inputs, Panel results, SchoolTool[] tools)
+        {
+            var task = new ComboBox { Header = Text("School_Task"), HorizontalAlignment = HorizontalAlignment.Stretch };
+            AutomationProperties.SetAutomationId(task, "SchoolTask");
+            inputs.Children.Add(task);
+            var panels = new StackPanel[tools.Length];
+            var fields = new TextBox[tools.Length][];
+
+            void Update(bool record)
+            {
+                int index = Math.Max(0, task.SelectedIndex);
+                var tool = tools[index];
+                results.Children.Clear();
+
+                var values = new string[tool.Fields.Length];
+                for (int i = 0; i < values.Length; i++)
+                {
+                    values[i] = fields[index][i].Text;
+                    if (string.IsNullOrWhiteSpace(values[i]))
+                    {
+                        Message(results, "Everyday_EnterValues");
+                        return;
+                    }
+                }
+
+                var rows = tool.Solve(values);
+                if (rows == null)
+                {
+                    Message(results, "Everyday_Invalid");
+                    return;
+                }
+
+                var found = new List<string>();
+                foreach (var row in rows)
+                {
+                    string value = Localized(row.Value);
+                    Result(results, row.Label.StartsWith("School_", StringComparison.Ordinal) ? row.Label : "", value, Localized(row.Label));
+                    found.Add(Localized(row.Label) + ": " + value);
+                }
+
+                if (record && mode == m_mode)
+                {
+                    var given = new List<string>();
+                    for (int i = 0; i < values.Length; i++)
+                    {
+                        given.Add(Localized(tool.Fields[i]) + ": " + values[i]);
+                    }
+                    Journal.Propose(Text("School_Tool_" + tool.Id), mode + tool.Id,
+                        string.Join("\n", given), string.Join("\n", found));
+                }
+            }
+
+            for (int t = 0; t < tools.Length; t++)
+            {
+                task.Items.Add(Text("School_Tool_" + tools[t].Id));
+                var panel = new StackPanel { Spacing = 12, Visibility = t == 0 ? Visibility.Visible : Visibility.Collapsed };
+                panels[t] = panel;
+                fields[t] = new TextBox[tools[t].Fields.Length];
+                for (int i = 0; i < fields[t].Length; i++)
+                {
+                    var box = new TextBox
+                    {
+                        Header = Localized(tools[t].Fields[i]),
+                        PlaceholderText = tools[t].Examples[i],
+                        MaxLength = 200,
+                        IsSpellCheckEnabled = false,
+                        IsTextPredictionEnabled = false
+                    };
+                    box.TextChanged += (s, e) => Update(true);
+                    fields[t][i] = box;
+                    panel.Children.Add(box);
+                }
+                inputs.Children.Add(panel);
+            }
+
+            task.SelectedIndex = 0;
+            task.SelectionChanged += (s, e) =>
+            {
+                for (int t = 0; t < panels.Length; t++)
+                {
+                    panels[t].Visibility = t == task.SelectedIndex ? Visibility.Visible : Visibility.Collapsed;
+                }
+                Update(false);
+            };
+            m_firstInputs[mode] = fields[0][0];
+            Update(false);
+        }
+
+        private static string Localized(string text) =>
+            text.StartsWith("School_", StringComparison.Ordinal) ? Text(text) : text;
 
         // The width comes from the control itself, so it follows every window resize.
         private void OnControlSizeChanged(object sender, SizeChangedEventArgs e)
@@ -502,9 +602,10 @@ namespace CalculatorApp
             return picker;
         }
 
-        private static void Result(Panel panel, string labelKey, string value)
+        private static void Result(Panel panel, string labelKey, string value) => Result(panel, labelKey, value, Text(labelKey));
+
+        private static void Result(Panel panel, string labelKey, string value, string label)
         {
-            string label = Text(labelKey);
             var text = new TextBlock { Text = value, FontSize = 20, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
             AutomationProperties.SetName(text, label + ": " + value);
 
