@@ -199,6 +199,21 @@ namespace CalculatorApp
             }
         }
 
+        // Keys are made transparent rather than collapsed, so that keyboard shortcuts keep working.
+        private void OnKeyboardToggleClick(object sender, RoutedEventArgs e)
+        {
+            bool hidden = KeyboardToggleButton.IsChecked == true;
+            foreach (FrameworkElement panel in new FrameworkElement[] { NumpadPanel, MemoryPanel })
+            {
+                if (Windows.Foundation.Metadata.ApiInformation.IsPropertyPresent("Windows.UI.Xaml.UIElement", "OpacityTransition"))
+                {
+                    panel.OpacityTransition = panel.OpacityTransition ?? new ScalarTransition();
+                }
+                panel.Opacity = hidden ? 0 : 1;
+                panel.IsHitTestVisible = !hidden;
+            }
+        }
+
         public void UpdatePanelViewState()
         {
             UpdateHistoryState();

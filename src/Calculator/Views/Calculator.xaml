@@ -652,6 +652,25 @@
                                         UseSystemFocusVisuals="True"
                                         Visibility="{x:Bind ViewModel.IsAlwaysOnTop, Mode=OneWay}"/>
 
+            <!--Keyboard show/hide button-->
+            <ToggleButton x:Name="KeyboardToggleButton"
+                          Grid.Row="0"
+                          Width="40"
+                          Height="40"
+                          Margin="0,0,48,0"
+                          HorizontalAlignment="Right"
+                          VerticalAlignment="Center"
+                          Background="Transparent"
+                          BorderThickness="0"
+                          AutomationProperties.AutomationId="KeyboardToggleButton"
+                          AutomationProperties.Name="Скрыть клавиатуру"
+                          Click="OnKeyboardToggleClick"
+                          ToolTipService.ToolTip="Скрыть или показать клавиатуру">
+                <FontIcon FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                          FontSize="16"
+                          Glyph="&#xE765;"/>
+            </ToggleButton>
+
             <!--History button-->
             <Grid FlowDirection="LeftToRight">
                 <Button x:Name="HistoryButton"
