@@ -1,4 +1,4 @@
-# Drives the installed app through UI Automation and saves screenshots to the ci-screenshots branch.
+﻿# Drives the installed app through UI Automation and saves screenshots to the ci-screenshots branch.
 $ErrorActionPreference = 'Continue'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing
 Add-Type 'using System; using System.Runtime.InteropServices; public static class Win { [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h,int x,int y,int w,int hh,bool r); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h); [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f,uint x,uint y,uint d,int e); }'
@@ -72,6 +72,15 @@ function Restart {
     $script:window = $A::RootElement.FindFirst($Scope::Children, (New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, 'Calculator Pro')))
     $script:handle = [IntPtr]$script:window.Current.NativeWindowHandle
 }
+Size 1600 900
+$null = Go 'Standard'
+$since = Get-Date
+Press-Button 'KeyboardToggleButton'
+Start-Sleep 5
+$alive = @(Get-Process | Where-Object { $_.Path -like "$($app.InstallLocation)*" }).Count
+Write-Host "::notice::after first press alive=$alive"
+Get-WinEvent -FilterHashtable @{LogName='Application'; StartTime=$since} -ErrorAction SilentlyContinue | Where-Object { $_.Id -in 1000,1001,1026 } | ForEach-Object { Write-Host "::warning::$($_.Id) $(($_.Message -replace '\s+', ' '))" }
+exit 0
 foreach ($size in @(@(1600, 900, 'w'), @(420, 700, 'n'), @(900, 420, 's'))) {
     Size $size[0] $size[1]
     if (Go 'Date') { Shot "$($size[2])-date-diff"; DateMode; Shot "$($size[2])-date-add"; DateMode; Keys '{UP}' }
