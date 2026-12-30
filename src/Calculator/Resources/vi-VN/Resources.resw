@@ -4198,4 +4198,67 @@
     <value>Không thể khôi phục ảnh chụp nhanh này.</value>
     <comment>The error message to notify user that restoring from snapshot has failed.</comment>
   </data>
+  <data name="SchoolModeText" xml:space="preserve">
+    <value>Trường học</value>
+  </data>
+  <data name="SchoolModeTextCaps" xml:space="preserve">
+    <value>Trường học</value>
+  </data>
+  <data name="SchoolModePluralText" xml:space="preserve">
+    <value>Trường học</value>
+  </data>
+  <data name="EverydayModeText" xml:space="preserve">
+    <value>Hằng ngày</value>
+  </data>
+  <data name="EverydayModeTextCaps" xml:space="preserve">
+    <value>Hằng ngày</value>
+  </data>
+  <data name="EverydayModePluralText" xml:space="preserve">
+    <value>Hằng ngày</value>
+  </data>
+  <data name="FractionModeText" xml:space="preserve">
+    <value>Phân số</value>
+  </data>
+  <data name="AlgebraModeText" xml:space="preserve">
+    <value>Đại số</value>
+  </data>
+  <data name="GeometryModeText" xml:space="preserve">
+    <value>Hình học</value>
+  </data>
+  <data name="TrigonometryModeText" xml:space="preserve">
+    <value>Lượng giác</value>
+  </data>
+  <data name="CalculusModeText" xml:space="preserve">
+    <value>Giải tích</value>
+  </data>
+  <data name="AgeModeText" xml:space="preserve">
+    <value>Tuổi</value>
+  </data>
+  <data name="DiscountModeText" xml:space="preserve">
+    <value>Giảm giá</value>
+  </data>
+  <data name="BmiModeText" xml:space="preserve">
+    <value>BMI</value>
+  </data>
+  <data name="LoanModeText" xml:space="preserve">
+    <value>Khoản vay và thế chấp</value>
+  </data>
+  <data name="InvestmentModeText" xml:space="preserve">
+    <value>Đầu tư</value>
+  </data>
+  <data name="VatModeText" xml:space="preserve">
+    <value>Thuế VAT</value>
+  </data>
+  <data name="PercentModeText" xml:space="preserve">
+    <value>Phần trăm</value>
+  </data>
+  <data name="SplitModeText" xml:space="preserve">
+    <value>Chia hóa đơn</value>
+  </data>
+  <data name="NumeralModeText" xml:space="preserve">
+    <value>Hệ cơ số</value>
+  </data>
+  <data name="FuelModeText" xml:space="preserve">
+    <value>Chi phí nhiên liệu</value>
+  </data>
 </root>

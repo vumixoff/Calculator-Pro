@@ -72,6 +72,17 @@ function Restart {
     $script:window = $A::RootElement.FindFirst($Scope::Children, (New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, 'Calculator Pro')))
     $script:handle = [IntPtr]$script:window.Current.NativeWindowHandle
 }
+# The keyboard button crashed 1.8, so a dead app here stops the release.
+function Assert-Alive($step) {
+    if (-not (Get-Process | Where-Object { $_.Path -like "$($app.InstallLocation)*" })) { Write-Host "::error::The app died: $step"; exit 1 }
+}
+Size 1600 900
+$null = Go 'Standard'
+foreach ($press in 1..4) {
+    Press-Button 'KeyboardToggleButton'; Assert-Alive "keyboard button, press $press"; Shot "w-keyboard-$press"
+}
+Size 420 700; Press-Button 'KeyboardToggleButton'; Assert-Alive 'keyboard button, narrow'; Shot 'n-keyboard-hidden'; Press-Button 'KeyboardToggleButton'
+Write-Host '::notice::keyboard button pressed six times, app alive'
 foreach ($size in @(@(1600, 900, 'w'), @(420, 700, 'n'), @(900, 420, 's'))) {
     Size $size[0] $size[1]
     if (Go 'Date') { Shot "$($size[2])-date-diff"; DateMode; Shot "$($size[2])-date-add"; DateMode; Keys '{UP}' }
@@ -118,13 +129,15 @@ function PickLanguage($key) {
     if (-not $box) { Write-Host '::warning::no language box'; return }
     $box.SetFocus(); Start-Sleep 1; Keys $key; Shot "w-language-$script:step"
 }
-$script:step = 'picked'; PickLanguage '{END}'
+$script:step = 'picked'; PickLanguage '{HOME}{DOWN 2}'
 Press-Button 'RestartButton'; Start-Sleep 12
 $script:window = $A::RootElement.FindFirst($Scope::Children, (New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, 'Calculator Pro')))
 if ($script:window) { $script:handle = [IntPtr]$script:window.Current.NativeWindowHandle; Size 1600 900; Shot 'w-english-after-button' } else { Write-Host '::warning::the restart button did not reopen the app' }
 Restart; Size 1600 900; Shot 'w-english-after-restart'
 if (Go 'Algebra') { Fill @('1','-5','6'); Shot 'w-english-algebra' }
-$script:step = 'back'; PickLanguage '{HOME}'
+$script:step = 'back'; PickLanguage 'Deutsch'
+Restart; Size 1600 900; Press-Button 'TogglePaneButton'; Shot 'w-german-menu'; Press-Button 'TogglePaneButton'; Assert-Alive 'German'
+$script:step = 'system'; PickLanguage '{HOME}'
 Restart; Size 1600 900; Shot 'w-russian-again'
 Write-Host "::notice::alive=$(@(Get-Process | Where-Object { $_.ProcessName -like 'Calculator*' }).Count)"
 

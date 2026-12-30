@@ -5326,7 +5326,7 @@
     <value>Off: 1 GB = 1000 MB, as in Microsoft Calculator. Takes effect after restarting the app.</value>
   </data>
   <data name="SchoolModeTextCaps" xml:space="preserve">
-    <value>SCHOOL</value>
+    <value>School</value>
   </data>
   <data name="SchoolModeText" xml:space="preserve">
     <value>School</value>

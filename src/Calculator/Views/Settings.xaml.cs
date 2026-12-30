@@ -47,6 +47,7 @@ namespace CalculatorApp
             InitializeComponent();
 
             Language = locService.GetLanguage();
+            AddPackagedLanguages();
 
             InitializeAboutContentTextBlock();
 
@@ -55,6 +56,20 @@ namespace CalculatorApp
             AboutExpander.Description = copyrightText;
 
             InitializeContributeTextBlock();
+        }
+
+        // Russian and English come first in the XAML; every other language in the package follows.
+        private void AddPackagedLanguages()
+        {
+            var others = ApplicationLanguages.ManifestLanguages
+                .Where(tag => !LanguageBox.Items.Cast<ComboBoxItem>().Any(
+                    item => string.Equals((string)item.Tag, tag, StringComparison.OrdinalIgnoreCase)))
+                .Select(tag => new { Tag = tag, Name = new Windows.Globalization.Language(tag).NativeName })
+                .OrderBy(language => language.Name, StringComparer.CurrentCultureIgnoreCase);
+            foreach (var language in others)
+            {
+                LanguageBox.Items.Add(new ComboBoxItem { Content = language.Name, Tag = language.Tag });
+            }
         }
 
         private void OnThemeSelectionChanged(object sender, SelectionChangedEventArgs e)

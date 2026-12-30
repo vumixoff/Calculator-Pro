@@ -4198,4 +4198,67 @@
     <value>Tento snímek se nepovedlo obnovit.</value>
     <comment>The error message to notify user that restoring from snapshot has failed.</comment>
   </data>
+  <data name="SchoolModeText" xml:space="preserve">
+    <value>Škola</value>
+  </data>
+  <data name="SchoolModeTextCaps" xml:space="preserve">
+    <value>Škola</value>
+  </data>
+  <data name="SchoolModePluralText" xml:space="preserve">
+    <value>Škola</value>
+  </data>
+  <data name="EverydayModeText" xml:space="preserve">
+    <value>Každodenní</value>
+  </data>
+  <data name="EverydayModeTextCaps" xml:space="preserve">
+    <value>Každodenní</value>
+  </data>
+  <data name="EverydayModePluralText" xml:space="preserve">
+    <value>Každodenní</value>
+  </data>
+  <data name="FractionModeText" xml:space="preserve">
+    <value>Zlomky</value>
+  </data>
+  <data name="AlgebraModeText" xml:space="preserve">
+    <value>Algebra</value>
+  </data>
+  <data name="GeometryModeText" xml:space="preserve">
+    <value>Geometrie</value>
+  </data>
+  <data name="TrigonometryModeText" xml:space="preserve">
+    <value>Trigonometrie</value>
+  </data>
+  <data name="CalculusModeText" xml:space="preserve">
+    <value>Matematická analýza</value>
+  </data>
+  <data name="AgeModeText" xml:space="preserve">
+    <value>Věk</value>
+  </data>
+  <data name="DiscountModeText" xml:space="preserve">
+    <value>Sleva</value>
+  </data>
+  <data name="BmiModeText" xml:space="preserve">
+    <value>BMI</value>
+  </data>
+  <data name="LoanModeText" xml:space="preserve">
+    <value>Půjčka a hypotéka</value>
+  </data>
+  <data name="InvestmentModeText" xml:space="preserve">
+    <value>Investice</value>
+  </data>
+  <data name="VatModeText" xml:space="preserve">
+    <value>DPH</value>
+  </data>
+  <data name="PercentModeText" xml:space="preserve">
+    <value>Procenta</value>
+  </data>
+  <data name="SplitModeText" xml:space="preserve">
+    <value>Rozdělit účet</value>
+  </data>
+  <data name="NumeralModeText" xml:space="preserve">
+    <value>Číselné soustavy</value>
+  </data>
+  <data name="FuelModeText" xml:space="preserve">
+    <value>Náklady na palivo</value>
+  </data>
 </root>

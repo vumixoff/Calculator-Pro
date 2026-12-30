@@ -4198,4 +4198,67 @@
     <value>Det gick inte att återställa den här ögonblicksbilden.</value>
     <comment>The error message to notify user that restoring from snapshot has failed.</comment>
   </data>
+  <data name="SchoolModeText" xml:space="preserve">
+    <value>Skola</value>
+  </data>
+  <data name="SchoolModeTextCaps" xml:space="preserve">
+    <value>Skola</value>
+  </data>
+  <data name="SchoolModePluralText" xml:space="preserve">
+    <value>Skola</value>
+  </data>
+  <data name="EverydayModeText" xml:space="preserve">
+    <value>Vardag</value>
+  </data>
+  <data name="EverydayModeTextCaps" xml:space="preserve">
+    <value>Vardag</value>
+  </data>
+  <data name="EverydayModePluralText" xml:space="preserve">
+    <value>Vardag</value>
+  </data>
+  <data name="FractionModeText" xml:space="preserve">
+    <value>Bråk</value>
+  </data>
+  <data name="AlgebraModeText" xml:space="preserve">
+    <value>Algebra</value>
+  </data>
+  <data name="GeometryModeText" xml:space="preserve">
+    <value>Geometri</value>
+  </data>
+  <data name="TrigonometryModeText" xml:space="preserve">
+    <value>Trigonometri</value>
+  </data>
+  <data name="CalculusModeText" xml:space="preserve">
+    <value>Matematisk analys</value>
+  </data>
+  <data name="AgeModeText" xml:space="preserve">
+    <value>Ålder</value>
+  </data>
+  <data name="DiscountModeText" xml:space="preserve">
+    <value>Rabatt</value>
+  </data>
+  <data name="BmiModeText" xml:space="preserve">
+    <value>BMI</value>
+  </data>
+  <data name="LoanModeText" xml:space="preserve">
+    <value>Lån och bolån</value>
+  </data>
+  <data name="InvestmentModeText" xml:space="preserve">
+    <value>Investering</value>
+  </data>
+  <data name="VatModeText" xml:space="preserve">
+    <value>Moms</value>
+  </data>
+  <data name="PercentModeText" xml:space="preserve">
+    <value>Procent</value>
+  </data>
+  <data name="SplitModeText" xml:space="preserve">
+    <value>Dela notan</value>
+  </data>
+  <data name="NumeralModeText" xml:space="preserve">
+    <value>Talsystem</value>
+  </data>
+  <data name="FuelModeText" xml:space="preserve">
+    <value>Bränslekostnad</value>
+  </data>
 </root>

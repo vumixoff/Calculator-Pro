@@ -4198,4 +4198,67 @@
     <value>Бұл есеп суретін қалпына келтіру мүмкін болмады.</value>
     <comment>The error message to notify user that restoring from snapshot has failed.</comment>
   </data>
+  <data name="SchoolModeText" xml:space="preserve">
+    <value>Мектеп</value>
+  </data>
+  <data name="SchoolModeTextCaps" xml:space="preserve">
+    <value>Мектеп</value>
+  </data>
+  <data name="SchoolModePluralText" xml:space="preserve">
+    <value>Мектеп</value>
+  </data>
+  <data name="EverydayModeText" xml:space="preserve">
+    <value>Күнделікті</value>
+  </data>
+  <data name="EverydayModeTextCaps" xml:space="preserve">
+    <value>Күнделікті</value>
+  </data>
+  <data name="EverydayModePluralText" xml:space="preserve">
+    <value>Күнделікті</value>
+  </data>
+  <data name="FractionModeText" xml:space="preserve">
+    <value>Бөлшектер</value>
+  </data>
+  <data name="AlgebraModeText" xml:space="preserve">
+    <value>Алгебра</value>
+  </data>
+  <data name="GeometryModeText" xml:space="preserve">
+    <value>Геометрия</value>
+  </data>
+  <data name="TrigonometryModeText" xml:space="preserve">
+    <value>Тригонометрия</value>
+  </data>
+  <data name="CalculusModeText" xml:space="preserve">
+    <value>Математикалық талдау</value>
+  </data>
+  <data name="AgeModeText" xml:space="preserve">
+    <value>Жас</value>
+  </data>
+  <data name="DiscountModeText" xml:space="preserve">
+    <value>Жеңілдік</value>
+  </data>
+  <data name="BmiModeText" xml:space="preserve">
+    <value>ДСИ</value>
+  </data>
+  <data name="LoanModeText" xml:space="preserve">
+    <value>Несие және ипотека</value>
+  </data>
+  <data name="InvestmentModeText" xml:space="preserve">
+    <value>Инвестиция</value>
+  </data>
+  <data name="VatModeText" xml:space="preserve">
+    <value>ҚҚС</value>
+  </data>
+  <data name="PercentModeText" xml:space="preserve">
+    <value>Пайыз</value>
+  </data>
+  <data name="SplitModeText" xml:space="preserve">
+    <value>Шотты бөлу</value>
+  </data>
+  <data name="NumeralModeText" xml:space="preserve">
+    <value>Санау жүйелері</value>
+  </data>
+  <data name="FuelModeText" xml:space="preserve">
+    <value>Жанармай шығыны</value>
+  </data>
 </root>

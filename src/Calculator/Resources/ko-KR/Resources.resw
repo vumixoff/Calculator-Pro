@@ -4198,4 +4198,67 @@
     <value>이 스냅샷을 복원할 수 없습니다.</value>
     <comment>The error message to notify user that restoring from snapshot has failed.</comment>
   </data>
+  <data name="SchoolModeText" xml:space="preserve">
+    <value>학교</value>
+  </data>
+  <data name="SchoolModeTextCaps" xml:space="preserve">
+    <value>학교</value>
+  </data>
+  <data name="SchoolModePluralText" xml:space="preserve">
+    <value>학교</value>
+  </data>
+  <data name="EverydayModeText" xml:space="preserve">
+    <value>일상</value>
+  </data>
+  <data name="EverydayModeTextCaps" xml:space="preserve">
+    <value>일상</value>
+  </data>
+  <data name="EverydayModePluralText" xml:space="preserve">
+    <value>일상</value>
+  </data>
+  <data name="FractionModeText" xml:space="preserve">
+    <value>분수</value>
+  </data>
+  <data name="AlgebraModeText" xml:space="preserve">
+    <value>대수</value>
+  </data>
+  <data name="GeometryModeText" xml:space="preserve">
+    <value>기하</value>
+  </data>
+  <data name="TrigonometryModeText" xml:space="preserve">
+    <value>삼각법</value>
+  </data>
+  <data name="CalculusModeText" xml:space="preserve">
+    <value>미적분</value>
+  </data>
+  <data name="AgeModeText" xml:space="preserve">
+    <value>나이</value>
+  </data>
+  <data name="DiscountModeText" xml:space="preserve">
+    <value>할인</value>
+  </data>
+  <data name="BmiModeText" xml:space="preserve">
+    <value>BMI</value>
+  </data>
+  <data name="LoanModeText" xml:space="preserve">
+    <value>대출 및 주택담보대출</value>
+  </data>
+  <data name="InvestmentModeText" xml:space="preserve">
+    <value>투자</value>
+  </data>
+  <data name="VatModeText" xml:space="preserve">
+    <value>부가가치세</value>
+  </data>
+  <data name="PercentModeText" xml:space="preserve">
+    <value>백분율</value>
+  </data>
+  <data name="SplitModeText" xml:space="preserve">
+    <value>더치페이</value>
+  </data>
+  <data name="NumeralModeText" xml:space="preserve">
+    <value>진법</value>
+  </data>
+  <data name="FuelModeText" xml:space="preserve">
+    <value>연료비</value>
+  </data>
 </root>

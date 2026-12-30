@@ -4198,4 +4198,67 @@
     <value>Désolé, nous ne pouvons pas restaurer cette capture instantanée.</value>
     <comment>The error message to notify user that restoring from snapshot has failed.</comment>
   </data>
+  <data name="SchoolModeText" xml:space="preserve">
+    <value>École</value>
+  </data>
+  <data name="SchoolModeTextCaps" xml:space="preserve">
+    <value>École</value>
+  </data>
+  <data name="SchoolModePluralText" xml:space="preserve">
+    <value>École</value>
+  </data>
+  <data name="EverydayModeText" xml:space="preserve">
+    <value>Quotidien</value>
+  </data>
+  <data name="EverydayModeTextCaps" xml:space="preserve">
+    <value>Quotidien</value>
+  </data>
+  <data name="EverydayModePluralText" xml:space="preserve">
+    <value>Quotidien</value>
+  </data>
+  <data name="FractionModeText" xml:space="preserve">
+    <value>Fractions</value>
+  </data>
+  <data name="AlgebraModeText" xml:space="preserve">
+    <value>Algèbre</value>
+  </data>
+  <data name="GeometryModeText" xml:space="preserve">
+    <value>Géométrie</value>
+  </data>
+  <data name="TrigonometryModeText" xml:space="preserve">
+    <value>Trigonométrie</value>
+  </data>
+  <data name="CalculusModeText" xml:space="preserve">
+    <value>Calcul différentiel</value>
+  </data>
+  <data name="AgeModeText" xml:space="preserve">
+    <value>Âge</value>
+  </data>
+  <data name="DiscountModeText" xml:space="preserve">
+    <value>Rabais</value>
+  </data>
+  <data name="BmiModeText" xml:space="preserve">
+    <value>IMC</value>
+  </data>
+  <data name="LoanModeText" xml:space="preserve">
+    <value>Prêt et hypothèque</value>
+  </data>
+  <data name="InvestmentModeText" xml:space="preserve">
+    <value>Placement</value>
+  </data>
+  <data name="VatModeText" xml:space="preserve">
+    <value>TVA</value>
+  </data>
+  <data name="PercentModeText" xml:space="preserve">
+    <value>Pourcentage</value>
+  </data>
+  <data name="SplitModeText" xml:space="preserve">
+    <value>Partager l’addition</value>
+  </data>
+  <data name="NumeralModeText" xml:space="preserve">
+    <value>Systèmes de numération</value>
+  </data>
+  <data name="FuelModeText" xml:space="preserve">
+    <value>Coût du carburant</value>
+  </data>
 </root>

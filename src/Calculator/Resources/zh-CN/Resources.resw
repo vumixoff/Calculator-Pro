@@ -4198,4 +4198,67 @@
     <value>无法还原此快照。</value>
     <comment>The error message to notify user that restoring from snapshot has failed.</comment>
   </data>
+  <data name="SchoolModeText" xml:space="preserve">
+    <value>学校</value>
+  </data>
+  <data name="SchoolModeTextCaps" xml:space="preserve">
+    <value>学校</value>
+  </data>
+  <data name="SchoolModePluralText" xml:space="preserve">
+    <value>学校</value>
+  </data>
+  <data name="EverydayModeText" xml:space="preserve">
+    <value>日常</value>
+  </data>
+  <data name="EverydayModeTextCaps" xml:space="preserve">
+    <value>日常</value>
+  </data>
+  <data name="EverydayModePluralText" xml:space="preserve">
+    <value>日常</value>
+  </data>
+  <data name="FractionModeText" xml:space="preserve">
+    <value>分数</value>
+  </data>
+  <data name="AlgebraModeText" xml:space="preserve">
+    <value>代数</value>
+  </data>
+  <data name="GeometryModeText" xml:space="preserve">
+    <value>几何</value>
+  </data>
+  <data name="TrigonometryModeText" xml:space="preserve">
+    <value>三角学</value>
+  </data>
+  <data name="CalculusModeText" xml:space="preserve">
+    <value>微积分</value>
+  </data>
+  <data name="AgeModeText" xml:space="preserve">
+    <value>年龄</value>
+  </data>
+  <data name="DiscountModeText" xml:space="preserve">
+    <value>折扣</value>
+  </data>
+  <data name="BmiModeText" xml:space="preserve">
+    <value>BMI</value>
+  </data>
+  <data name="LoanModeText" xml:space="preserve">
+    <value>贷款与按揭</value>
+  </data>
+  <data name="InvestmentModeText" xml:space="preserve">
+    <value>投资</value>
+  </data>
+  <data name="VatModeText" xml:space="preserve">
+    <value>增值税</value>
+  </data>
+  <data name="PercentModeText" xml:space="preserve">
+    <value>百分比</value>
+  </data>
+  <data name="SplitModeText" xml:space="preserve">
+    <value>分摊账单</value>
+  </data>
+  <data name="NumeralModeText" xml:space="preserve">
+    <value>进位制</value>
+  </data>
+  <data name="FuelModeText" xml:space="preserve">
+    <value>燃油费</value>
+  </data>
 </root>

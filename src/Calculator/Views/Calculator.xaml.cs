@@ -205,10 +205,6 @@ namespace CalculatorApp
             bool hidden = KeyboardToggleButton.IsChecked == true;
             foreach (FrameworkElement panel in new FrameworkElement[] { NumpadPanel, MemoryPanel })
             {
-                if (Windows.Foundation.Metadata.ApiInformation.IsPropertyPresent("Windows.UI.Xaml.UIElement", "OpacityTransition"))
-                {
-                    panel.OpacityTransition = panel.OpacityTransition ?? new ScalarTransition();
-                }
                 panel.Opacity = hidden ? 0 : 1;
                 panel.IsHitTestVisible = !hidden;
             }

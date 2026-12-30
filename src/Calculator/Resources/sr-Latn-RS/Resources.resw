@@ -4198,4 +4198,67 @@
     <value>Nije moguće vratiti ovaj snimak u prethodno stanje.</value>
     <comment>The error message to notify user that restoring from snapshot has failed.</comment>
   </data>
+  <data name="SchoolModeText" xml:space="preserve">
+    <value>Škola</value>
+  </data>
+  <data name="SchoolModeTextCaps" xml:space="preserve">
+    <value>Škola</value>
+  </data>
+  <data name="SchoolModePluralText" xml:space="preserve">
+    <value>Škola</value>
+  </data>
+  <data name="EverydayModeText" xml:space="preserve">
+    <value>Svakodnevno</value>
+  </data>
+  <data name="EverydayModeTextCaps" xml:space="preserve">
+    <value>Svakodnevno</value>
+  </data>
+  <data name="EverydayModePluralText" xml:space="preserve">
+    <value>Svakodnevno</value>
+  </data>
+  <data name="FractionModeText" xml:space="preserve">
+    <value>Razlomci</value>
+  </data>
+  <data name="AlgebraModeText" xml:space="preserve">
+    <value>Algebra</value>
+  </data>
+  <data name="GeometryModeText" xml:space="preserve">
+    <value>Geometrija</value>
+  </data>
+  <data name="TrigonometryModeText" xml:space="preserve">
+    <value>Trigonometrija</value>
+  </data>
+  <data name="CalculusModeText" xml:space="preserve">
+    <value>Matematička analiza</value>
+  </data>
+  <data name="AgeModeText" xml:space="preserve">
+    <value>Uzrast</value>
+  </data>
+  <data name="DiscountModeText" xml:space="preserve">
+    <value>Popust</value>
+  </data>
+  <data name="BmiModeText" xml:space="preserve">
+    <value>ITM</value>
+  </data>
+  <data name="LoanModeText" xml:space="preserve">
+    <value>Kredit i hipoteka</value>
+  </data>
+  <data name="InvestmentModeText" xml:space="preserve">
+    <value>Ulaganje</value>
+  </data>
+  <data name="VatModeText" xml:space="preserve">
+    <value>PDV</value>
+  </data>
+  <data name="PercentModeText" xml:space="preserve">
+    <value>Procenat</value>
+  </data>
+  <data name="SplitModeText" xml:space="preserve">
+    <value>Podela računa</value>
+  </data>
+  <data name="NumeralModeText" xml:space="preserve">
+    <value>Brojevni sistemi</value>
+  </data>
+  <data name="FuelModeText" xml:space="preserve">
+    <value>Trošak goriva</value>
+  </data>
 </root>

@@ -4198,4 +4198,67 @@
     <value>Kon nie hierdie skermskoot teruglaai nie.</value>
     <comment>The error message to notify user that restoring from snapshot has failed.</comment>
   </data>
+  <data name="SchoolModeText" xml:space="preserve">
+    <value>Skool</value>
+  </data>
+  <data name="SchoolModeTextCaps" xml:space="preserve">
+    <value>Skool</value>
+  </data>
+  <data name="SchoolModePluralText" xml:space="preserve">
+    <value>Skool</value>
+  </data>
+  <data name="EverydayModeText" xml:space="preserve">
+    <value>Alledaags</value>
+  </data>
+  <data name="EverydayModeTextCaps" xml:space="preserve">
+    <value>Alledaags</value>
+  </data>
+  <data name="EverydayModePluralText" xml:space="preserve">
+    <value>Alledaags</value>
+  </data>
+  <data name="FractionModeText" xml:space="preserve">
+    <value>Breuke</value>
+  </data>
+  <data name="AlgebraModeText" xml:space="preserve">
+    <value>Algebra</value>
+  </data>
+  <data name="GeometryModeText" xml:space="preserve">
+    <value>Meetkunde</value>
+  </data>
+  <data name="TrigonometryModeText" xml:space="preserve">
+    <value>Trigonometrie</value>
+  </data>
+  <data name="CalculusModeText" xml:space="preserve">
+    <value>Calculus</value>
+  </data>
+  <data name="AgeModeText" xml:space="preserve">
+    <value>Ouderdom</value>
+  </data>
+  <data name="DiscountModeText" xml:space="preserve">
+    <value>Afslag</value>
+  </data>
+  <data name="BmiModeText" xml:space="preserve">
+    <value>LMI</value>
+  </data>
+  <data name="LoanModeText" xml:space="preserve">
+    <value>Lening en verband</value>
+  </data>
+  <data name="InvestmentModeText" xml:space="preserve">
+    <value>Belegging</value>
+  </data>
+  <data name="VatModeText" xml:space="preserve">
+    <value>BTW</value>
+  </data>
+  <data name="PercentModeText" xml:space="preserve">
+    <value>Persentasie</value>
+  </data>
+  <data name="SplitModeText" xml:space="preserve">
+    <value>Verdeel rekening</value>
+  </data>
+  <data name="NumeralModeText" xml:space="preserve">
+    <value>Getalstelsels</value>
+  </data>
+  <data name="FuelModeText" xml:space="preserve">
+    <value>Brandstofkoste</value>
+  </data>
 </root>

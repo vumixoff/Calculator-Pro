@@ -4198,4 +4198,67 @@
     <value>Tätä tilannevedosta ei voitu palauttaa.</value>
     <comment>The error message to notify user that restoring from snapshot has failed.</comment>
   </data>
+  <data name="SchoolModeText" xml:space="preserve">
+    <value>Koulu</value>
+  </data>
+  <data name="SchoolModeTextCaps" xml:space="preserve">
+    <value>Koulu</value>
+  </data>
+  <data name="SchoolModePluralText" xml:space="preserve">
+    <value>Koulu</value>
+  </data>
+  <data name="EverydayModeText" xml:space="preserve">
+    <value>Arki</value>
+  </data>
+  <data name="EverydayModeTextCaps" xml:space="preserve">
+    <value>Arki</value>
+  </data>
+  <data name="EverydayModePluralText" xml:space="preserve">
+    <value>Arki</value>
+  </data>
+  <data name="FractionModeText" xml:space="preserve">
+    <value>Murtoluvut</value>
+  </data>
+  <data name="AlgebraModeText" xml:space="preserve">
+    <value>Algebra</value>
+  </data>
+  <data name="GeometryModeText" xml:space="preserve">
+    <value>Geometria</value>
+  </data>
+  <data name="TrigonometryModeText" xml:space="preserve">
+    <value>Trigonometria</value>
+  </data>
+  <data name="CalculusModeText" xml:space="preserve">
+    <value>Differentiaalilaskenta</value>
+  </data>
+  <data name="AgeModeText" xml:space="preserve">
+    <value>Ikä</value>
+  </data>
+  <data name="DiscountModeText" xml:space="preserve">
+    <value>Alennus</value>
+  </data>
+  <data name="BmiModeText" xml:space="preserve">
+    <value>Painoindeksi</value>
+  </data>
+  <data name="LoanModeText" xml:space="preserve">
+    <value>Laina ja asuntolaina</value>
+  </data>
+  <data name="InvestmentModeText" xml:space="preserve">
+    <value>Sijoitus</value>
+  </data>
+  <data name="VatModeText" xml:space="preserve">
+    <value>ALV</value>
+  </data>
+  <data name="PercentModeText" xml:space="preserve">
+    <value>Prosentti</value>
+  </data>
+  <data name="SplitModeText" xml:space="preserve">
+    <value>Laskun jako</value>
+  </data>
+  <data name="NumeralModeText" xml:space="preserve">
+    <value>Lukujärjestelmät</value>
+  </data>
+  <data name="FuelModeText" xml:space="preserve">
+    <value>Polttoainekulut</value>
+  </data>
 </root>

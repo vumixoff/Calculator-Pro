@@ -4198,4 +4198,67 @@
     <value>Nevarēja atjaunot šo momentuzņēmumu.</value>
     <comment>The error message to notify user that restoring from snapshot has failed.</comment>
   </data>
+  <data name="SchoolModeText" xml:space="preserve">
+    <value>Skola</value>
+  </data>
+  <data name="SchoolModeTextCaps" xml:space="preserve">
+    <value>Skola</value>
+  </data>
+  <data name="SchoolModePluralText" xml:space="preserve">
+    <value>Skola</value>
+  </data>
+  <data name="EverydayModeText" xml:space="preserve">
+    <value>Ikdiena</value>
+  </data>
+  <data name="EverydayModeTextCaps" xml:space="preserve">
+    <value>Ikdiena</value>
+  </data>
+  <data name="EverydayModePluralText" xml:space="preserve">
+    <value>Ikdiena</value>
+  </data>
+  <data name="FractionModeText" xml:space="preserve">
+    <value>Daļskaitļi</value>
+  </data>
+  <data name="AlgebraModeText" xml:space="preserve">
+    <value>Algebra</value>
+  </data>
+  <data name="GeometryModeText" xml:space="preserve">
+    <value>Ģeometrija</value>
+  </data>
+  <data name="TrigonometryModeText" xml:space="preserve">
+    <value>Trigonometrija</value>
+  </data>
+  <data name="CalculusModeText" xml:space="preserve">
+    <value>Matemātiskā analīze</value>
+  </data>
+  <data name="AgeModeText" xml:space="preserve">
+    <value>Vecums</value>
+  </data>
+  <data name="DiscountModeText" xml:space="preserve">
+    <value>Atlaide</value>
+  </data>
+  <data name="BmiModeText" xml:space="preserve">
+    <value>ĶMI</value>
+  </data>
+  <data name="LoanModeText" xml:space="preserve">
+    <value>Aizdevums un hipotēka</value>
+  </data>
+  <data name="InvestmentModeText" xml:space="preserve">
+    <value>Ieguldījums</value>
+  </data>
+  <data name="VatModeText" xml:space="preserve">
+    <value>PVN</value>
+  </data>
+  <data name="PercentModeText" xml:space="preserve">
+    <value>Procenti</value>
+  </data>
+  <data name="SplitModeText" xml:space="preserve">
+    <value>Sadalīt rēķinu</value>
+  </data>
+  <data name="NumeralModeText" xml:space="preserve">
+    <value>Skaitīšanas sistēmas</value>
+  </data>
+  <data name="FuelModeText" xml:space="preserve">
+    <value>Degvielas izmaksas</value>
+  </data>
 </root>

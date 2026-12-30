@@ -4198,4 +4198,67 @@
     <value>Nu s-a putut restaura acest instantaneu.</value>
     <comment>The error message to notify user that restoring from snapshot has failed.</comment>
   </data>
+  <data name="SchoolModeText" xml:space="preserve">
+    <value>Școală</value>
+  </data>
+  <data name="SchoolModeTextCaps" xml:space="preserve">
+    <value>Școală</value>
+  </data>
+  <data name="SchoolModePluralText" xml:space="preserve">
+    <value>Școală</value>
+  </data>
+  <data name="EverydayModeText" xml:space="preserve">
+    <value>Zi de zi</value>
+  </data>
+  <data name="EverydayModeTextCaps" xml:space="preserve">
+    <value>Zi de zi</value>
+  </data>
+  <data name="EverydayModePluralText" xml:space="preserve">
+    <value>Zi de zi</value>
+  </data>
+  <data name="FractionModeText" xml:space="preserve">
+    <value>Fracții</value>
+  </data>
+  <data name="AlgebraModeText" xml:space="preserve">
+    <value>Algebră</value>
+  </data>
+  <data name="GeometryModeText" xml:space="preserve">
+    <value>Geometrie</value>
+  </data>
+  <data name="TrigonometryModeText" xml:space="preserve">
+    <value>Trigonometrie</value>
+  </data>
+  <data name="CalculusModeText" xml:space="preserve">
+    <value>Analiză matematică</value>
+  </data>
+  <data name="AgeModeText" xml:space="preserve">
+    <value>Vârstă</value>
+  </data>
+  <data name="DiscountModeText" xml:space="preserve">
+    <value>Reducere</value>
+  </data>
+  <data name="BmiModeText" xml:space="preserve">
+    <value>IMC</value>
+  </data>
+  <data name="LoanModeText" xml:space="preserve">
+    <value>Credit și ipotecă</value>
+  </data>
+  <data name="InvestmentModeText" xml:space="preserve">
+    <value>Investiție</value>
+  </data>
+  <data name="VatModeText" xml:space="preserve">
+    <value>TVA</value>
+  </data>
+  <data name="PercentModeText" xml:space="preserve">
+    <value>Procente</value>
+  </data>
+  <data name="SplitModeText" xml:space="preserve">
+    <value>Împarte nota</value>
+  </data>
+  <data name="NumeralModeText" xml:space="preserve">
+    <value>Sisteme de numerație</value>
+  </data>
+  <data name="FuelModeText" xml:space="preserve">
+    <value>Cost combustibil</value>
+  </data>
 </root>

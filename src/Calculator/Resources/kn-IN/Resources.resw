@@ -4198,4 +4198,67 @@
     <value>ಈ ಸ್ನ್ಯಾಪ್‌ಶಾಟ್ ಅನ್ನು ಪುನಃಸ್ಥಾಪಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</value>
     <comment>The error message to notify user that restoring from snapshot has failed.</comment>
   </data>
+  <data name="SchoolModeText" xml:space="preserve">
+    <value>ಶಾಲೆ</value>
+  </data>
+  <data name="SchoolModeTextCaps" xml:space="preserve">
+    <value>ಶಾಲೆ</value>
+  </data>
+  <data name="SchoolModePluralText" xml:space="preserve">
+    <value>ಶಾಲೆ</value>
+  </data>
+  <data name="EverydayModeText" xml:space="preserve">
+    <value>ದೈನಂದಿನ</value>
+  </data>
+  <data name="EverydayModeTextCaps" xml:space="preserve">
+    <value>ದೈನಂದಿನ</value>
+  </data>
+  <data name="EverydayModePluralText" xml:space="preserve">
+    <value>ದೈನಂದಿನ</value>
+  </data>
+  <data name="FractionModeText" xml:space="preserve">
+    <value>ಭಿನ್ನರಾಶಿಗಳು</value>
+  </data>
+  <data name="AlgebraModeText" xml:space="preserve">
+    <value>ಬೀಜಗಣಿತ</value>
+  </data>
+  <data name="GeometryModeText" xml:space="preserve">
+    <value>ರೇಖಾಗಣಿತ</value>
+  </data>
+  <data name="TrigonometryModeText" xml:space="preserve">
+    <value>ತ್ರಿಕೋನಮಿತಿ</value>
+  </data>
+  <data name="CalculusModeText" xml:space="preserve">
+    <value>ಕಲನಶಾಸ್ತ್ರ</value>
+  </data>
+  <data name="AgeModeText" xml:space="preserve">
+    <value>ವಯಸ್ಸು</value>
+  </data>
+  <data name="DiscountModeText" xml:space="preserve">
+    <value>ರಿಯಾಯಿತಿ</value>
+  </data>
+  <data name="BmiModeText" xml:space="preserve">
+    <value>BMI</value>
+  </data>
+  <data name="LoanModeText" xml:space="preserve">
+    <value>ಸಾಲ ಮತ್ತು ಅಡಮಾನ</value>
+  </data>
+  <data name="InvestmentModeText" xml:space="preserve">
+    <value>ಹೂಡಿಕೆ</value>
+  </data>
+  <data name="VatModeText" xml:space="preserve">
+    <value>ವ್ಯಾಟ್ / ಜಿಎಸ್‌ಟಿ</value>
+  </data>
+  <data name="PercentModeText" xml:space="preserve">
+    <value>ಶೇಕಡಾವಾರು</value>
+  </data>
+  <data name="SplitModeText" xml:space="preserve">
+    <value>ಬಿಲ್ ಹಂಚಿಕೆ</value>
+  </data>
+  <data name="NumeralModeText" xml:space="preserve">
+    <value>ಸಂಖ್ಯಾ ಪದ್ಧತಿಗಳು</value>
+  </data>
+  <data name="FuelModeText" xml:space="preserve">
+    <value>ಇಂಧನ ವೆಚ್ಚ</value>
+  </data>
 </root>

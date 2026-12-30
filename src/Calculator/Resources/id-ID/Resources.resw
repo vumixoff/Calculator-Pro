@@ -4198,4 +4198,67 @@
     <value>Tidak dapat memulihkan snapshot ini.</value>
     <comment>The error message to notify user that restoring from snapshot has failed.</comment>
   </data>
+  <data name="SchoolModeText" xml:space="preserve">
+    <value>Sekolah</value>
+  </data>
+  <data name="SchoolModeTextCaps" xml:space="preserve">
+    <value>Sekolah</value>
+  </data>
+  <data name="SchoolModePluralText" xml:space="preserve">
+    <value>Sekolah</value>
+  </data>
+  <data name="EverydayModeText" xml:space="preserve">
+    <value>Sehari-hari</value>
+  </data>
+  <data name="EverydayModeTextCaps" xml:space="preserve">
+    <value>Sehari-hari</value>
+  </data>
+  <data name="EverydayModePluralText" xml:space="preserve">
+    <value>Sehari-hari</value>
+  </data>
+  <data name="FractionModeText" xml:space="preserve">
+    <value>Pecahan</value>
+  </data>
+  <data name="AlgebraModeText" xml:space="preserve">
+    <value>Aljabar</value>
+  </data>
+  <data name="GeometryModeText" xml:space="preserve">
+    <value>Geometri</value>
+  </data>
+  <data name="TrigonometryModeText" xml:space="preserve">
+    <value>Trigonometri</value>
+  </data>
+  <data name="CalculusModeText" xml:space="preserve">
+    <value>Kalkulus</value>
+  </data>
+  <data name="AgeModeText" xml:space="preserve">
+    <value>Usia</value>
+  </data>
+  <data name="DiscountModeText" xml:space="preserve">
+    <value>Diskon</value>
+  </data>
+  <data name="BmiModeText" xml:space="preserve">
+    <value>IMT</value>
+  </data>
+  <data name="LoanModeText" xml:space="preserve">
+    <value>Pinjaman dan hipotek</value>
+  </data>
+  <data name="InvestmentModeText" xml:space="preserve">
+    <value>Investasi</value>
+  </data>
+  <data name="VatModeText" xml:space="preserve">
+    <value>PPN</value>
+  </data>
+  <data name="PercentModeText" xml:space="preserve">
+    <value>Persentase</value>
+  </data>
+  <data name="SplitModeText" xml:space="preserve">
+    <value>Bagi tagihan</value>
+  </data>
+  <data name="NumeralModeText" xml:space="preserve">
+    <value>Sistem bilangan</value>
+  </data>
+  <data name="FuelModeText" xml:space="preserve">
+    <value>Biaya bahan bakar</value>
+  </data>
 </root>

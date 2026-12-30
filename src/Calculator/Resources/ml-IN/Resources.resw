@@ -4198,4 +4198,67 @@
     <value>ഈ സ്നാപ്പ്ഷോട്ട് പുനഃസ്ഥാപിക്കാനായില്ല.</value>
     <comment>The error message to notify user that restoring from snapshot has failed.</comment>
   </data>
+  <data name="SchoolModeText" xml:space="preserve">
+    <value>സ്കൂൾ</value>
+  </data>
+  <data name="SchoolModeTextCaps" xml:space="preserve">
+    <value>സ്കൂൾ</value>
+  </data>
+  <data name="SchoolModePluralText" xml:space="preserve">
+    <value>സ്കൂൾ</value>
+  </data>
+  <data name="EverydayModeText" xml:space="preserve">
+    <value>ദൈനംദിനം</value>
+  </data>
+  <data name="EverydayModeTextCaps" xml:space="preserve">
+    <value>ദൈനംദിനം</value>
+  </data>
+  <data name="EverydayModePluralText" xml:space="preserve">
+    <value>ദൈനംദിനം</value>
+  </data>
+  <data name="FractionModeText" xml:space="preserve">
+    <value>ഭിന്നസംഖ്യകൾ</value>
+  </data>
+  <data name="AlgebraModeText" xml:space="preserve">
+    <value>ബീജഗണിതം</value>
+  </data>
+  <data name="GeometryModeText" xml:space="preserve">
+    <value>ജ്യാമിതി</value>
+  </data>
+  <data name="TrigonometryModeText" xml:space="preserve">
+    <value>ത്രികോണമിതി</value>
+  </data>
+  <data name="CalculusModeText" xml:space="preserve">
+    <value>കലനം</value>
+  </data>
+  <data name="AgeModeText" xml:space="preserve">
+    <value>പ്രായം</value>
+  </data>
+  <data name="DiscountModeText" xml:space="preserve">
+    <value>കിഴിവ്</value>
+  </data>
+  <data name="BmiModeText" xml:space="preserve">
+    <value>BMI</value>
+  </data>
+  <data name="LoanModeText" xml:space="preserve">
+    <value>വായ്പയും പണയവും</value>
+  </data>
+  <data name="InvestmentModeText" xml:space="preserve">
+    <value>നിക്ഷേപം</value>
+  </data>
+  <data name="VatModeText" xml:space="preserve">
+    <value>വാറ്റ് / ജിഎസ്ടി</value>
+  </data>
+  <data name="PercentModeText" xml:space="preserve">
+    <value>ശതമാനം</value>
+  </data>
+  <data name="SplitModeText" xml:space="preserve">
+    <value>ബിൽ പങ്കിടൽ</value>
+  </data>
+  <data name="NumeralModeText" xml:space="preserve">
+    <value>സംഖ്യാ സമ്പ്രദായങ്ങൾ</value>
+  </data>
+  <data name="FuelModeText" xml:space="preserve">
+    <value>ഇന്ധനച്ചെലവ്</value>
+  </data>
 </root>

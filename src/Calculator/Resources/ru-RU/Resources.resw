@@ -4754,7 +4754,7 @@
     <value>Выключено: 1 ГБ = 1000 МБ, как в калькуляторе Microsoft. Применится после перезапуска приложения.</value>
   </data>
   <data name="SchoolModeTextCaps" xml:space="preserve">
-    <value>ШКОЛА</value>
+    <value>Школа</value>
   </data>
   <data name="SchoolModeText" xml:space="preserve">
     <value>Школа</value>
