@@ -243,7 +243,7 @@ namespace CalculatorApp
                     if (mode == ViewMode.Fraction)
                     {
                         // The box only carries the text to the solver; the pupil fills in cells.
-                        panel.Children.Add(FractionInput(box, tools[t].Id == "Expression", out var first));
+                        panel.Children.Add(FractionInput(box, tools[t].Id == "Expression", () => Update(true), out var first));
                         if (t == 0 && i == 0)
                         {
                             firstCell = first;
@@ -640,7 +640,7 @@ namespace CalculatorApp
 
         // Cells laid out like a written fraction. A whole example may have several of them
         // with signs between, and can be switched to a typed line for brackets and powers.
-        private static FrameworkElement FractionInput(TextBox line, bool several, out Control first)
+        private static FrameworkElement FractionInput(TextBox line, bool several, Action changed, out Control first)
         {
             const int MaxTerms = 5;
             var terms = new List<TextBox[]>();
@@ -648,7 +648,14 @@ namespace CalculatorApp
             var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Padding = new Thickness(0, 0, 0, 8) };
             string header = (string)line.Header;
 
+            // The line is off screen while the cells are used and raises no TextChanged then.
             void Compose()
+            {
+                line.Text = Joined();
+                changed();
+            }
+
+            string Joined()
             {
                 var text = new System.Text.StringBuilder();
                 for (int i = 0; i < terms.Count; i++)
@@ -659,8 +666,7 @@ namespace CalculatorApp
                     bool fraction = top.Length > 0 && bottom.Length > 0;
                     if (!fraction && (whole.Length == 0 || top.Length > 0 || bottom.Length > 0))
                     {
-                        line.Text = "";
-                        return;
+                        return "";
                     }
                     if (i > 0)
                     {
@@ -672,7 +678,7 @@ namespace CalculatorApp
                         text.Append(whole.Length > 0 ? " " : "").Append(top).Append('/').Append(bottom);
                     }
                 }
-                line.Text = text.ToString();
+                return text.ToString();
             }
 
             TextBox Cell(string example, double width, string name)

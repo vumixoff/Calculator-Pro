@@ -107,6 +107,7 @@ foreach ($mode in $tools.Keys) {
 }
 Start-Sleep 3; Press-Button 'JournalButton'; Shot 'w-school-journal'; Press-Button 'JournalButton'
 if (Go 'Fraction') { Fill @('', '1', '0', '', '1', '2'); Shot 'w-Fraction-bad' }
+Size 420 700; if (Go 'Fraction') { Fill @('1', '2', '3', '', '5', '6'); Shot 'n-Fraction' }; Size 1600 900
 Size 420 700
 if (Go 'Algebra') { Shot 'n-Algebra' }
 if (Go 'Calculus') { Shot 'n-Calculus' }
