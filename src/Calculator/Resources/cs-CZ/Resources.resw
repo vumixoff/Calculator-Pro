@@ -4261,4 +4261,730 @@
   <data name="FuelModeText" xml:space="preserve">
     <value>Náklady na palivo</value>
   </data>
+  <data name="LeftChevron.Text" xml:space="preserve">
+    <value>&lt;&lt;</value>
+  </data>
+  <data name="LocalizedFontFamilyOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedFontWeightOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedUICaptionFontSizeFactorOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedUITextFontSizeFactorOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="Bin" xml:space="preserve">
+    <value>BIN</value>
+  </data>
+  <data name="Dec" xml:space="preserve">
+    <value>DEC</value>
+  </data>
+  <data name="Hex" xml:space="preserve">
+    <value>HEX</value>
+  </data>
+  <data name="Oct" xml:space="preserve">
+    <value>OCT</value>
+  </data>
+  <data name="Everyday_BirthDate" xml:space="preserve">
+    <value>Datum narození</value>
+  </data>
+  <data name="Everyday_AsOfDate" xml:space="preserve">
+    <value>Vypočítat věk ke dni</value>
+  </data>
+  <data name="Everyday_Price" xml:space="preserve">
+    <value>Cena</value>
+  </data>
+  <data name="Everyday_DiscountPercent" xml:space="preserve">
+    <value>Sleva, %</value>
+  </data>
+  <data name="Everyday_WeightKg" xml:space="preserve">
+    <value>Hmotnost, kg</value>
+  </data>
+  <data name="Everyday_HeightCm" xml:space="preserve">
+    <value>Výška, cm</value>
+  </data>
+  <data name="Everyday_LoanAmount" xml:space="preserve">
+    <value>Výše úvěru</value>
+  </data>
+  <data name="Everyday_AnnualRate" xml:space="preserve">
+    <value>Roční sazba, %</value>
+  </data>
+  <data name="Everyday_TermMonths" xml:space="preserve">
+    <value>Doba, měsíce</value>
+  </data>
+  <data name="Everyday_Initial" xml:space="preserve">
+    <value>Počáteční vklad</value>
+  </data>
+  <data name="Everyday_Monthly" xml:space="preserve">
+    <value>Měsíční příspěvek</value>
+  </data>
+  <data name="Everyday_TermYears" xml:space="preserve">
+    <value>Doba, roky</value>
+  </data>
+  <data name="Everyday_InvestNote" xml:space="preserve">
+    <value>Úroky se připisují měsíčně; příspěvky se vkládají na konci každého měsíce.</value>
+  </data>
+  <data name="Everyday_Amount" xml:space="preserve">
+    <value>Částka</value>
+  </data>
+  <data name="Everyday_TaxRate" xml:space="preserve">
+    <value>Sazba daně, %</value>
+  </data>
+  <data name="Everyday_TaxMode" xml:space="preserve">
+    <value>Výpočet</value>
+  </data>
+  <data name="Everyday_TaxAdd" xml:space="preserve">
+    <value>Přičíst daň k částce</value>
+  </data>
+  <data name="Everyday_TaxExtract" xml:space="preserve">
+    <value>Vyčíslit daň z částky</value>
+  </data>
+  <data name="Everyday_EnterValues" xml:space="preserve">
+    <value>Vyplňte pole a zobrazí se výsledek.</value>
+  </data>
+  <data name="Everyday_Invalid" xml:space="preserve">
+    <value>Zkontrolujte zadané hodnoty.</value>
+  </data>
+  <data name="Everyday_Age" xml:space="preserve">
+    <value>Věk</value>
+  </data>
+  <data name="Everyday_YMD" xml:space="preserve">
+    <value>{0} r. {1} měs. {2} d.</value>
+  </data>
+  <data name="Everyday_NextBirthday" xml:space="preserve">
+    <value>Do příštích narozenin</value>
+  </data>
+  <data name="Everyday_MD" xml:space="preserve">
+    <value>{0} měs. {1} d. ({2} dní)</value>
+  </data>
+  <data name="Everyday_TotalYears" xml:space="preserve">
+    <value>Celé roky</value>
+  </data>
+  <data name="Everyday_TotalMonths" xml:space="preserve">
+    <value>Celé měsíce</value>
+  </data>
+  <data name="Everyday_TotalWeeks" xml:space="preserve">
+    <value>Celé týdny</value>
+  </data>
+  <data name="Everyday_TotalDays" xml:space="preserve">
+    <value>Dny</value>
+  </data>
+  <data name="Everyday_TotalHours" xml:space="preserve">
+    <value>Hodiny</value>
+  </data>
+  <data name="Everyday_TotalMinutes" xml:space="preserve">
+    <value>Minuty</value>
+  </data>
+  <data name="Everyday_FinalPrice" xml:space="preserve">
+    <value>Konečná cena</value>
+  </data>
+  <data name="Everyday_Savings" xml:space="preserve">
+    <value>Ušetříte</value>
+  </data>
+  <data name="Everyday_Bmi" xml:space="preserve">
+    <value>Index tělesné hmotnosti</value>
+  </data>
+  <data name="Everyday_Category" xml:space="preserve">
+    <value>Kategorie</value>
+  </data>
+  <data name="Everyday_HealthyWeight" xml:space="preserve">
+    <value>Normální hmotnost pro tuto výšku</value>
+  </data>
+  <data name="Everyday_KgRange" xml:space="preserve">
+    <value>{0} – {1} kg</value>
+  </data>
+  <data name="Everyday_Underweight" xml:space="preserve">
+    <value>Podváha</value>
+  </data>
+  <data name="Everyday_Normal" xml:space="preserve">
+    <value>Normální</value>
+  </data>
+  <data name="Everyday_Overweight" xml:space="preserve">
+    <value>Nadváha</value>
+  </data>
+  <data name="Everyday_Obese" xml:space="preserve">
+    <value>Obezita</value>
+  </data>
+  <data name="Everyday_Annuity" xml:space="preserve">
+    <value>Anuitní: měsíční splátka</value>
+  </data>
+  <data name="Everyday_AnnuityInterest" xml:space="preserve">
+    <value>Anuitní: úroky</value>
+  </data>
+  <data name="Everyday_AnnuityTotal" xml:space="preserve">
+    <value>Anuitní: celkem zaplaceno</value>
+  </data>
+  <data name="Everyday_DiffFirst" xml:space="preserve">
+    <value>Degresivní: první splátka</value>
+  </data>
+  <data name="Everyday_DiffLast" xml:space="preserve">
+    <value>Degresivní: poslední splátka</value>
+  </data>
+  <data name="Everyday_DiffInterest" xml:space="preserve">
+    <value>Degresivní: úroky</value>
+  </data>
+  <data name="Everyday_DiffTotal" xml:space="preserve">
+    <value>Degresivní: celkem zaplaceno</value>
+  </data>
+  <data name="Everyday_FutureValue" xml:space="preserve">
+    <value>Konečná hodnota</value>
+  </data>
+  <data name="Everyday_Contributed" xml:space="preserve">
+    <value>Vloženo</value>
+  </data>
+  <data name="Everyday_Earnings" xml:space="preserve">
+    <value>Výnos</value>
+  </data>
+  <data name="Everyday_Net" xml:space="preserve">
+    <value>Částka bez daně</value>
+  </data>
+  <data name="Everyday_Tax" xml:space="preserve">
+    <value>Daň</value>
+  </data>
+  <data name="Everyday_Gross" xml:space="preserve">
+    <value>Částka s daní</value>
+  </data>
+  <data name="UnitName_Picometer" xml:space="preserve">
+    <value>Pikometry</value>
+  </data>
+  <data name="UnitName_LightYear" xml:space="preserve">
+    <value>Světelné roky</value>
+  </data>
+  <data name="UnitName_AstronomicalUnit" xml:space="preserve">
+    <value>Astronomické jednotky</value>
+  </data>
+  <data name="UnitName_Parsec" xml:space="preserve">
+    <value>Parseky</value>
+  </data>
+  <data name="UnitName_LengthChineseLi" xml:space="preserve">
+    <value>Li (Čína)</value>
+  </data>
+  <data name="UnitName_LengthChineseZhang" xml:space="preserve">
+    <value>Čang (Čína)</value>
+  </data>
+  <data name="UnitName_LengthChineseChi" xml:space="preserve">
+    <value>Čch’ (Čína)</value>
+  </data>
+  <data name="UnitName_LengthChineseCun" xml:space="preserve">
+    <value>Cchun (Čína)</value>
+  </data>
+  <data name="UnitName_LengthChineseFen" xml:space="preserve">
+    <value>Fen (Čína)</value>
+  </data>
+  <data name="UnitName_SquareDecimeter" xml:space="preserve">
+    <value>Čtvereční decimetry</value>
+  </data>
+  <data name="UnitName_Are" xml:space="preserve">
+    <value>Ary</value>
+  </data>
+  <data name="UnitName_AreaChineseQing" xml:space="preserve">
+    <value>Čching (Čína)</value>
+  </data>
+  <data name="UnitName_AreaChineseMu" xml:space="preserve">
+    <value>Mu (Čína)</value>
+  </data>
+  <data name="UnitName_AreaChineseFen" xml:space="preserve">
+    <value>Fen půdy (Čína)</value>
+  </data>
+  <data name="UnitName_CubicMillimeter" xml:space="preserve">
+    <value>Krychlové milimetry</value>
+  </data>
+  <data name="UnitName_CubicDecimeter" xml:space="preserve">
+    <value>Krychlové decimetry</value>
+  </data>
+  <data name="UnitName_Hectoliter" xml:space="preserve">
+    <value>Hektolitry</value>
+  </data>
+  <data name="UnitName_BarrelOil" xml:space="preserve">
+    <value>Barely (ropa)</value>
+  </data>
+  <data name="UnitName_BarrelUSLiquid" xml:space="preserve">
+    <value>Barely (US, kapaliny)</value>
+  </data>
+  <data name="UnitName_BarrelUK" xml:space="preserve">
+    <value>Barely (UK)</value>
+  </data>
+  <data name="UnitName_Microgram" xml:space="preserve">
+    <value>Mikrogramy</value>
+  </data>
+  <data name="UnitName_Grain" xml:space="preserve">
+    <value>Grány</value>
+  </data>
+  <data name="UnitName_Centner" xml:space="preserve">
+    <value>Metrické centy (100 kg)</value>
+  </data>
+  <data name="UnitName_WeightChineseDan" xml:space="preserve">
+    <value>Tan (Čína)</value>
+  </data>
+  <data name="UnitName_WeightChineseJin" xml:space="preserve">
+    <value>Ťin (Čína)</value>
+  </data>
+  <data name="UnitName_WeightChineseLiang" xml:space="preserve">
+    <value>Liang (Čína)</value>
+  </data>
+  <data name="UnitName_WeightChineseQian" xml:space="preserve">
+    <value>Čchien (Čína)</value>
+  </data>
+  <data name="UnitName_IndianMaund" xml:space="preserve">
+    <value>Maundy (Indie)</value>
+  </data>
+  <data name="UnitName_IndianSeer" xml:space="preserve">
+    <value>Séry (Indie)</value>
+  </data>
+  <data name="UnitName_IndianTola" xml:space="preserve">
+    <value>Toly (Indie)</value>
+  </data>
+  <data name="UnitName_IndianMasha" xml:space="preserve">
+    <value>Maša (Indie)</value>
+  </data>
+  <data name="UnitName_IndianRatti" xml:space="preserve">
+    <value>Ratti (Indie)</value>
+  </data>
+  <data name="UnitName_KilometersPerSecond" xml:space="preserve">
+    <value>Kilometry za sekundu</value>
+  </data>
+  <data name="UnitName_SpeedOfLight" xml:space="preserve">
+    <value>Rychlost světla</value>
+  </data>
+  <data name="UnitName_Picosecond" xml:space="preserve">
+    <value>Pikosekundy</value>
+  </data>
+  <data name="UnitName_DegreesRankine" xml:space="preserve">
+    <value>Rankine</value>
+  </data>
+  <data name="UnitName_DegreesReaumur" xml:space="preserve">
+    <value>Réaumur</value>
+  </data>
+  <data name="Everyday_AgeYears" xml:space="preserve">
+    <value>Věk, roky</value>
+  </data>
+  <data name="Everyday_Sex" xml:space="preserve">
+    <value>Pohlaví</value>
+  </data>
+  <data name="Everyday_Male" xml:space="preserve">
+    <value>Muž</value>
+  </data>
+  <data name="Everyday_Female" xml:space="preserve">
+    <value>Žena</value>
+  </data>
+  <data name="Everyday_ChildNote" xml:space="preserve">
+    <value>Do 19 let se kategorie určuje podle tabulek BMI pro daný věk od WHO. Růst dítěte by měl posoudit lékař.</value>
+  </data>
+  <data name="Everyday_NumberA" xml:space="preserve">
+    <value>Číslo A</value>
+  </data>
+  <data name="Everyday_NumberB" xml:space="preserve">
+    <value>Číslo B (procenta)</value>
+  </data>
+  <data name="Everyday_PercentOf" xml:space="preserve">
+    <value>B % z A</value>
+  </data>
+  <data name="Everyday_PercentAdd" xml:space="preserve">
+    <value>A plus B %</value>
+  </data>
+  <data name="Everyday_PercentSubtract" xml:space="preserve">
+    <value>A minus B %</value>
+  </data>
+  <data name="Everyday_PercentRatio" xml:space="preserve">
+    <value>A jako procento z B</value>
+  </data>
+  <data name="Everyday_Bill" xml:space="preserve">
+    <value>Částka na účtu</value>
+  </data>
+  <data name="Everyday_People" xml:space="preserve">
+    <value>Počet osob</value>
+  </data>
+  <data name="Everyday_Tip" xml:space="preserve">
+    <value>Spropitné, %</value>
+  </data>
+  <data name="Everyday_PerPerson" xml:space="preserve">
+    <value>Každý zaplatí</value>
+  </data>
+  <data name="Everyday_TipAmount" xml:space="preserve">
+    <value>Spropitné</value>
+  </data>
+  <data name="Everyday_BillTotal" xml:space="preserve">
+    <value>Celkem se spropitným</value>
+  </data>
+  <data name="Everyday_Number" xml:space="preserve">
+    <value>Číslo</value>
+  </data>
+  <data name="Everyday_FromBase" xml:space="preserve">
+    <value>Základ zadaného čísla</value>
+  </data>
+  <data name="Everyday_Decimal" xml:space="preserve">
+    <value>Desítková</value>
+  </data>
+  <data name="Everyday_Binary" xml:space="preserve">
+    <value>Dvojková</value>
+  </data>
+  <data name="Everyday_Octal" xml:space="preserve">
+    <value>Osmičková</value>
+  </data>
+  <data name="Everyday_Hex" xml:space="preserve">
+    <value>Šestnáctková</value>
+  </data>
+  <data name="Everyday_Distance" xml:space="preserve">
+    <value>Vzdálenost, km</value>
+  </data>
+  <data name="Everyday_Consumption" xml:space="preserve">
+    <value>Spotřeba, l/100 km</value>
+  </data>
+  <data name="Everyday_FuelPrice" xml:space="preserve">
+    <value>Cena za litr</value>
+  </data>
+  <data name="Everyday_Liters" xml:space="preserve">
+    <value>Potřebné palivo, l</value>
+  </data>
+  <data name="Everyday_TripCost" xml:space="preserve">
+    <value>Náklady na cestu</value>
+  </data>
+  <data name="Everyday_CostPerKm" xml:space="preserve">
+    <value>Náklady na km</value>
+  </data>
+  <data name="UpdateHeader" xml:space="preserve">
+    <value>Aktualizace</value>
+  </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Zkontrolovat aktualizace</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Kontroluje se…</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Je k dispozici nová verze:</value>
+  </data>
+  <data name="UpdateDownload" xml:space="preserve">
+    <value>Stáhnout</value>
+  </data>
+  <data name="UpdateNone" xml:space="preserve">
+    <value>Máte nejnovější verzi.</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Aktualizace se nepodařilo zkontrolovat. Zkontrolujte připojení k internetu.</value>
+  </data>
+  <data name="ForkLink" xml:space="preserve">
+    <value>Calculator Pro na GitHub</value>
+  </data>
+  <data name="Journal_Title" xml:space="preserve">
+    <value>Deník</value>
+  </data>
+  <data name="Journal_Clear" xml:space="preserve">
+    <value>Vymazat</value>
+  </data>
+  <data name="Journal_Empty" xml:space="preserve">
+    <value>Zatím tu nic není.</value>
+  </data>
+  <data name="Graph_Reset" xml:space="preserve">
+    <value>Obnovit zobrazení</value>
+  </data>
+  <data name="Graph_Hint" xml:space="preserve">
+    <value>Zadejte funkci proměnné x. Tažením posouváte, kolečkem přibližujete.</value>
+  </data>
+  <data name="Graph_Error" xml:space="preserve">
+    <value>Funkci nelze přečíst</value>
+  </data>
+  <data name="DataUnitsHeader" xml:space="preserve">
+    <value>Počítat KB, MB, GB po 1024</value>
+  </data>
+  <data name="DataUnitsDescription" xml:space="preserve">
+    <value>Vypnuto: 1 GB = 1000 MB, jako v kalkulačce Microsoft. Projeví se po restartování aplikace.</value>
+  </data>
+  <data name="School_Task" xml:space="preserve">
+    <value>Úloha</value>
+  </data>
+  <data name="School_Tool_Expression" xml:space="preserve">
+    <value>Kalkulačka zlomků</value>
+  </data>
+  <data name="School_Tool_Compare" xml:space="preserve">
+    <value>Porovnat zlomky</value>
+  </data>
+  <data name="School_Tool_Quadratic" xml:space="preserve">
+    <value>Kvadratická rovnice ax² + bx + c = 0</value>
+  </data>
+  <data name="School_Tool_System" xml:space="preserve">
+    <value>Soustava dvou rovnic ax + by = c</value>
+  </data>
+  <data name="School_Tool_Gcd" xml:space="preserve">
+    <value>NSD a NSN</value>
+  </data>
+  <data name="School_Tool_Primes" xml:space="preserve">
+    <value>Prvočinitelé</value>
+  </data>
+  <data name="School_Tool_Arithmetic" xml:space="preserve">
+    <value>Aritmetická posloupnost</value>
+  </data>
+  <data name="School_Tool_Geometric" xml:space="preserve">
+    <value>Geometrická posloupnost</value>
+  </data>
+  <data name="School_Tool_Statistics" xml:space="preserve">
+    <value>Průměr, medián, modus</value>
+  </data>
+  <data name="School_Tool_Triangle" xml:space="preserve">
+    <value>Trojúhelník podle tří stran</value>
+  </data>
+  <data name="School_Tool_RightTriangle" xml:space="preserve">
+    <value>Pravoúhlý trojúhelník podle odvěsen</value>
+  </data>
+  <data name="School_Tool_Circle" xml:space="preserve">
+    <value>Kruh</value>
+  </data>
+  <data name="School_Tool_Rectangle" xml:space="preserve">
+    <value>Obdélník</value>
+  </data>
+  <data name="School_Tool_Trapezoid" xml:space="preserve">
+    <value>Lichoběžník</value>
+  </data>
+  <data name="School_Tool_Box" xml:space="preserve">
+    <value>Kvádr</value>
+  </data>
+  <data name="School_Tool_Cylinder" xml:space="preserve">
+    <value>Válec</value>
+  </data>
+  <data name="School_Tool_Cone" xml:space="preserve">
+    <value>Kužel</value>
+  </data>
+  <data name="School_Tool_Sphere" xml:space="preserve">
+    <value>Koule</value>
+  </data>
+  <data name="School_Tool_Degrees" xml:space="preserve">
+    <value>Úhel ve stupních</value>
+  </data>
+  <data name="School_Tool_Radians" xml:space="preserve">
+    <value>Úhel v radiánech</value>
+  </data>
+  <data name="School_Tool_Arc" xml:space="preserve">
+    <value>Inverzní funkce</value>
+  </data>
+  <data name="School_Tool_SinEquation" xml:space="preserve">
+    <value>Rovnice sin x = a</value>
+  </data>
+  <data name="School_Tool_CosEquation" xml:space="preserve">
+    <value>Rovnice cos x = a</value>
+  </data>
+  <data name="School_Tool_TanEquation" xml:space="preserve">
+    <value>Rovnice tg x = a</value>
+  </data>
+  <data name="School_Tool_Derivative" xml:space="preserve">
+    <value>Derivace v bodě</value>
+  </data>
+  <data name="School_Tool_Integral" xml:space="preserve">
+    <value>Určitý integrál</value>
+  </data>
+  <data name="School_Tool_Roots" xml:space="preserve">
+    <value>Kořeny na intervalu</value>
+  </data>
+  <data name="School_Tool_Extremes" xml:space="preserve">
+    <value>Minimum a maximum na intervalu</value>
+  </data>
+  <data name="School_Expression" xml:space="preserve">
+    <value>Výraz, např. 1 2/3 + 5/6</value>
+  </data>
+  <data name="School_First" xml:space="preserve">
+    <value>První zlomek</value>
+  </data>
+  <data name="School_Second" xml:space="preserve">
+    <value>Druhý zlomek</value>
+  </data>
+  <data name="School_Integers" xml:space="preserve">
+    <value>Celá čísla oddělená mezerami</value>
+  </data>
+  <data name="School_Integer" xml:space="preserve">
+    <value>Celé číslo</value>
+  </data>
+  <data name="School_Numbers" xml:space="preserve">
+    <value>Čísla oddělená mezerami</value>
+  </data>
+  <data name="School_Leg1" xml:space="preserve">
+    <value>Odvěsna a</value>
+  </data>
+  <data name="School_Leg2" xml:space="preserve">
+    <value>Odvěsna b</value>
+  </data>
+  <data name="School_Radius" xml:space="preserve">
+    <value>Poloměr</value>
+  </data>
+  <data name="School_AngleDegrees" xml:space="preserve">
+    <value>Úhel, stupně</value>
+  </data>
+  <data name="School_AngleRadians" xml:space="preserve">
+    <value>Úhel, radiány (pi/6)</value>
+  </data>
+  <data name="School_Value" xml:space="preserve">
+    <value>Hodnota</value>
+  </data>
+  <data name="School_Result" xml:space="preserve">
+    <value>Odpověď</value>
+  </data>
+  <data name="School_Answer" xml:space="preserve">
+    <value>Odpověď</value>
+  </data>
+  <data name="School_Mixed" xml:space="preserve">
+    <value>Smíšené číslo</value>
+  </data>
+  <data name="School_Decimal" xml:space="preserve">
+    <value>Desetinné číslo</value>
+  </data>
+  <data name="School_Solution" xml:space="preserve">
+    <value>Řešení</value>
+  </data>
+  <data name="School_CommonDenominator" xml:space="preserve">
+    <value>Společný jmenovatel</value>
+  </data>
+  <data name="School_AnyX" xml:space="preserve">
+    <value>libovolné x</value>
+  </data>
+  <data name="School_NoSolutions" xml:space="preserve">
+    <value>nemá řešení</value>
+  </data>
+  <data name="School_NoRealRoots" xml:space="preserve">
+    <value>nemá reálné kořeny</value>
+  </data>
+  <data name="School_Exact" xml:space="preserve">
+    <value>Přesné kořeny</value>
+  </data>
+  <data name="School_Vertex" xml:space="preserve">
+    <value>Vrchol paraboly</value>
+  </data>
+  <data name="School_InfiniteSolutions" xml:space="preserve">
+    <value>nekonečně mnoho řešení</value>
+  </data>
+  <data name="School_Gcd" xml:space="preserve">
+    <value>NSD</value>
+  </data>
+  <data name="School_Lcm" xml:space="preserve">
+    <value>NSN</value>
+  </data>
+  <data name="School_Factors" xml:space="preserve">
+    <value>Rozklad na součin</value>
+  </data>
+  <data name="School_Kind" xml:space="preserve">
+    <value>Druh</value>
+  </data>
+  <data name="School_Prime" xml:space="preserve">
+    <value>prvočíslo</value>
+  </data>
+  <data name="School_Composite" xml:space="preserve">
+    <value>složené číslo</value>
+  </data>
+  <data name="School_DivisorCount" xml:space="preserve">
+    <value>Počet dělitelů</value>
+  </data>
+  <data name="School_InfiniteSum" xml:space="preserve">
+    <value>Součet nekonečné řady</value>
+  </data>
+  <data name="School_Count" xml:space="preserve">
+    <value>Počet</value>
+  </data>
+  <data name="School_Sum" xml:space="preserve">
+    <value>Součet</value>
+  </data>
+  <data name="School_Mean" xml:space="preserve">
+    <value>Průměr</value>
+  </data>
+  <data name="School_Median" xml:space="preserve">
+    <value>Medián</value>
+  </data>
+  <data name="School_Mode" xml:space="preserve">
+    <value>Modus</value>
+  </data>
+  <data name="School_Min" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="School_Max" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="School_Range" xml:space="preserve">
+    <value>Variační rozpětí</value>
+  </data>
+  <data name="School_Circumference" xml:space="preserve">
+    <value>Obvod kruhu</value>
+  </data>
+  <data name="School_Area" xml:space="preserve">
+    <value>Obsah</value>
+  </data>
+  <data name="School_Perimeter" xml:space="preserve">
+    <value>Obvod</value>
+  </data>
+  <data name="School_Diagonal" xml:space="preserve">
+    <value>Úhlopříčka</value>
+  </data>
+  <data name="School_Midline" xml:space="preserve">
+    <value>Střední příčka</value>
+  </data>
+  <data name="School_Volume" xml:space="preserve">
+    <value>Objem</value>
+  </data>
+  <data name="School_Surface" xml:space="preserve">
+    <value>Povrch</value>
+  </data>
+  <data name="School_Lateral" xml:space="preserve">
+    <value>Obsah pláště</value>
+  </data>
+  <data name="School_Slant" xml:space="preserve">
+    <value>Strana (površka)</value>
+  </data>
+  <data name="School_Hypotenuse" xml:space="preserve">
+    <value>Přepona</value>
+  </data>
+  <data name="School_NoTriangle" xml:space="preserve">
+    <value>takový trojúhelník neexistuje</value>
+  </data>
+  <data name="School_Right" xml:space="preserve">
+    <value>pravoúhlý</value>
+  </data>
+  <data name="School_Obtuse" xml:space="preserve">
+    <value>tupoúhlý</value>
+  </data>
+  <data name="School_Acute" xml:space="preserve">
+    <value>ostroúhlý</value>
+  </data>
+  <data name="School_Inradius" xml:space="preserve">
+    <value>Poloměr kružnice vepsané</value>
+  </data>
+  <data name="School_Circumradius" xml:space="preserve">
+    <value>Poloměr kružnice opsané</value>
+  </data>
+  <data name="School_InRadians" xml:space="preserve">
+    <value>V radiánech</value>
+  </data>
+  <data name="School_InDegrees" xml:space="preserve">
+    <value>Ve stupních</value>
+  </data>
+  <data name="School_AnyInteger" xml:space="preserve">
+    <value>libovolné celé číslo</value>
+  </data>
+  <data name="School_NoDerivative" xml:space="preserve">
+    <value>v tomto bodě derivace neexistuje</value>
+  </data>
+  <data name="School_Tangent" xml:space="preserve">
+    <value>Tečna</value>
+  </data>
+  <data name="School_NoIntegral" xml:space="preserve">
+    <value>integrál nelze vypočítat: funkce je na intervalu nespojitá</value>
+  </data>
+  <data name="School_NoRootsFound" xml:space="preserve">
+    <value>na intervalu nejsou žádné kořeny</value>
+  </data>
+  <data name="School_TooManyRoots" xml:space="preserve">
+    <value>více než 20 kořenů, zužte interval</value>
+  </data>
+  <data name="School_NotContinuous" xml:space="preserve">
+    <value>funkce není definována na celém intervalu</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Stejný jako ve Windows</value>
+  </data>
+  <data name="LanguageRestartNote" xml:space="preserve">
+    <value>Jazyk se změní po restartování aplikace.</value>
+  </data>
+  <data name="LanguageRestartButton" xml:space="preserve">
+    <value>Restartovat</value>
+  </data>
 </root>

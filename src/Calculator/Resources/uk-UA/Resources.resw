@@ -4261,4 +4261,730 @@
   <data name="FuelModeText" xml:space="preserve">
     <value>Витрати на пальне</value>
   </data>
+  <data name="LeftChevron.Text" xml:space="preserve">
+    <value>&lt;&lt;</value>
+  </data>
+  <data name="LocalizedFontFamilyOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedFontWeightOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedUICaptionFontSizeFactorOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedUITextFontSizeFactorOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="Bin" xml:space="preserve">
+    <value>BIN</value>
+  </data>
+  <data name="Dec" xml:space="preserve">
+    <value>DEC</value>
+  </data>
+  <data name="Hex" xml:space="preserve">
+    <value>HEX</value>
+  </data>
+  <data name="Oct" xml:space="preserve">
+    <value>OCT</value>
+  </data>
+  <data name="Everyday_BirthDate" xml:space="preserve">
+    <value>Дата народження</value>
+  </data>
+  <data name="Everyday_AsOfDate" xml:space="preserve">
+    <value>Обчислити вік на дату</value>
+  </data>
+  <data name="Everyday_Price" xml:space="preserve">
+    <value>Ціна</value>
+  </data>
+  <data name="Everyday_DiscountPercent" xml:space="preserve">
+    <value>Знижка, %</value>
+  </data>
+  <data name="Everyday_WeightKg" xml:space="preserve">
+    <value>Вага, кг</value>
+  </data>
+  <data name="Everyday_HeightCm" xml:space="preserve">
+    <value>Зріст, см</value>
+  </data>
+  <data name="Everyday_LoanAmount" xml:space="preserve">
+    <value>Сума кредиту</value>
+  </data>
+  <data name="Everyday_AnnualRate" xml:space="preserve">
+    <value>Річна ставка, %</value>
+  </data>
+  <data name="Everyday_TermMonths" xml:space="preserve">
+    <value>Строк, місяців</value>
+  </data>
+  <data name="Everyday_Initial" xml:space="preserve">
+    <value>Початковий внесок</value>
+  </data>
+  <data name="Everyday_Monthly" xml:space="preserve">
+    <value>Щомісячне поповнення</value>
+  </data>
+  <data name="Everyday_TermYears" xml:space="preserve">
+    <value>Строк, років</value>
+  </data>
+  <data name="Everyday_InvestNote" xml:space="preserve">
+    <value>Відсотки нараховуються щомісяця; поповнення вносяться наприкінці кожного місяця.</value>
+  </data>
+  <data name="Everyday_Amount" xml:space="preserve">
+    <value>Сума</value>
+  </data>
+  <data name="Everyday_TaxRate" xml:space="preserve">
+    <value>Ставка податку, %</value>
+  </data>
+  <data name="Everyday_TaxMode" xml:space="preserve">
+    <value>Розрахунок</value>
+  </data>
+  <data name="Everyday_TaxAdd" xml:space="preserve">
+    <value>Нарахувати податок на суму</value>
+  </data>
+  <data name="Everyday_TaxExtract" xml:space="preserve">
+    <value>Виділити податок із суми</value>
+  </data>
+  <data name="Everyday_EnterValues" xml:space="preserve">
+    <value>Заповніть поля, щоб побачити результат.</value>
+  </data>
+  <data name="Everyday_Invalid" xml:space="preserve">
+    <value>Перевірте введені значення.</value>
+  </data>
+  <data name="Everyday_Age" xml:space="preserve">
+    <value>Вік</value>
+  </data>
+  <data name="Everyday_YMD" xml:space="preserve">
+    <value>{0} р. {1} міс. {2} дн.</value>
+  </data>
+  <data name="Everyday_NextBirthday" xml:space="preserve">
+    <value>До наступного дня народження</value>
+  </data>
+  <data name="Everyday_MD" xml:space="preserve">
+    <value>{0} міс. {1} дн. ({2} днів)</value>
+  </data>
+  <data name="Everyday_TotalYears" xml:space="preserve">
+    <value>Повних років</value>
+  </data>
+  <data name="Everyday_TotalMonths" xml:space="preserve">
+    <value>Повних місяців</value>
+  </data>
+  <data name="Everyday_TotalWeeks" xml:space="preserve">
+    <value>Повних тижнів</value>
+  </data>
+  <data name="Everyday_TotalDays" xml:space="preserve">
+    <value>Днів</value>
+  </data>
+  <data name="Everyday_TotalHours" xml:space="preserve">
+    <value>Годин</value>
+  </data>
+  <data name="Everyday_TotalMinutes" xml:space="preserve">
+    <value>Хвилин</value>
+  </data>
+  <data name="Everyday_FinalPrice" xml:space="preserve">
+    <value>Кінцева ціна</value>
+  </data>
+  <data name="Everyday_Savings" xml:space="preserve">
+    <value>Ви заощаджуєте</value>
+  </data>
+  <data name="Everyday_Bmi" xml:space="preserve">
+    <value>Індекс маси тіла</value>
+  </data>
+  <data name="Everyday_Category" xml:space="preserve">
+    <value>Категорія</value>
+  </data>
+  <data name="Everyday_HealthyWeight" xml:space="preserve">
+    <value>Нормальна вага для цього зросту</value>
+  </data>
+  <data name="Everyday_KgRange" xml:space="preserve">
+    <value>{0} – {1} кг</value>
+  </data>
+  <data name="Everyday_Underweight" xml:space="preserve">
+    <value>Недостатня вага</value>
+  </data>
+  <data name="Everyday_Normal" xml:space="preserve">
+    <value>Норма</value>
+  </data>
+  <data name="Everyday_Overweight" xml:space="preserve">
+    <value>Надмірна вага</value>
+  </data>
+  <data name="Everyday_Obese" xml:space="preserve">
+    <value>Ожиріння</value>
+  </data>
+  <data name="Everyday_Annuity" xml:space="preserve">
+    <value>Ануїтет: щомісячний платіж</value>
+  </data>
+  <data name="Everyday_AnnuityInterest" xml:space="preserve">
+    <value>Ануїтет: відсотки</value>
+  </data>
+  <data name="Everyday_AnnuityTotal" xml:space="preserve">
+    <value>Ануїтет: усього сплачено</value>
+  </data>
+  <data name="Everyday_DiffFirst" xml:space="preserve">
+    <value>Диференційований: перший платіж</value>
+  </data>
+  <data name="Everyday_DiffLast" xml:space="preserve">
+    <value>Диференційований: останній платіж</value>
+  </data>
+  <data name="Everyday_DiffInterest" xml:space="preserve">
+    <value>Диференційований: відсотки</value>
+  </data>
+  <data name="Everyday_DiffTotal" xml:space="preserve">
+    <value>Диференційований: усього сплачено</value>
+  </data>
+  <data name="Everyday_FutureValue" xml:space="preserve">
+    <value>Кінцева сума</value>
+  </data>
+  <data name="Everyday_Contributed" xml:space="preserve">
+    <value>Вкладено</value>
+  </data>
+  <data name="Everyday_Earnings" xml:space="preserve">
+    <value>Дохід</value>
+  </data>
+  <data name="Everyday_Net" xml:space="preserve">
+    <value>Сума без податку</value>
+  </data>
+  <data name="Everyday_Tax" xml:space="preserve">
+    <value>Податок</value>
+  </data>
+  <data name="Everyday_Gross" xml:space="preserve">
+    <value>Сума з податком</value>
+  </data>
+  <data name="UnitName_Picometer" xml:space="preserve">
+    <value>Пікометри</value>
+  </data>
+  <data name="UnitName_LightYear" xml:space="preserve">
+    <value>Світлові роки</value>
+  </data>
+  <data name="UnitName_AstronomicalUnit" xml:space="preserve">
+    <value>Астрономічні одиниці</value>
+  </data>
+  <data name="UnitName_Parsec" xml:space="preserve">
+    <value>Парсеки</value>
+  </data>
+  <data name="UnitName_LengthChineseLi" xml:space="preserve">
+    <value>Лі (Китай)</value>
+  </data>
+  <data name="UnitName_LengthChineseZhang" xml:space="preserve">
+    <value>Чжан (Китай)</value>
+  </data>
+  <data name="UnitName_LengthChineseChi" xml:space="preserve">
+    <value>Чі (Китай)</value>
+  </data>
+  <data name="UnitName_LengthChineseCun" xml:space="preserve">
+    <value>Цунь (Китай)</value>
+  </data>
+  <data name="UnitName_LengthChineseFen" xml:space="preserve">
+    <value>Фень (Китай)</value>
+  </data>
+  <data name="UnitName_SquareDecimeter" xml:space="preserve">
+    <value>Квадратні дециметри</value>
+  </data>
+  <data name="UnitName_Are" xml:space="preserve">
+    <value>Ари</value>
+  </data>
+  <data name="UnitName_AreaChineseQing" xml:space="preserve">
+    <value>Цін (Китай)</value>
+  </data>
+  <data name="UnitName_AreaChineseMu" xml:space="preserve">
+    <value>Му (Китай)</value>
+  </data>
+  <data name="UnitName_AreaChineseFen" xml:space="preserve">
+    <value>Фень площі (Китай)</value>
+  </data>
+  <data name="UnitName_CubicMillimeter" xml:space="preserve">
+    <value>Кубічні міліметри</value>
+  </data>
+  <data name="UnitName_CubicDecimeter" xml:space="preserve">
+    <value>Кубічні дециметри</value>
+  </data>
+  <data name="UnitName_Hectoliter" xml:space="preserve">
+    <value>Гектолітри</value>
+  </data>
+  <data name="UnitName_BarrelOil" xml:space="preserve">
+    <value>Барелі (нафтові)</value>
+  </data>
+  <data name="UnitName_BarrelUSLiquid" xml:space="preserve">
+    <value>Барелі (США, для рідин)</value>
+  </data>
+  <data name="UnitName_BarrelUK" xml:space="preserve">
+    <value>Барелі (британські)</value>
+  </data>
+  <data name="UnitName_Microgram" xml:space="preserve">
+    <value>Мікрограми</value>
+  </data>
+  <data name="UnitName_Grain" xml:space="preserve">
+    <value>Грани</value>
+  </data>
+  <data name="UnitName_Centner" xml:space="preserve">
+    <value>Центнери (100 кг)</value>
+  </data>
+  <data name="UnitName_WeightChineseDan" xml:space="preserve">
+    <value>Дань (Китай)</value>
+  </data>
+  <data name="UnitName_WeightChineseJin" xml:space="preserve">
+    <value>Цзінь (Китай)</value>
+  </data>
+  <data name="UnitName_WeightChineseLiang" xml:space="preserve">
+    <value>Лян (Китай)</value>
+  </data>
+  <data name="UnitName_WeightChineseQian" xml:space="preserve">
+    <value>Цянь (Китай)</value>
+  </data>
+  <data name="UnitName_IndianMaund" xml:space="preserve">
+    <value>Маунди (Індія)</value>
+  </data>
+  <data name="UnitName_IndianSeer" xml:space="preserve">
+    <value>Сіри (Індія)</value>
+  </data>
+  <data name="UnitName_IndianTola" xml:space="preserve">
+    <value>Толи (Індія)</value>
+  </data>
+  <data name="UnitName_IndianMasha" xml:space="preserve">
+    <value>Маша (Індія)</value>
+  </data>
+  <data name="UnitName_IndianRatti" xml:space="preserve">
+    <value>Раті (Індія)</value>
+  </data>
+  <data name="UnitName_KilometersPerSecond" xml:space="preserve">
+    <value>Кілометри за секунду</value>
+  </data>
+  <data name="UnitName_SpeedOfLight" xml:space="preserve">
+    <value>Швидкість світла</value>
+  </data>
+  <data name="UnitName_Picosecond" xml:space="preserve">
+    <value>Пікосекунди</value>
+  </data>
+  <data name="UnitName_DegreesRankine" xml:space="preserve">
+    <value>Ранкін</value>
+  </data>
+  <data name="UnitName_DegreesReaumur" xml:space="preserve">
+    <value>Реомюр</value>
+  </data>
+  <data name="Everyday_AgeYears" xml:space="preserve">
+    <value>Вік, років</value>
+  </data>
+  <data name="Everyday_Sex" xml:space="preserve">
+    <value>Стать</value>
+  </data>
+  <data name="Everyday_Male" xml:space="preserve">
+    <value>Чоловіча</value>
+  </data>
+  <data name="Everyday_Female" xml:space="preserve">
+    <value>Жіноча</value>
+  </data>
+  <data name="Everyday_ChildNote" xml:space="preserve">
+    <value>До 19 років категорія визначається за таблицями ВООЗ «ІМТ за віком». Розвиток дитини має оцінювати лікар.</value>
+  </data>
+  <data name="Everyday_NumberA" xml:space="preserve">
+    <value>Число A</value>
+  </data>
+  <data name="Everyday_NumberB" xml:space="preserve">
+    <value>Число B (відсоток)</value>
+  </data>
+  <data name="Everyday_PercentOf" xml:space="preserve">
+    <value>B% від A</value>
+  </data>
+  <data name="Everyday_PercentAdd" xml:space="preserve">
+    <value>A плюс B%</value>
+  </data>
+  <data name="Everyday_PercentSubtract" xml:space="preserve">
+    <value>A мінус B%</value>
+  </data>
+  <data name="Everyday_PercentRatio" xml:space="preserve">
+    <value>A у відсотках від B</value>
+  </data>
+  <data name="Everyday_Bill" xml:space="preserve">
+    <value>Сума рахунку</value>
+  </data>
+  <data name="Everyday_People" xml:space="preserve">
+    <value>Кількість людей</value>
+  </data>
+  <data name="Everyday_Tip" xml:space="preserve">
+    <value>Чайові, %</value>
+  </data>
+  <data name="Everyday_PerPerson" xml:space="preserve">
+    <value>Кожен платить</value>
+  </data>
+  <data name="Everyday_TipAmount" xml:space="preserve">
+    <value>Чайові</value>
+  </data>
+  <data name="Everyday_BillTotal" xml:space="preserve">
+    <value>Разом із чайовими</value>
+  </data>
+  <data name="Everyday_Number" xml:space="preserve">
+    <value>Число</value>
+  </data>
+  <data name="Everyday_FromBase" xml:space="preserve">
+    <value>Основа введеного числа</value>
+  </data>
+  <data name="Everyday_Decimal" xml:space="preserve">
+    <value>Десяткова</value>
+  </data>
+  <data name="Everyday_Binary" xml:space="preserve">
+    <value>Двійкова</value>
+  </data>
+  <data name="Everyday_Octal" xml:space="preserve">
+    <value>Вісімкова</value>
+  </data>
+  <data name="Everyday_Hex" xml:space="preserve">
+    <value>Шістнадцяткова</value>
+  </data>
+  <data name="Everyday_Distance" xml:space="preserve">
+    <value>Відстань, км</value>
+  </data>
+  <data name="Everyday_Consumption" xml:space="preserve">
+    <value>Витрата, л/100 км</value>
+  </data>
+  <data name="Everyday_FuelPrice" xml:space="preserve">
+    <value>Ціна за літр</value>
+  </data>
+  <data name="Everyday_Liters" xml:space="preserve">
+    <value>Потрібно пального, л</value>
+  </data>
+  <data name="Everyday_TripCost" xml:space="preserve">
+    <value>Вартість поїздки</value>
+  </data>
+  <data name="Everyday_CostPerKm" xml:space="preserve">
+    <value>Вартість 1 км</value>
+  </data>
+  <data name="UpdateHeader" xml:space="preserve">
+    <value>Оновлення</value>
+  </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Перевірити оновлення</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Перевірка…</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Доступна нова версія:</value>
+  </data>
+  <data name="UpdateDownload" xml:space="preserve">
+    <value>Завантажити</value>
+  </data>
+  <data name="UpdateNone" xml:space="preserve">
+    <value>У вас найновіша версія.</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Не вдалося перевірити оновлення. Перевірте підключення до інтернету.</value>
+  </data>
+  <data name="ForkLink" xml:space="preserve">
+    <value>Calculator Pro на GitHub</value>
+  </data>
+  <data name="Journal_Title" xml:space="preserve">
+    <value>Журнал</value>
+  </data>
+  <data name="Journal_Clear" xml:space="preserve">
+    <value>Очистити</value>
+  </data>
+  <data name="Journal_Empty" xml:space="preserve">
+    <value>Тут поки нічого немає.</value>
+  </data>
+  <data name="Graph_Reset" xml:space="preserve">
+    <value>Скинути вигляд</value>
+  </data>
+  <data name="Graph_Hint" xml:space="preserve">
+    <value>Введіть функцію від x. Перетягуйте, щоб пересувати, крутіть колесо, щоб масштабувати.</value>
+  </data>
+  <data name="Graph_Error" xml:space="preserve">
+    <value>Не вдається прочитати функцію</value>
+  </data>
+  <data name="DataUnitsHeader" xml:space="preserve">
+    <value>Рахувати КБ, МБ, ГБ по 1024</value>
+  </data>
+  <data name="DataUnitsDescription" xml:space="preserve">
+    <value>Вимкнено: 1 ГБ = 1000 МБ, як у калькуляторі Microsoft. Набуває чинності після перезапуску програми.</value>
+  </data>
+  <data name="School_Task" xml:space="preserve">
+    <value>Задача</value>
+  </data>
+  <data name="School_Tool_Expression" xml:space="preserve">
+    <value>Калькулятор дробів</value>
+  </data>
+  <data name="School_Tool_Compare" xml:space="preserve">
+    <value>Порівняння дробів</value>
+  </data>
+  <data name="School_Tool_Quadratic" xml:space="preserve">
+    <value>Квадратне рівняння ax² + bx + c = 0</value>
+  </data>
+  <data name="School_Tool_System" xml:space="preserve">
+    <value>Система двох рівнянь ax + by = c</value>
+  </data>
+  <data name="School_Tool_Gcd" xml:space="preserve">
+    <value>НСД і НСК</value>
+  </data>
+  <data name="School_Tool_Primes" xml:space="preserve">
+    <value>Прості множники</value>
+  </data>
+  <data name="School_Tool_Arithmetic" xml:space="preserve">
+    <value>Арифметична прогресія</value>
+  </data>
+  <data name="School_Tool_Geometric" xml:space="preserve">
+    <value>Геометрична прогресія</value>
+  </data>
+  <data name="School_Tool_Statistics" xml:space="preserve">
+    <value>Середнє, медіана, мода</value>
+  </data>
+  <data name="School_Tool_Triangle" xml:space="preserve">
+    <value>Трикутник за трьома сторонами</value>
+  </data>
+  <data name="School_Tool_RightTriangle" xml:space="preserve">
+    <value>Прямокутний трикутник за катетами</value>
+  </data>
+  <data name="School_Tool_Circle" xml:space="preserve">
+    <value>Круг</value>
+  </data>
+  <data name="School_Tool_Rectangle" xml:space="preserve">
+    <value>Прямокутник</value>
+  </data>
+  <data name="School_Tool_Trapezoid" xml:space="preserve">
+    <value>Трапеція</value>
+  </data>
+  <data name="School_Tool_Box" xml:space="preserve">
+    <value>Прямокутний паралелепіпед</value>
+  </data>
+  <data name="School_Tool_Cylinder" xml:space="preserve">
+    <value>Циліндр</value>
+  </data>
+  <data name="School_Tool_Cone" xml:space="preserve">
+    <value>Конус</value>
+  </data>
+  <data name="School_Tool_Sphere" xml:space="preserve">
+    <value>Куля</value>
+  </data>
+  <data name="School_Tool_Degrees" xml:space="preserve">
+    <value>Кут у градусах</value>
+  </data>
+  <data name="School_Tool_Radians" xml:space="preserve">
+    <value>Кут у радіанах</value>
+  </data>
+  <data name="School_Tool_Arc" xml:space="preserve">
+    <value>Обернені функції</value>
+  </data>
+  <data name="School_Tool_SinEquation" xml:space="preserve">
+    <value>Рівняння sin x = a</value>
+  </data>
+  <data name="School_Tool_CosEquation" xml:space="preserve">
+    <value>Рівняння cos x = a</value>
+  </data>
+  <data name="School_Tool_TanEquation" xml:space="preserve">
+    <value>Рівняння tg x = a</value>
+  </data>
+  <data name="School_Tool_Derivative" xml:space="preserve">
+    <value>Похідна в точці</value>
+  </data>
+  <data name="School_Tool_Integral" xml:space="preserve">
+    <value>Визначений інтеграл</value>
+  </data>
+  <data name="School_Tool_Roots" xml:space="preserve">
+    <value>Корені на проміжку</value>
+  </data>
+  <data name="School_Tool_Extremes" xml:space="preserve">
+    <value>Мінімум і максимум на проміжку</value>
+  </data>
+  <data name="School_Expression" xml:space="preserve">
+    <value>Вираз, напр. 1 2/3 + 5/6</value>
+  </data>
+  <data name="School_First" xml:space="preserve">
+    <value>Перший дріб</value>
+  </data>
+  <data name="School_Second" xml:space="preserve">
+    <value>Другий дріб</value>
+  </data>
+  <data name="School_Integers" xml:space="preserve">
+    <value>Цілі числа через пробіл</value>
+  </data>
+  <data name="School_Integer" xml:space="preserve">
+    <value>Ціле число</value>
+  </data>
+  <data name="School_Numbers" xml:space="preserve">
+    <value>Числа через пробіл</value>
+  </data>
+  <data name="School_Leg1" xml:space="preserve">
+    <value>Катет a</value>
+  </data>
+  <data name="School_Leg2" xml:space="preserve">
+    <value>Катет b</value>
+  </data>
+  <data name="School_Radius" xml:space="preserve">
+    <value>Радіус</value>
+  </data>
+  <data name="School_AngleDegrees" xml:space="preserve">
+    <value>Кут, градуси</value>
+  </data>
+  <data name="School_AngleRadians" xml:space="preserve">
+    <value>Кут, радіани (pi/6)</value>
+  </data>
+  <data name="School_Value" xml:space="preserve">
+    <value>Значення</value>
+  </data>
+  <data name="School_Result" xml:space="preserve">
+    <value>Відповідь</value>
+  </data>
+  <data name="School_Answer" xml:space="preserve">
+    <value>Відповідь</value>
+  </data>
+  <data name="School_Mixed" xml:space="preserve">
+    <value>Мішане число</value>
+  </data>
+  <data name="School_Decimal" xml:space="preserve">
+    <value>Десятковий дріб</value>
+  </data>
+  <data name="School_Solution" xml:space="preserve">
+    <value>Розв’язання</value>
+  </data>
+  <data name="School_CommonDenominator" xml:space="preserve">
+    <value>Спільний знаменник</value>
+  </data>
+  <data name="School_AnyX" xml:space="preserve">
+    <value>будь-яке x</value>
+  </data>
+  <data name="School_NoSolutions" xml:space="preserve">
+    <value>немає розв’язків</value>
+  </data>
+  <data name="School_NoRealRoots" xml:space="preserve">
+    <value>немає дійсних коренів</value>
+  </data>
+  <data name="School_Exact" xml:space="preserve">
+    <value>Точні корені</value>
+  </data>
+  <data name="School_Vertex" xml:space="preserve">
+    <value>Вершина параболи</value>
+  </data>
+  <data name="School_InfiniteSolutions" xml:space="preserve">
+    <value>безліч розв’язків</value>
+  </data>
+  <data name="School_Gcd" xml:space="preserve">
+    <value>НСД</value>
+  </data>
+  <data name="School_Lcm" xml:space="preserve">
+    <value>НСК</value>
+  </data>
+  <data name="School_Factors" xml:space="preserve">
+    <value>Розклад на множники</value>
+  </data>
+  <data name="School_Kind" xml:space="preserve">
+    <value>Вид</value>
+  </data>
+  <data name="School_Prime" xml:space="preserve">
+    <value>просте</value>
+  </data>
+  <data name="School_Composite" xml:space="preserve">
+    <value>складене</value>
+  </data>
+  <data name="School_DivisorCount" xml:space="preserve">
+    <value>Кількість дільників</value>
+  </data>
+  <data name="School_InfiniteSum" xml:space="preserve">
+    <value>Сума нескінченної прогресії</value>
+  </data>
+  <data name="School_Count" xml:space="preserve">
+    <value>Кількість</value>
+  </data>
+  <data name="School_Sum" xml:space="preserve">
+    <value>Сума</value>
+  </data>
+  <data name="School_Mean" xml:space="preserve">
+    <value>Середнє</value>
+  </data>
+  <data name="School_Median" xml:space="preserve">
+    <value>Медіана</value>
+  </data>
+  <data name="School_Mode" xml:space="preserve">
+    <value>Мода</value>
+  </data>
+  <data name="School_Min" xml:space="preserve">
+    <value>Мінімум</value>
+  </data>
+  <data name="School_Max" xml:space="preserve">
+    <value>Максимум</value>
+  </data>
+  <data name="School_Range" xml:space="preserve">
+    <value>Розмах</value>
+  </data>
+  <data name="School_Circumference" xml:space="preserve">
+    <value>Довжина кола</value>
+  </data>
+  <data name="School_Area" xml:space="preserve">
+    <value>Площа</value>
+  </data>
+  <data name="School_Perimeter" xml:space="preserve">
+    <value>Периметр</value>
+  </data>
+  <data name="School_Diagonal" xml:space="preserve">
+    <value>Діагональ</value>
+  </data>
+  <data name="School_Midline" xml:space="preserve">
+    <value>Середня лінія</value>
+  </data>
+  <data name="School_Volume" xml:space="preserve">
+    <value>Об’єм</value>
+  </data>
+  <data name="School_Surface" xml:space="preserve">
+    <value>Площа повної поверхні</value>
+  </data>
+  <data name="School_Lateral" xml:space="preserve">
+    <value>Площа бічної поверхні</value>
+  </data>
+  <data name="School_Slant" xml:space="preserve">
+    <value>Твірна</value>
+  </data>
+  <data name="School_Hypotenuse" xml:space="preserve">
+    <value>Гіпотенуза</value>
+  </data>
+  <data name="School_NoTriangle" xml:space="preserve">
+    <value>такого трикутника не існує</value>
+  </data>
+  <data name="School_Right" xml:space="preserve">
+    <value>прямокутний</value>
+  </data>
+  <data name="School_Obtuse" xml:space="preserve">
+    <value>тупокутний</value>
+  </data>
+  <data name="School_Acute" xml:space="preserve">
+    <value>гострокутний</value>
+  </data>
+  <data name="School_Inradius" xml:space="preserve">
+    <value>Радіус вписаного кола</value>
+  </data>
+  <data name="School_Circumradius" xml:space="preserve">
+    <value>Радіус описаного кола</value>
+  </data>
+  <data name="School_InRadians" xml:space="preserve">
+    <value>У радіанах</value>
+  </data>
+  <data name="School_InDegrees" xml:space="preserve">
+    <value>У градусах</value>
+  </data>
+  <data name="School_AnyInteger" xml:space="preserve">
+    <value>будь-яке ціле число</value>
+  </data>
+  <data name="School_NoDerivative" xml:space="preserve">
+    <value>у цій точці похідної не існує</value>
+  </data>
+  <data name="School_Tangent" xml:space="preserve">
+    <value>Дотична</value>
+  </data>
+  <data name="School_NoIntegral" xml:space="preserve">
+    <value>інтеграл обчислити неможливо: функція має розрив на проміжку</value>
+  </data>
+  <data name="School_NoRootsFound" xml:space="preserve">
+    <value>на проміжку немає коренів</value>
+  </data>
+  <data name="School_TooManyRoots" xml:space="preserve">
+    <value>понад 20 коренів, звузьте проміжок</value>
+  </data>
+  <data name="School_NotContinuous" xml:space="preserve">
+    <value>функція визначена не на всьому проміжку</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>Мова</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Як у Windows</value>
+  </data>
+  <data name="LanguageRestartNote" xml:space="preserve">
+    <value>Мова зміниться після перезапуску програми.</value>
+  </data>
+  <data name="LanguageRestartButton" xml:space="preserve">
+    <value>Перезапустити</value>
+  </data>
 </root>

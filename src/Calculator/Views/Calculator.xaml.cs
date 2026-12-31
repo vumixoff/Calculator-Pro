@@ -16,6 +16,7 @@ using Windows.UI.Xaml.Automation;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Controls.Primitives;
 using Windows.UI.Xaml.Input;
+using Windows.UI.Xaml.Media.Animation;
 
 namespace CalculatorApp
 {
@@ -199,16 +200,39 @@ namespace CalculatorApp
             }
         }
 
-        // Keys are made transparent rather than collapsed, so that keyboard shortcuts keep working.
+        // The key rows shrink to nothing but stay in the tree, so that keyboard shortcuts keep working.
         private void OnKeyboardToggleClick(object sender, RoutedEventArgs e)
         {
             bool hidden = KeyboardToggleButton.IsChecked == true;
+            NumpadPanel.IsHitTestVisible = !hidden;
+            MemoryPanel.IsHitTestVisible = !hidden;
+            if (!hidden)
+            {
+                SetKeyRowsCollapsed(false);
+            }
+
+            var fade = new Storyboard();
             foreach (FrameworkElement panel in new FrameworkElement[] { NumpadPanel, MemoryPanel })
             {
-                panel.Opacity = hidden ? 0 : 1;
-                panel.IsHitTestVisible = !hidden;
+                var animation = new DoubleAnimation { To = hidden ? 0 : 1, Duration = TimeSpan.FromMilliseconds(180) };
+                Storyboard.SetTarget(animation, panel);
+                Storyboard.SetTargetProperty(animation, "Opacity");
+                fade.Children.Add(animation);
             }
+            fade.Completed += (s, args) => SetKeyRowsCollapsed(KeyboardToggleButton.IsChecked == true);
+            fade.Begin();
         }
+
+        // MaxHeight is used because the visual states set Height, which would bring the rows back.
+        private void SetKeyRowsCollapsed(bool collapsed)
+        {
+            double height = collapsed ? 0 : double.PositiveInfinity;
+            RowMemoryControls.MaxHeight = height;
+            RowNumPad.MaxHeight = height;
+        }
+
+        // The flyouts are as tall as the keys, or most of the page while the keys are hidden.
+        private double FlyoutHeight => Math.Max(NumpadPanel.ActualHeight, ActualHeight * 0.6);
 
         public void UpdatePanelViewState()
         {
@@ -824,7 +848,7 @@ namespace CalculatorApp
             else
             {
                 HistoryFlyout.Content = m_historyList;
-                m_historyList.RowHeight = new GridLength(NumpadPanel.ActualHeight);
+                m_historyList.RowHeight = new GridLength(FlyoutHeight);
                 FlyoutBase.ShowAttachedFlyout(HistoryButton);
             }
         }
@@ -843,7 +867,7 @@ namespace CalculatorApp
             else
             {
                 MemoryFlyout.Content = GetMemory();
-                m_memory.RowHeight = new GridLength(NumpadPanel.ActualHeight);
+                m_memory.RowHeight = new GridLength(FlyoutHeight);
                 FlyoutBase.ShowAttachedFlyout(MemoryButton);
             }
         }

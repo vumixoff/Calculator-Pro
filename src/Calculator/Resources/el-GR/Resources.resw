@@ -4261,4 +4261,730 @@
   <data name="FuelModeText" xml:space="preserve">
     <value>Κόστος καυσίμου</value>
   </data>
+  <data name="LeftChevron.Text" xml:space="preserve">
+    <value>&lt;&lt;</value>
+  </data>
+  <data name="LocalizedFontFamilyOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedFontWeightOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedUICaptionFontSizeFactorOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedUITextFontSizeFactorOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="Bin" xml:space="preserve">
+    <value>BIN</value>
+  </data>
+  <data name="Dec" xml:space="preserve">
+    <value>DEC</value>
+  </data>
+  <data name="Hex" xml:space="preserve">
+    <value>HEX</value>
+  </data>
+  <data name="Oct" xml:space="preserve">
+    <value>OCT</value>
+  </data>
+  <data name="Everyday_BirthDate" xml:space="preserve">
+    <value>Ημερομηνία γέννησης</value>
+  </data>
+  <data name="Everyday_AsOfDate" xml:space="preserve">
+    <value>Υπολογισμός ηλικίας στις</value>
+  </data>
+  <data name="Everyday_Price" xml:space="preserve">
+    <value>Τιμή</value>
+  </data>
+  <data name="Everyday_DiscountPercent" xml:space="preserve">
+    <value>Έκπτωση, %</value>
+  </data>
+  <data name="Everyday_WeightKg" xml:space="preserve">
+    <value>Βάρος, kg</value>
+  </data>
+  <data name="Everyday_HeightCm" xml:space="preserve">
+    <value>Ύψος, cm</value>
+  </data>
+  <data name="Everyday_LoanAmount" xml:space="preserve">
+    <value>Ποσό δανείου</value>
+  </data>
+  <data name="Everyday_AnnualRate" xml:space="preserve">
+    <value>Ετήσιο επιτόκιο, %</value>
+  </data>
+  <data name="Everyday_TermMonths" xml:space="preserve">
+    <value>Διάρκεια, μήνες</value>
+  </data>
+  <data name="Everyday_Initial" xml:space="preserve">
+    <value>Αρχική επένδυση</value>
+  </data>
+  <data name="Everyday_Monthly" xml:space="preserve">
+    <value>Μηνιαία κατάθεση</value>
+  </data>
+  <data name="Everyday_TermYears" xml:space="preserve">
+    <value>Διάρκεια, έτη</value>
+  </data>
+  <data name="Everyday_InvestNote" xml:space="preserve">
+    <value>Ο τόκος ανατοκίζεται μηνιαία· οι καταθέσεις γίνονται στο τέλος κάθε μήνα.</value>
+  </data>
+  <data name="Everyday_Amount" xml:space="preserve">
+    <value>Ποσό</value>
+  </data>
+  <data name="Everyday_TaxRate" xml:space="preserve">
+    <value>Φορολογικός συντελεστής, %</value>
+  </data>
+  <data name="Everyday_TaxMode" xml:space="preserve">
+    <value>Υπολογισμός</value>
+  </data>
+  <data name="Everyday_TaxAdd" xml:space="preserve">
+    <value>Προσθήκη φόρου στο ποσό</value>
+  </data>
+  <data name="Everyday_TaxExtract" xml:space="preserve">
+    <value>Εξαγωγή φόρου από το ποσό</value>
+  </data>
+  <data name="Everyday_EnterValues" xml:space="preserve">
+    <value>Συμπληρώστε τα πεδία για να δείτε το αποτέλεσμα.</value>
+  </data>
+  <data name="Everyday_Invalid" xml:space="preserve">
+    <value>Ελέγξτε τις τιμές που εισαγάγατε.</value>
+  </data>
+  <data name="Everyday_Age" xml:space="preserve">
+    <value>Ηλικία</value>
+  </data>
+  <data name="Everyday_YMD" xml:space="preserve">
+    <value>{0} έ. {1} μήν. {2} ημ.</value>
+  </data>
+  <data name="Everyday_NextBirthday" xml:space="preserve">
+    <value>Μέχρι τα επόμενα γενέθλια</value>
+  </data>
+  <data name="Everyday_MD" xml:space="preserve">
+    <value>{0} μήν. {1} ημ. ({2} ημέρες)</value>
+  </data>
+  <data name="Everyday_TotalYears" xml:space="preserve">
+    <value>Πλήρη έτη</value>
+  </data>
+  <data name="Everyday_TotalMonths" xml:space="preserve">
+    <value>Πλήρεις μήνες</value>
+  </data>
+  <data name="Everyday_TotalWeeks" xml:space="preserve">
+    <value>Πλήρεις εβδομάδες</value>
+  </data>
+  <data name="Everyday_TotalDays" xml:space="preserve">
+    <value>Ημέρες</value>
+  </data>
+  <data name="Everyday_TotalHours" xml:space="preserve">
+    <value>Ώρες</value>
+  </data>
+  <data name="Everyday_TotalMinutes" xml:space="preserve">
+    <value>Λεπτά</value>
+  </data>
+  <data name="Everyday_FinalPrice" xml:space="preserve">
+    <value>Τελική τιμή</value>
+  </data>
+  <data name="Everyday_Savings" xml:space="preserve">
+    <value>Εξοικονομείτε</value>
+  </data>
+  <data name="Everyday_Bmi" xml:space="preserve">
+    <value>Δείκτης μάζας σώματος</value>
+  </data>
+  <data name="Everyday_Category" xml:space="preserve">
+    <value>Κατηγορία</value>
+  </data>
+  <data name="Everyday_HealthyWeight" xml:space="preserve">
+    <value>Κανονικό βάρος για αυτό το ύψος</value>
+  </data>
+  <data name="Everyday_KgRange" xml:space="preserve">
+    <value>{0} – {1} kg</value>
+  </data>
+  <data name="Everyday_Underweight" xml:space="preserve">
+    <value>Ελλιποβαρής</value>
+  </data>
+  <data name="Everyday_Normal" xml:space="preserve">
+    <value>Κανονικό</value>
+  </data>
+  <data name="Everyday_Overweight" xml:space="preserve">
+    <value>Υπέρβαρος</value>
+  </data>
+  <data name="Everyday_Obese" xml:space="preserve">
+    <value>Παχυσαρκία</value>
+  </data>
+  <data name="Everyday_Annuity" xml:space="preserve">
+    <value>Τοκοχρεολυτικό: μηνιαία δόση</value>
+  </data>
+  <data name="Everyday_AnnuityInterest" xml:space="preserve">
+    <value>Τοκοχρεολυτικό: τόκοι</value>
+  </data>
+  <data name="Everyday_AnnuityTotal" xml:space="preserve">
+    <value>Τοκοχρεολυτικό: συνολική πληρωμή</value>
+  </data>
+  <data name="Everyday_DiffFirst" xml:space="preserve">
+    <value>Φθίνουσες δόσεις: πρώτη δόση</value>
+  </data>
+  <data name="Everyday_DiffLast" xml:space="preserve">
+    <value>Φθίνουσες δόσεις: τελευταία δόση</value>
+  </data>
+  <data name="Everyday_DiffInterest" xml:space="preserve">
+    <value>Φθίνουσες δόσεις: τόκοι</value>
+  </data>
+  <data name="Everyday_DiffTotal" xml:space="preserve">
+    <value>Φθίνουσες δόσεις: συνολική πληρωμή</value>
+  </data>
+  <data name="Everyday_FutureValue" xml:space="preserve">
+    <value>Τελική αξία</value>
+  </data>
+  <data name="Everyday_Contributed" xml:space="preserve">
+    <value>Επενδυμένο ποσό</value>
+  </data>
+  <data name="Everyday_Earnings" xml:space="preserve">
+    <value>Κέρδη</value>
+  </data>
+  <data name="Everyday_Net" xml:space="preserve">
+    <value>Ποσό χωρίς φόρο</value>
+  </data>
+  <data name="Everyday_Tax" xml:space="preserve">
+    <value>Φόρος</value>
+  </data>
+  <data name="Everyday_Gross" xml:space="preserve">
+    <value>Ποσό με φόρο</value>
+  </data>
+  <data name="UnitName_Picometer" xml:space="preserve">
+    <value>Πικόμετρα</value>
+  </data>
+  <data name="UnitName_LightYear" xml:space="preserve">
+    <value>Έτη φωτός</value>
+  </data>
+  <data name="UnitName_AstronomicalUnit" xml:space="preserve">
+    <value>Αστρονομικές μονάδες</value>
+  </data>
+  <data name="UnitName_Parsec" xml:space="preserve">
+    <value>Παρσέκ</value>
+  </data>
+  <data name="UnitName_LengthChineseLi" xml:space="preserve">
+    <value>Λι (Κίνα)</value>
+  </data>
+  <data name="UnitName_LengthChineseZhang" xml:space="preserve">
+    <value>Τζανγκ (Κίνα)</value>
+  </data>
+  <data name="UnitName_LengthChineseChi" xml:space="preserve">
+    <value>Τσι (Κίνα)</value>
+  </data>
+  <data name="UnitName_LengthChineseCun" xml:space="preserve">
+    <value>Τσουν (Κίνα)</value>
+  </data>
+  <data name="UnitName_LengthChineseFen" xml:space="preserve">
+    <value>Φεν (Κίνα)</value>
+  </data>
+  <data name="UnitName_SquareDecimeter" xml:space="preserve">
+    <value>Τετραγωνικά δεκατόμετρα</value>
+  </data>
+  <data name="UnitName_Are" xml:space="preserve">
+    <value>Άρια</value>
+  </data>
+  <data name="UnitName_AreaChineseQing" xml:space="preserve">
+    <value>Τσινγκ (Κίνα)</value>
+  </data>
+  <data name="UnitName_AreaChineseMu" xml:space="preserve">
+    <value>Μου (Κίνα)</value>
+  </data>
+  <data name="UnitName_AreaChineseFen" xml:space="preserve">
+    <value>Φεν γης (Κίνα)</value>
+  </data>
+  <data name="UnitName_CubicMillimeter" xml:space="preserve">
+    <value>Κυβικά χιλιοστόμετρα</value>
+  </data>
+  <data name="UnitName_CubicDecimeter" xml:space="preserve">
+    <value>Κυβικά δεκατόμετρα</value>
+  </data>
+  <data name="UnitName_Hectoliter" xml:space="preserve">
+    <value>Εκατόλιτρα</value>
+  </data>
+  <data name="UnitName_BarrelOil" xml:space="preserve">
+    <value>Βαρέλια (πετρελαίου)</value>
+  </data>
+  <data name="UnitName_BarrelUSLiquid" xml:space="preserve">
+    <value>Βαρέλια (υγρών ΗΠΑ)</value>
+  </data>
+  <data name="UnitName_BarrelUK" xml:space="preserve">
+    <value>Βαρέλια (Ηνωμένου Βασιλείου)</value>
+  </data>
+  <data name="UnitName_Microgram" xml:space="preserve">
+    <value>Μικρογραμμάρια</value>
+  </data>
+  <data name="UnitName_Grain" xml:space="preserve">
+    <value>Κόκκοι</value>
+  </data>
+  <data name="UnitName_Centner" xml:space="preserve">
+    <value>Κουιντάλ (100 kg)</value>
+  </data>
+  <data name="UnitName_WeightChineseDan" xml:space="preserve">
+    <value>Νταν (Κίνα)</value>
+  </data>
+  <data name="UnitName_WeightChineseJin" xml:space="preserve">
+    <value>Τζιν (Κίνα)</value>
+  </data>
+  <data name="UnitName_WeightChineseLiang" xml:space="preserve">
+    <value>Λιανγκ (Κίνα)</value>
+  </data>
+  <data name="UnitName_WeightChineseQian" xml:space="preserve">
+    <value>Τσιεν (Κίνα)</value>
+  </data>
+  <data name="UnitName_IndianMaund" xml:space="preserve">
+    <value>Μάουντ (Ινδία)</value>
+  </data>
+  <data name="UnitName_IndianSeer" xml:space="preserve">
+    <value>Σιρ (Ινδία)</value>
+  </data>
+  <data name="UnitName_IndianTola" xml:space="preserve">
+    <value>Τόλα (Ινδία)</value>
+  </data>
+  <data name="UnitName_IndianMasha" xml:space="preserve">
+    <value>Μάσα (Ινδία)</value>
+  </data>
+  <data name="UnitName_IndianRatti" xml:space="preserve">
+    <value>Ράτι (Ινδία)</value>
+  </data>
+  <data name="UnitName_KilometersPerSecond" xml:space="preserve">
+    <value>Χιλιόμετρα ανά δευτερόλεπτο</value>
+  </data>
+  <data name="UnitName_SpeedOfLight" xml:space="preserve">
+    <value>Ταχύτητα του φωτός</value>
+  </data>
+  <data name="UnitName_Picosecond" xml:space="preserve">
+    <value>Πικοδευτερόλεπτα</value>
+  </data>
+  <data name="UnitName_DegreesRankine" xml:space="preserve">
+    <value>Ράνκιν</value>
+  </data>
+  <data name="UnitName_DegreesReaumur" xml:space="preserve">
+    <value>Ρεωμύρου</value>
+  </data>
+  <data name="Everyday_AgeYears" xml:space="preserve">
+    <value>Ηλικία, έτη</value>
+  </data>
+  <data name="Everyday_Sex" xml:space="preserve">
+    <value>Φύλο</value>
+  </data>
+  <data name="Everyday_Male" xml:space="preserve">
+    <value>Άνδρας</value>
+  </data>
+  <data name="Everyday_Female" xml:space="preserve">
+    <value>Γυναίκα</value>
+  </data>
+  <data name="Everyday_ChildNote" xml:space="preserve">
+    <value>Κάτω των 19 ετών η κατηγορία ακολουθεί τους πίνακες ΔΜΣ ανά ηλικία του ΠΟΥ. Η ανάπτυξη ενός παιδιού πρέπει να αξιολογείται από γιατρό.</value>
+  </data>
+  <data name="Everyday_NumberA" xml:space="preserve">
+    <value>Αριθμός A</value>
+  </data>
+  <data name="Everyday_NumberB" xml:space="preserve">
+    <value>Αριθμός B (ποσοστό)</value>
+  </data>
+  <data name="Everyday_PercentOf" xml:space="preserve">
+    <value>B% του A</value>
+  </data>
+  <data name="Everyday_PercentAdd" xml:space="preserve">
+    <value>A συν B%</value>
+  </data>
+  <data name="Everyday_PercentSubtract" xml:space="preserve">
+    <value>A μείον B%</value>
+  </data>
+  <data name="Everyday_PercentRatio" xml:space="preserve">
+    <value>Το A ως ποσοστό του B</value>
+  </data>
+  <data name="Everyday_Bill" xml:space="preserve">
+    <value>Ποσό λογαριασμού</value>
+  </data>
+  <data name="Everyday_People" xml:space="preserve">
+    <value>Άτομα</value>
+  </data>
+  <data name="Everyday_Tip" xml:space="preserve">
+    <value>Φιλοδώρημα, %</value>
+  </data>
+  <data name="Everyday_PerPerson" xml:space="preserve">
+    <value>Ο καθένας πληρώνει</value>
+  </data>
+  <data name="Everyday_TipAmount" xml:space="preserve">
+    <value>Φιλοδώρημα</value>
+  </data>
+  <data name="Everyday_BillTotal" xml:space="preserve">
+    <value>Σύνολο με φιλοδώρημα</value>
+  </data>
+  <data name="Everyday_Number" xml:space="preserve">
+    <value>Αριθμός</value>
+  </data>
+  <data name="Everyday_FromBase" xml:space="preserve">
+    <value>Βάση του αριθμού που εισαγάγατε</value>
+  </data>
+  <data name="Everyday_Decimal" xml:space="preserve">
+    <value>Δεκαδικό</value>
+  </data>
+  <data name="Everyday_Binary" xml:space="preserve">
+    <value>Δυαδικό</value>
+  </data>
+  <data name="Everyday_Octal" xml:space="preserve">
+    <value>Οκταδικό</value>
+  </data>
+  <data name="Everyday_Hex" xml:space="preserve">
+    <value>Δεκαεξαδικό</value>
+  </data>
+  <data name="Everyday_Distance" xml:space="preserve">
+    <value>Απόσταση, km</value>
+  </data>
+  <data name="Everyday_Consumption" xml:space="preserve">
+    <value>Κατανάλωση, L/100 km</value>
+  </data>
+  <data name="Everyday_FuelPrice" xml:space="preserve">
+    <value>Τιμή ανά λίτρο</value>
+  </data>
+  <data name="Everyday_Liters" xml:space="preserve">
+    <value>Απαιτούμενο καύσιμο, L</value>
+  </data>
+  <data name="Everyday_TripCost" xml:space="preserve">
+    <value>Κόστος διαδρομής</value>
+  </data>
+  <data name="Everyday_CostPerKm" xml:space="preserve">
+    <value>Κόστος ανά km</value>
+  </data>
+  <data name="UpdateHeader" xml:space="preserve">
+    <value>Ενημερώσεις</value>
+  </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Έλεγχος για ενημερώσεις</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Έλεγχος…</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Διαθέσιμη νέα έκδοση:</value>
+  </data>
+  <data name="UpdateDownload" xml:space="preserve">
+    <value>Λήψη</value>
+  </data>
+  <data name="UpdateNone" xml:space="preserve">
+    <value>Έχετε την πιο πρόσφατη έκδοση.</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις. Ελέγξτε τη σύνδεση στο διαδίκτυο.</value>
+  </data>
+  <data name="ForkLink" xml:space="preserve">
+    <value>Calculator Pro στο GitHub</value>
+  </data>
+  <data name="Journal_Title" xml:space="preserve">
+    <value>Ημερολόγιο</value>
+  </data>
+  <data name="Journal_Clear" xml:space="preserve">
+    <value>Απαλοιφή</value>
+  </data>
+  <data name="Journal_Empty" xml:space="preserve">
+    <value>Δεν υπάρχει τίποτα ακόμα.</value>
+  </data>
+  <data name="Graph_Reset" xml:space="preserve">
+    <value>Επαναφορά προβολής</value>
+  </data>
+  <data name="Graph_Hint" xml:space="preserve">
+    <value>Πληκτρολογήστε μια συνάρτηση του x. Σύρετε για μετακίνηση, χρησιμοποιήστε τον τροχό για ζουμ.</value>
+  </data>
+  <data name="Graph_Error" xml:space="preserve">
+    <value>Δεν είναι δυνατή η ανάγνωση της συνάρτησης</value>
+  </data>
+  <data name="DataUnitsHeader" xml:space="preserve">
+    <value>Υπολογισμός KB, MB, GB με 1024</value>
+  </data>
+  <data name="DataUnitsDescription" xml:space="preserve">
+    <value>Ανενεργό: 1 GB = 1000 MB, όπως στην Αριθμομηχανή της Microsoft. Ισχύει μετά την επανεκκίνηση της εφαρμογής.</value>
+  </data>
+  <data name="School_Task" xml:space="preserve">
+    <value>Εργασία</value>
+  </data>
+  <data name="School_Tool_Expression" xml:space="preserve">
+    <value>Αριθμομηχανή κλασμάτων</value>
+  </data>
+  <data name="School_Tool_Compare" xml:space="preserve">
+    <value>Σύγκριση κλασμάτων</value>
+  </data>
+  <data name="School_Tool_Quadratic" xml:space="preserve">
+    <value>Δευτεροβάθμια εξίσωση ax² + bx + c = 0</value>
+  </data>
+  <data name="School_Tool_System" xml:space="preserve">
+    <value>Σύστημα δύο εξισώσεων ax + by = c</value>
+  </data>
+  <data name="School_Tool_Gcd" xml:space="preserve">
+    <value>ΜΚΔ και ΕΚΠ</value>
+  </data>
+  <data name="School_Tool_Primes" xml:space="preserve">
+    <value>Πρώτοι παράγοντες</value>
+  </data>
+  <data name="School_Tool_Arithmetic" xml:space="preserve">
+    <value>Αριθμητική πρόοδος</value>
+  </data>
+  <data name="School_Tool_Geometric" xml:space="preserve">
+    <value>Γεωμετρική πρόοδος</value>
+  </data>
+  <data name="School_Tool_Statistics" xml:space="preserve">
+    <value>Μέση τιμή, διάμεσος, επικρατούσα τιμή</value>
+  </data>
+  <data name="School_Tool_Triangle" xml:space="preserve">
+    <value>Τρίγωνο από τρεις πλευρές</value>
+  </data>
+  <data name="School_Tool_RightTriangle" xml:space="preserve">
+    <value>Ορθογώνιο τρίγωνο από τις κάθετες πλευρές</value>
+  </data>
+  <data name="School_Tool_Circle" xml:space="preserve">
+    <value>Κύκλος</value>
+  </data>
+  <data name="School_Tool_Rectangle" xml:space="preserve">
+    <value>Ορθογώνιο</value>
+  </data>
+  <data name="School_Tool_Trapezoid" xml:space="preserve">
+    <value>Τραπέζιο</value>
+  </data>
+  <data name="School_Tool_Box" xml:space="preserve">
+    <value>Ορθογώνιο παραλληλεπίπεδο</value>
+  </data>
+  <data name="School_Tool_Cylinder" xml:space="preserve">
+    <value>Κύλινδρος</value>
+  </data>
+  <data name="School_Tool_Cone" xml:space="preserve">
+    <value>Κώνος</value>
+  </data>
+  <data name="School_Tool_Sphere" xml:space="preserve">
+    <value>Σφαίρα</value>
+  </data>
+  <data name="School_Tool_Degrees" xml:space="preserve">
+    <value>Γωνία σε μοίρες</value>
+  </data>
+  <data name="School_Tool_Radians" xml:space="preserve">
+    <value>Γωνία σε ακτίνια</value>
+  </data>
+  <data name="School_Tool_Arc" xml:space="preserve">
+    <value>Αντίστροφες συναρτήσεις</value>
+  </data>
+  <data name="School_Tool_SinEquation" xml:space="preserve">
+    <value>Εξίσωση sin x = a</value>
+  </data>
+  <data name="School_Tool_CosEquation" xml:space="preserve">
+    <value>Εξίσωση cos x = a</value>
+  </data>
+  <data name="School_Tool_TanEquation" xml:space="preserve">
+    <value>Εξίσωση tg x = a</value>
+  </data>
+  <data name="School_Tool_Derivative" xml:space="preserve">
+    <value>Παράγωγος σε σημείο</value>
+  </data>
+  <data name="School_Tool_Integral" xml:space="preserve">
+    <value>Ορισμένο ολοκλήρωμα</value>
+  </data>
+  <data name="School_Tool_Roots" xml:space="preserve">
+    <value>Ρίζες σε διάστημα</value>
+  </data>
+  <data name="School_Tool_Extremes" xml:space="preserve">
+    <value>Ελάχιστο και μέγιστο σε διάστημα</value>
+  </data>
+  <data name="School_Expression" xml:space="preserve">
+    <value>Παράσταση, π.χ. 1 2/3 + 5/6</value>
+  </data>
+  <data name="School_First" xml:space="preserve">
+    <value>Πρώτο κλάσμα</value>
+  </data>
+  <data name="School_Second" xml:space="preserve">
+    <value>Δεύτερο κλάσμα</value>
+  </data>
+  <data name="School_Integers" xml:space="preserve">
+    <value>Ακέραιοι αριθμοί χωρισμένοι με κενά</value>
+  </data>
+  <data name="School_Integer" xml:space="preserve">
+    <value>Ακέραιος αριθμός</value>
+  </data>
+  <data name="School_Numbers" xml:space="preserve">
+    <value>Αριθμοί χωρισμένοι με κενά</value>
+  </data>
+  <data name="School_Leg1" xml:space="preserve">
+    <value>Κάθετη πλευρά a</value>
+  </data>
+  <data name="School_Leg2" xml:space="preserve">
+    <value>Κάθετη πλευρά b</value>
+  </data>
+  <data name="School_Radius" xml:space="preserve">
+    <value>Ακτίνα</value>
+  </data>
+  <data name="School_AngleDegrees" xml:space="preserve">
+    <value>Γωνία, μοίρες</value>
+  </data>
+  <data name="School_AngleRadians" xml:space="preserve">
+    <value>Γωνία, ακτίνια (pi/6)</value>
+  </data>
+  <data name="School_Value" xml:space="preserve">
+    <value>Τιμή</value>
+  </data>
+  <data name="School_Result" xml:space="preserve">
+    <value>Απάντηση</value>
+  </data>
+  <data name="School_Answer" xml:space="preserve">
+    <value>Απάντηση</value>
+  </data>
+  <data name="School_Mixed" xml:space="preserve">
+    <value>Μεικτός αριθμός</value>
+  </data>
+  <data name="School_Decimal" xml:space="preserve">
+    <value>Δεκαδικός</value>
+  </data>
+  <data name="School_Solution" xml:space="preserve">
+    <value>Λύση</value>
+  </data>
+  <data name="School_CommonDenominator" xml:space="preserve">
+    <value>Κοινός παρονομαστής</value>
+  </data>
+  <data name="School_AnyX" xml:space="preserve">
+    <value>οποιοδήποτε x</value>
+  </data>
+  <data name="School_NoSolutions" xml:space="preserve">
+    <value>καμία λύση</value>
+  </data>
+  <data name="School_NoRealRoots" xml:space="preserve">
+    <value>καμία πραγματική ρίζα</value>
+  </data>
+  <data name="School_Exact" xml:space="preserve">
+    <value>Ακριβείς ρίζες</value>
+  </data>
+  <data name="School_Vertex" xml:space="preserve">
+    <value>Κορυφή της παραβολής</value>
+  </data>
+  <data name="School_InfiniteSolutions" xml:space="preserve">
+    <value>άπειρες λύσεις</value>
+  </data>
+  <data name="School_Gcd" xml:space="preserve">
+    <value>ΜΚΔ</value>
+  </data>
+  <data name="School_Lcm" xml:space="preserve">
+    <value>ΕΚΠ</value>
+  </data>
+  <data name="School_Factors" xml:space="preserve">
+    <value>Παραγοντοποίηση</value>
+  </data>
+  <data name="School_Kind" xml:space="preserve">
+    <value>Είδος</value>
+  </data>
+  <data name="School_Prime" xml:space="preserve">
+    <value>πρώτος</value>
+  </data>
+  <data name="School_Composite" xml:space="preserve">
+    <value>σύνθετος</value>
+  </data>
+  <data name="School_DivisorCount" xml:space="preserve">
+    <value>Πλήθος διαιρετών</value>
+  </data>
+  <data name="School_InfiniteSum" xml:space="preserve">
+    <value>Άθροισμα της άπειρης προόδου</value>
+  </data>
+  <data name="School_Count" xml:space="preserve">
+    <value>Πλήθος</value>
+  </data>
+  <data name="School_Sum" xml:space="preserve">
+    <value>Άθροισμα</value>
+  </data>
+  <data name="School_Mean" xml:space="preserve">
+    <value>Μέση τιμή</value>
+  </data>
+  <data name="School_Median" xml:space="preserve">
+    <value>Διάμεσος</value>
+  </data>
+  <data name="School_Mode" xml:space="preserve">
+    <value>Επικρατούσα τιμή</value>
+  </data>
+  <data name="School_Min" xml:space="preserve">
+    <value>Ελάχιστο</value>
+  </data>
+  <data name="School_Max" xml:space="preserve">
+    <value>Μέγιστο</value>
+  </data>
+  <data name="School_Range" xml:space="preserve">
+    <value>Εύρος</value>
+  </data>
+  <data name="School_Circumference" xml:space="preserve">
+    <value>Περιφέρεια</value>
+  </data>
+  <data name="School_Area" xml:space="preserve">
+    <value>Εμβαδόν</value>
+  </data>
+  <data name="School_Perimeter" xml:space="preserve">
+    <value>Περίμετρος</value>
+  </data>
+  <data name="School_Diagonal" xml:space="preserve">
+    <value>Διαγώνιος</value>
+  </data>
+  <data name="School_Midline" xml:space="preserve">
+    <value>Διάμεσος τραπεζίου</value>
+  </data>
+  <data name="School_Volume" xml:space="preserve">
+    <value>Όγκος</value>
+  </data>
+  <data name="School_Surface" xml:space="preserve">
+    <value>Εμβαδόν ολικής επιφάνειας</value>
+  </data>
+  <data name="School_Lateral" xml:space="preserve">
+    <value>Εμβαδόν παράπλευρης επιφάνειας</value>
+  </data>
+  <data name="School_Slant" xml:space="preserve">
+    <value>Γενέτειρα</value>
+  </data>
+  <data name="School_Hypotenuse" xml:space="preserve">
+    <value>Υποτείνουσα</value>
+  </data>
+  <data name="School_NoTriangle" xml:space="preserve">
+    <value>τέτοιο τρίγωνο δεν υπάρχει</value>
+  </data>
+  <data name="School_Right" xml:space="preserve">
+    <value>ορθογώνιο</value>
+  </data>
+  <data name="School_Obtuse" xml:space="preserve">
+    <value>αμβλυγώνιο</value>
+  </data>
+  <data name="School_Acute" xml:space="preserve">
+    <value>οξυγώνιο</value>
+  </data>
+  <data name="School_Inradius" xml:space="preserve">
+    <value>Ακτίνα εγγεγραμμένου κύκλου</value>
+  </data>
+  <data name="School_Circumradius" xml:space="preserve">
+    <value>Ακτίνα περιγεγραμμένου κύκλου</value>
+  </data>
+  <data name="School_InRadians" xml:space="preserve">
+    <value>Σε ακτίνια</value>
+  </data>
+  <data name="School_InDegrees" xml:space="preserve">
+    <value>Σε μοίρες</value>
+  </data>
+  <data name="School_AnyInteger" xml:space="preserve">
+    <value>οποιοσδήποτε ακέραιος</value>
+  </data>
+  <data name="School_NoDerivative" xml:space="preserve">
+    <value>δεν υπάρχει παράγωγος σε αυτό το σημείο</value>
+  </data>
+  <data name="School_Tangent" xml:space="preserve">
+    <value>Εφαπτομένη</value>
+  </data>
+  <data name="School_NoIntegral" xml:space="preserve">
+    <value>το ολοκλήρωμα δεν μπορεί να υπολογιστεί: η συνάρτηση διακόπτεται στο διάστημα</value>
+  </data>
+  <data name="School_NoRootsFound" xml:space="preserve">
+    <value>καμία ρίζα στο διάστημα</value>
+  </data>
+  <data name="School_TooManyRoots" xml:space="preserve">
+    <value>περισσότερες από 20 ρίζες, περιορίστε το διάστημα</value>
+  </data>
+  <data name="School_NotContinuous" xml:space="preserve">
+    <value>η συνάρτηση δεν ορίζεται σε ολόκληρο το διάστημα</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>Γλώσσα</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Ίδια με τα Windows</value>
+  </data>
+  <data name="LanguageRestartNote" xml:space="preserve">
+    <value>Η γλώσσα θα αλλάξει μετά την επανεκκίνηση της εφαρμογής.</value>
+  </data>
+  <data name="LanguageRestartButton" xml:space="preserve">
+    <value>Επανεκκίνηση</value>
+  </data>
 </root>

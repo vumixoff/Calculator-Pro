@@ -4261,4 +4261,730 @@
   <data name="FuelModeText" xml:space="preserve">
     <value>Degalų kaina</value>
   </data>
+  <data name="LeftChevron.Text" xml:space="preserve">
+    <value>&lt;&lt;</value>
+  </data>
+  <data name="LocalizedFontFamilyOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedFontWeightOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedUICaptionFontSizeFactorOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedUITextFontSizeFactorOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="Bin" xml:space="preserve">
+    <value>BIN</value>
+  </data>
+  <data name="Dec" xml:space="preserve">
+    <value>DEC</value>
+  </data>
+  <data name="Hex" xml:space="preserve">
+    <value>HEX</value>
+  </data>
+  <data name="Oct" xml:space="preserve">
+    <value>OCT</value>
+  </data>
+  <data name="Everyday_BirthDate" xml:space="preserve">
+    <value>Gimimo data</value>
+  </data>
+  <data name="Everyday_AsOfDate" xml:space="preserve">
+    <value>Skaičiuoti amžių datai</value>
+  </data>
+  <data name="Everyday_Price" xml:space="preserve">
+    <value>Kaina</value>
+  </data>
+  <data name="Everyday_DiscountPercent" xml:space="preserve">
+    <value>Nuolaida, %</value>
+  </data>
+  <data name="Everyday_WeightKg" xml:space="preserve">
+    <value>Svoris, kg</value>
+  </data>
+  <data name="Everyday_HeightCm" xml:space="preserve">
+    <value>Ūgis, cm</value>
+  </data>
+  <data name="Everyday_LoanAmount" xml:space="preserve">
+    <value>Paskolos suma</value>
+  </data>
+  <data name="Everyday_AnnualRate" xml:space="preserve">
+    <value>Metinė palūkanų norma, %</value>
+  </data>
+  <data name="Everyday_TermMonths" xml:space="preserve">
+    <value>Terminas, mėn.</value>
+  </data>
+  <data name="Everyday_Initial" xml:space="preserve">
+    <value>Pradinė investicija</value>
+  </data>
+  <data name="Everyday_Monthly" xml:space="preserve">
+    <value>Mėnesinis papildymas</value>
+  </data>
+  <data name="Everyday_TermYears" xml:space="preserve">
+    <value>Terminas, metais</value>
+  </data>
+  <data name="Everyday_InvestNote" xml:space="preserve">
+    <value>Palūkanos kapitalizuojamos kas mėnesį; papildymai atliekami kiekvieno mėnesio pabaigoje.</value>
+  </data>
+  <data name="Everyday_Amount" xml:space="preserve">
+    <value>Suma</value>
+  </data>
+  <data name="Everyday_TaxRate" xml:space="preserve">
+    <value>Mokesčio tarifas, %</value>
+  </data>
+  <data name="Everyday_TaxMode" xml:space="preserve">
+    <value>Skaičiavimas</value>
+  </data>
+  <data name="Everyday_TaxAdd" xml:space="preserve">
+    <value>Pridėti mokestį prie sumos</value>
+  </data>
+  <data name="Everyday_TaxExtract" xml:space="preserve">
+    <value>Išskirti mokestį iš sumos</value>
+  </data>
+  <data name="Everyday_EnterValues" xml:space="preserve">
+    <value>Užpildykite laukus, kad pamatytumėte rezultatą.</value>
+  </data>
+  <data name="Everyday_Invalid" xml:space="preserve">
+    <value>Patikrinkite įvestas reikšmes.</value>
+  </data>
+  <data name="Everyday_Age" xml:space="preserve">
+    <value>Amžius</value>
+  </data>
+  <data name="Everyday_YMD" xml:space="preserve">
+    <value>{0} m. {1} mėn. {2} d.</value>
+  </data>
+  <data name="Everyday_NextBirthday" xml:space="preserve">
+    <value>Iki kito gimtadienio</value>
+  </data>
+  <data name="Everyday_MD" xml:space="preserve">
+    <value>{0} mėn. {1} d. ({2} d.)</value>
+  </data>
+  <data name="Everyday_TotalYears" xml:space="preserve">
+    <value>Pilni metai</value>
+  </data>
+  <data name="Everyday_TotalMonths" xml:space="preserve">
+    <value>Pilni mėnesiai</value>
+  </data>
+  <data name="Everyday_TotalWeeks" xml:space="preserve">
+    <value>Pilnos savaitės</value>
+  </data>
+  <data name="Everyday_TotalDays" xml:space="preserve">
+    <value>Dienos</value>
+  </data>
+  <data name="Everyday_TotalHours" xml:space="preserve">
+    <value>Valandos</value>
+  </data>
+  <data name="Everyday_TotalMinutes" xml:space="preserve">
+    <value>Minutės</value>
+  </data>
+  <data name="Everyday_FinalPrice" xml:space="preserve">
+    <value>Galutinė kaina</value>
+  </data>
+  <data name="Everyday_Savings" xml:space="preserve">
+    <value>Sutaupote</value>
+  </data>
+  <data name="Everyday_Bmi" xml:space="preserve">
+    <value>Kūno masės indeksas</value>
+  </data>
+  <data name="Everyday_Category" xml:space="preserve">
+    <value>Kategorija</value>
+  </data>
+  <data name="Everyday_HealthyWeight" xml:space="preserve">
+    <value>Normalus svoris šiam ūgiui</value>
+  </data>
+  <data name="Everyday_KgRange" xml:space="preserve">
+    <value>{0} – {1} kg</value>
+  </data>
+  <data name="Everyday_Underweight" xml:space="preserve">
+    <value>Per mažas svoris</value>
+  </data>
+  <data name="Everyday_Normal" xml:space="preserve">
+    <value>Normalus</value>
+  </data>
+  <data name="Everyday_Overweight" xml:space="preserve">
+    <value>Antsvoris</value>
+  </data>
+  <data name="Everyday_Obese" xml:space="preserve">
+    <value>Nutukimas</value>
+  </data>
+  <data name="Everyday_Annuity" xml:space="preserve">
+    <value>Anuitetas: mėnesio įmoka</value>
+  </data>
+  <data name="Everyday_AnnuityInterest" xml:space="preserve">
+    <value>Anuitetas: palūkanos</value>
+  </data>
+  <data name="Everyday_AnnuityTotal" xml:space="preserve">
+    <value>Anuitetas: iš viso sumokėta</value>
+  </data>
+  <data name="Everyday_DiffFirst" xml:space="preserve">
+    <value>Linijinis: pirmoji įmoka</value>
+  </data>
+  <data name="Everyday_DiffLast" xml:space="preserve">
+    <value>Linijinis: paskutinė įmoka</value>
+  </data>
+  <data name="Everyday_DiffInterest" xml:space="preserve">
+    <value>Linijinis: palūkanos</value>
+  </data>
+  <data name="Everyday_DiffTotal" xml:space="preserve">
+    <value>Linijinis: iš viso sumokėta</value>
+  </data>
+  <data name="Everyday_FutureValue" xml:space="preserve">
+    <value>Galutinė vertė</value>
+  </data>
+  <data name="Everyday_Contributed" xml:space="preserve">
+    <value>Investuota</value>
+  </data>
+  <data name="Everyday_Earnings" xml:space="preserve">
+    <value>Uždarbis</value>
+  </data>
+  <data name="Everyday_Net" xml:space="preserve">
+    <value>Suma be mokesčio</value>
+  </data>
+  <data name="Everyday_Tax" xml:space="preserve">
+    <value>Mokestis</value>
+  </data>
+  <data name="Everyday_Gross" xml:space="preserve">
+    <value>Suma su mokesčiu</value>
+  </data>
+  <data name="UnitName_Picometer" xml:space="preserve">
+    <value>Pikometrai</value>
+  </data>
+  <data name="UnitName_LightYear" xml:space="preserve">
+    <value>Šviesmečiai</value>
+  </data>
+  <data name="UnitName_AstronomicalUnit" xml:space="preserve">
+    <value>Astronominiai vienetai</value>
+  </data>
+  <data name="UnitName_Parsec" xml:space="preserve">
+    <value>Parsekai</value>
+  </data>
+  <data name="UnitName_LengthChineseLi" xml:space="preserve">
+    <value>Li (Kinija)</value>
+  </data>
+  <data name="UnitName_LengthChineseZhang" xml:space="preserve">
+    <value>Džangas (Kinija)</value>
+  </data>
+  <data name="UnitName_LengthChineseChi" xml:space="preserve">
+    <value>Či (Kinija)</value>
+  </data>
+  <data name="UnitName_LengthChineseCun" xml:space="preserve">
+    <value>Cunis (Kinija)</value>
+  </data>
+  <data name="UnitName_LengthChineseFen" xml:space="preserve">
+    <value>Fenis (Kinija)</value>
+  </data>
+  <data name="UnitName_SquareDecimeter" xml:space="preserve">
+    <value>Kvadratiniai decimetrai</value>
+  </data>
+  <data name="UnitName_Are" xml:space="preserve">
+    <value>Arai</value>
+  </data>
+  <data name="UnitName_AreaChineseQing" xml:space="preserve">
+    <value>Čingas (Kinija)</value>
+  </data>
+  <data name="UnitName_AreaChineseMu" xml:space="preserve">
+    <value>Mu (Kinija)</value>
+  </data>
+  <data name="UnitName_AreaChineseFen" xml:space="preserve">
+    <value>Žemės fenis (Kinija)</value>
+  </data>
+  <data name="UnitName_CubicMillimeter" xml:space="preserve">
+    <value>Kubiniai milimetrai</value>
+  </data>
+  <data name="UnitName_CubicDecimeter" xml:space="preserve">
+    <value>Kubiniai decimetrai</value>
+  </data>
+  <data name="UnitName_Hectoliter" xml:space="preserve">
+    <value>Hektolitrai</value>
+  </data>
+  <data name="UnitName_BarrelOil" xml:space="preserve">
+    <value>Bareliai (naftos)</value>
+  </data>
+  <data name="UnitName_BarrelUSLiquid" xml:space="preserve">
+    <value>Bareliai (JAV skysčių)</value>
+  </data>
+  <data name="UnitName_BarrelUK" xml:space="preserve">
+    <value>Bareliai (JK)</value>
+  </data>
+  <data name="UnitName_Microgram" xml:space="preserve">
+    <value>Mikrogramai</value>
+  </data>
+  <data name="UnitName_Grain" xml:space="preserve">
+    <value>Granai</value>
+  </data>
+  <data name="UnitName_Centner" xml:space="preserve">
+    <value>Centneriai (100 kg)</value>
+  </data>
+  <data name="UnitName_WeightChineseDan" xml:space="preserve">
+    <value>Danas (Kinija)</value>
+  </data>
+  <data name="UnitName_WeightChineseJin" xml:space="preserve">
+    <value>Dzinis (Kinija)</value>
+  </data>
+  <data name="UnitName_WeightChineseLiang" xml:space="preserve">
+    <value>Liangas (Kinija)</value>
+  </data>
+  <data name="UnitName_WeightChineseQian" xml:space="preserve">
+    <value>Cianis (Kinija)</value>
+  </data>
+  <data name="UnitName_IndianMaund" xml:space="preserve">
+    <value>Maundai (Indija)</value>
+  </data>
+  <data name="UnitName_IndianSeer" xml:space="preserve">
+    <value>Syrai (Indija)</value>
+  </data>
+  <data name="UnitName_IndianTola" xml:space="preserve">
+    <value>Tolos (Indija)</value>
+  </data>
+  <data name="UnitName_IndianMasha" xml:space="preserve">
+    <value>Maša (Indija)</value>
+  </data>
+  <data name="UnitName_IndianRatti" xml:space="preserve">
+    <value>Rati (Indija)</value>
+  </data>
+  <data name="UnitName_KilometersPerSecond" xml:space="preserve">
+    <value>Kilometrai per sekundę</value>
+  </data>
+  <data name="UnitName_SpeedOfLight" xml:space="preserve">
+    <value>Šviesos greitis</value>
+  </data>
+  <data name="UnitName_Picosecond" xml:space="preserve">
+    <value>Pikosekundės</value>
+  </data>
+  <data name="UnitName_DegreesRankine" xml:space="preserve">
+    <value>Rankinas</value>
+  </data>
+  <data name="UnitName_DegreesReaumur" xml:space="preserve">
+    <value>Reomiūras</value>
+  </data>
+  <data name="Everyday_AgeYears" xml:space="preserve">
+    <value>Amžius, metais</value>
+  </data>
+  <data name="Everyday_Sex" xml:space="preserve">
+    <value>Lytis</value>
+  </data>
+  <data name="Everyday_Male" xml:space="preserve">
+    <value>Vyras</value>
+  </data>
+  <data name="Everyday_Female" xml:space="preserve">
+    <value>Moteris</value>
+  </data>
+  <data name="Everyday_ChildNote" xml:space="preserve">
+    <value>Jaunesniems nei 19 metų kategorija nustatoma pagal PSO KMI pagal amžių lenteles. Vaiko augimą turėtų įvertinti gydytojas.</value>
+  </data>
+  <data name="Everyday_NumberA" xml:space="preserve">
+    <value>Skaičius A</value>
+  </data>
+  <data name="Everyday_NumberB" xml:space="preserve">
+    <value>Skaičius B (procentai)</value>
+  </data>
+  <data name="Everyday_PercentOf" xml:space="preserve">
+    <value>B% nuo A</value>
+  </data>
+  <data name="Everyday_PercentAdd" xml:space="preserve">
+    <value>A plius B%</value>
+  </data>
+  <data name="Everyday_PercentSubtract" xml:space="preserve">
+    <value>A minus B%</value>
+  </data>
+  <data name="Everyday_PercentRatio" xml:space="preserve">
+    <value>A procentais nuo B</value>
+  </data>
+  <data name="Everyday_Bill" xml:space="preserve">
+    <value>Sąskaitos suma</value>
+  </data>
+  <data name="Everyday_People" xml:space="preserve">
+    <value>Žmonės</value>
+  </data>
+  <data name="Everyday_Tip" xml:space="preserve">
+    <value>Arbatpinigiai, %</value>
+  </data>
+  <data name="Everyday_PerPerson" xml:space="preserve">
+    <value>Kiekvienas moka</value>
+  </data>
+  <data name="Everyday_TipAmount" xml:space="preserve">
+    <value>Arbatpinigiai</value>
+  </data>
+  <data name="Everyday_BillTotal" xml:space="preserve">
+    <value>Iš viso su arbatpinigiais</value>
+  </data>
+  <data name="Everyday_Number" xml:space="preserve">
+    <value>Skaičius</value>
+  </data>
+  <data name="Everyday_FromBase" xml:space="preserve">
+    <value>Įvesto skaičiaus pagrindas</value>
+  </data>
+  <data name="Everyday_Decimal" xml:space="preserve">
+    <value>Dešimtainė</value>
+  </data>
+  <data name="Everyday_Binary" xml:space="preserve">
+    <value>Dvejetainė</value>
+  </data>
+  <data name="Everyday_Octal" xml:space="preserve">
+    <value>Aštuntainė</value>
+  </data>
+  <data name="Everyday_Hex" xml:space="preserve">
+    <value>Šešioliktainė</value>
+  </data>
+  <data name="Everyday_Distance" xml:space="preserve">
+    <value>Atstumas, km</value>
+  </data>
+  <data name="Everyday_Consumption" xml:space="preserve">
+    <value>Sąnaudos, L/100 km</value>
+  </data>
+  <data name="Everyday_FuelPrice" xml:space="preserve">
+    <value>Litro kaina</value>
+  </data>
+  <data name="Everyday_Liters" xml:space="preserve">
+    <value>Reikia degalų, L</value>
+  </data>
+  <data name="Everyday_TripCost" xml:space="preserve">
+    <value>Kelionės kaina</value>
+  </data>
+  <data name="Everyday_CostPerKm" xml:space="preserve">
+    <value>Kaina už km</value>
+  </data>
+  <data name="UpdateHeader" xml:space="preserve">
+    <value>Naujinimai</value>
+  </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Tikrinti, ar yra naujinimų</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Tikrinama…</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Yra nauja versija:</value>
+  </data>
+  <data name="UpdateDownload" xml:space="preserve">
+    <value>Atsisiųsti</value>
+  </data>
+  <data name="UpdateNone" xml:space="preserve">
+    <value>Turite naujausią versiją.</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Nepavyko patikrinti naujinimų. Patikrinkite interneto ryšį.</value>
+  </data>
+  <data name="ForkLink" xml:space="preserve">
+    <value>Calculator Pro svetainėje GitHub</value>
+  </data>
+  <data name="Journal_Title" xml:space="preserve">
+    <value>Žurnalas</value>
+  </data>
+  <data name="Journal_Clear" xml:space="preserve">
+    <value>Išvalyti</value>
+  </data>
+  <data name="Journal_Empty" xml:space="preserve">
+    <value>Čia dar nieko nėra.</value>
+  </data>
+  <data name="Graph_Reset" xml:space="preserve">
+    <value>Atkurti rodinį</value>
+  </data>
+  <data name="Graph_Hint" xml:space="preserve">
+    <value>Įveskite x funkciją. Vilkite, kad perkeltumėte, ratuku keiskite mastelį.</value>
+  </data>
+  <data name="Graph_Error" xml:space="preserve">
+    <value>Nepavyksta perskaityti funkcijos</value>
+  </data>
+  <data name="DataUnitsHeader" xml:space="preserve">
+    <value>Skaičiuoti KB, MB, GB po 1024</value>
+  </data>
+  <data name="DataUnitsDescription" xml:space="preserve">
+    <value>Išjungta: 1 GB = 1000 MB, kaip Microsoft skaičiuotuve. Įsigalios iš naujo paleidus programą.</value>
+  </data>
+  <data name="School_Task" xml:space="preserve">
+    <value>Užduotis</value>
+  </data>
+  <data name="School_Tool_Expression" xml:space="preserve">
+    <value>Trupmenų skaičiuotuvas</value>
+  </data>
+  <data name="School_Tool_Compare" xml:space="preserve">
+    <value>Palyginti trupmenas</value>
+  </data>
+  <data name="School_Tool_Quadratic" xml:space="preserve">
+    <value>Kvadratinė lygtis ax² + bx + c = 0</value>
+  </data>
+  <data name="School_Tool_System" xml:space="preserve">
+    <value>Dviejų lygčių sistema ax + by = c</value>
+  </data>
+  <data name="School_Tool_Gcd" xml:space="preserve">
+    <value>DBD ir MBK</value>
+  </data>
+  <data name="School_Tool_Primes" xml:space="preserve">
+    <value>Pirminiai dauginamieji</value>
+  </data>
+  <data name="School_Tool_Arithmetic" xml:space="preserve">
+    <value>Aritmetinė progresija</value>
+  </data>
+  <data name="School_Tool_Geometric" xml:space="preserve">
+    <value>Geometrinė progresija</value>
+  </data>
+  <data name="School_Tool_Statistics" xml:space="preserve">
+    <value>Vidurkis, mediana, moda</value>
+  </data>
+  <data name="School_Tool_Triangle" xml:space="preserve">
+    <value>Trikampis pagal tris kraštines</value>
+  </data>
+  <data name="School_Tool_RightTriangle" xml:space="preserve">
+    <value>Statusis trikampis pagal statinius</value>
+  </data>
+  <data name="School_Tool_Circle" xml:space="preserve">
+    <value>Apskritimas</value>
+  </data>
+  <data name="School_Tool_Rectangle" xml:space="preserve">
+    <value>Stačiakampis</value>
+  </data>
+  <data name="School_Tool_Trapezoid" xml:space="preserve">
+    <value>Trapecija</value>
+  </data>
+  <data name="School_Tool_Box" xml:space="preserve">
+    <value>Stačiakampis gretasienis</value>
+  </data>
+  <data name="School_Tool_Cylinder" xml:space="preserve">
+    <value>Ritinys</value>
+  </data>
+  <data name="School_Tool_Cone" xml:space="preserve">
+    <value>Kūgis</value>
+  </data>
+  <data name="School_Tool_Sphere" xml:space="preserve">
+    <value>Rutulys</value>
+  </data>
+  <data name="School_Tool_Degrees" xml:space="preserve">
+    <value>Kampas laipsniais</value>
+  </data>
+  <data name="School_Tool_Radians" xml:space="preserve">
+    <value>Kampas radianais</value>
+  </data>
+  <data name="School_Tool_Arc" xml:space="preserve">
+    <value>Atvirkštinės funkcijos</value>
+  </data>
+  <data name="School_Tool_SinEquation" xml:space="preserve">
+    <value>Lygtis sin x = a</value>
+  </data>
+  <data name="School_Tool_CosEquation" xml:space="preserve">
+    <value>Lygtis cos x = a</value>
+  </data>
+  <data name="School_Tool_TanEquation" xml:space="preserve">
+    <value>Lygtis tg x = a</value>
+  </data>
+  <data name="School_Tool_Derivative" xml:space="preserve">
+    <value>Išvestinė taške</value>
+  </data>
+  <data name="School_Tool_Integral" xml:space="preserve">
+    <value>Apibrėžtinis integralas</value>
+  </data>
+  <data name="School_Tool_Roots" xml:space="preserve">
+    <value>Šaknys intervale</value>
+  </data>
+  <data name="School_Tool_Extremes" xml:space="preserve">
+    <value>Mažiausia ir didžiausia reikšmės intervale</value>
+  </data>
+  <data name="School_Expression" xml:space="preserve">
+    <value>Reiškinys, pvz., 1 2/3 + 5/6</value>
+  </data>
+  <data name="School_First" xml:space="preserve">
+    <value>Pirmoji trupmena</value>
+  </data>
+  <data name="School_Second" xml:space="preserve">
+    <value>Antroji trupmena</value>
+  </data>
+  <data name="School_Integers" xml:space="preserve">
+    <value>Natūralieji skaičiai, atskirti tarpais</value>
+  </data>
+  <data name="School_Integer" xml:space="preserve">
+    <value>Natūralusis skaičius</value>
+  </data>
+  <data name="School_Numbers" xml:space="preserve">
+    <value>Skaičiai, atskirti tarpais</value>
+  </data>
+  <data name="School_Leg1" xml:space="preserve">
+    <value>Statinis a</value>
+  </data>
+  <data name="School_Leg2" xml:space="preserve">
+    <value>Statinis b</value>
+  </data>
+  <data name="School_Radius" xml:space="preserve">
+    <value>Spindulys</value>
+  </data>
+  <data name="School_AngleDegrees" xml:space="preserve">
+    <value>Kampas, laipsniais</value>
+  </data>
+  <data name="School_AngleRadians" xml:space="preserve">
+    <value>Kampas, radianais (pi/6)</value>
+  </data>
+  <data name="School_Value" xml:space="preserve">
+    <value>Reikšmė</value>
+  </data>
+  <data name="School_Result" xml:space="preserve">
+    <value>Atsakymas</value>
+  </data>
+  <data name="School_Answer" xml:space="preserve">
+    <value>Atsakymas</value>
+  </data>
+  <data name="School_Mixed" xml:space="preserve">
+    <value>Mišrusis skaičius</value>
+  </data>
+  <data name="School_Decimal" xml:space="preserve">
+    <value>Dešimtainė trupmena</value>
+  </data>
+  <data name="School_Solution" xml:space="preserve">
+    <value>Sprendimas</value>
+  </data>
+  <data name="School_CommonDenominator" xml:space="preserve">
+    <value>Bendrasis vardiklis</value>
+  </data>
+  <data name="School_AnyX" xml:space="preserve">
+    <value>bet koks x</value>
+  </data>
+  <data name="School_NoSolutions" xml:space="preserve">
+    <value>sprendinių nėra</value>
+  </data>
+  <data name="School_NoRealRoots" xml:space="preserve">
+    <value>realiųjų šaknų nėra</value>
+  </data>
+  <data name="School_Exact" xml:space="preserve">
+    <value>Tikslios šaknys</value>
+  </data>
+  <data name="School_Vertex" xml:space="preserve">
+    <value>Parabolės viršūnė</value>
+  </data>
+  <data name="School_InfiniteSolutions" xml:space="preserve">
+    <value>be galo daug sprendinių</value>
+  </data>
+  <data name="School_Gcd" xml:space="preserve">
+    <value>DBD</value>
+  </data>
+  <data name="School_Lcm" xml:space="preserve">
+    <value>MBK</value>
+  </data>
+  <data name="School_Factors" xml:space="preserve">
+    <value>Skaidymas dauginamaisiais</value>
+  </data>
+  <data name="School_Kind" xml:space="preserve">
+    <value>Rūšis</value>
+  </data>
+  <data name="School_Prime" xml:space="preserve">
+    <value>pirminis</value>
+  </data>
+  <data name="School_Composite" xml:space="preserve">
+    <value>sudėtinis</value>
+  </data>
+  <data name="School_DivisorCount" xml:space="preserve">
+    <value>Daliklių skaičius</value>
+  </data>
+  <data name="School_InfiniteSum" xml:space="preserve">
+    <value>Begalinės progresijos suma</value>
+  </data>
+  <data name="School_Count" xml:space="preserve">
+    <value>Kiekis</value>
+  </data>
+  <data name="School_Sum" xml:space="preserve">
+    <value>Suma</value>
+  </data>
+  <data name="School_Mean" xml:space="preserve">
+    <value>Vidurkis</value>
+  </data>
+  <data name="School_Median" xml:space="preserve">
+    <value>Mediana</value>
+  </data>
+  <data name="School_Mode" xml:space="preserve">
+    <value>Moda</value>
+  </data>
+  <data name="School_Min" xml:space="preserve">
+    <value>Mažiausia reikšmė</value>
+  </data>
+  <data name="School_Max" xml:space="preserve">
+    <value>Didžiausia reikšmė</value>
+  </data>
+  <data name="School_Range" xml:space="preserve">
+    <value>Imties plotis</value>
+  </data>
+  <data name="School_Circumference" xml:space="preserve">
+    <value>Apskritimo ilgis</value>
+  </data>
+  <data name="School_Area" xml:space="preserve">
+    <value>Plotas</value>
+  </data>
+  <data name="School_Perimeter" xml:space="preserve">
+    <value>Perimetras</value>
+  </data>
+  <data name="School_Diagonal" xml:space="preserve">
+    <value>Įstrižainė</value>
+  </data>
+  <data name="School_Midline" xml:space="preserve">
+    <value>Vidurio linija</value>
+  </data>
+  <data name="School_Volume" xml:space="preserve">
+    <value>Tūris</value>
+  </data>
+  <data name="School_Surface" xml:space="preserve">
+    <value>Viso paviršiaus plotas</value>
+  </data>
+  <data name="School_Lateral" xml:space="preserve">
+    <value>Šoninio paviršiaus plotas</value>
+  </data>
+  <data name="School_Slant" xml:space="preserve">
+    <value>Sudaromoji</value>
+  </data>
+  <data name="School_Hypotenuse" xml:space="preserve">
+    <value>Įžambinė</value>
+  </data>
+  <data name="School_NoTriangle" xml:space="preserve">
+    <value>tokio trikampio nėra</value>
+  </data>
+  <data name="School_Right" xml:space="preserve">
+    <value>statusis</value>
+  </data>
+  <data name="School_Obtuse" xml:space="preserve">
+    <value>bukasis</value>
+  </data>
+  <data name="School_Acute" xml:space="preserve">
+    <value>smailusis</value>
+  </data>
+  <data name="School_Inradius" xml:space="preserve">
+    <value>Įbrėžtinio apskritimo spindulys</value>
+  </data>
+  <data name="School_Circumradius" xml:space="preserve">
+    <value>Apibrėžtinio apskritimo spindulys</value>
+  </data>
+  <data name="School_InRadians" xml:space="preserve">
+    <value>Radianais</value>
+  </data>
+  <data name="School_InDegrees" xml:space="preserve">
+    <value>Laipsniais</value>
+  </data>
+  <data name="School_AnyInteger" xml:space="preserve">
+    <value>bet koks sveikasis skaičius</value>
+  </data>
+  <data name="School_NoDerivative" xml:space="preserve">
+    <value>šiame taške išvestinės nėra</value>
+  </data>
+  <data name="School_Tangent" xml:space="preserve">
+    <value>Liestinė</value>
+  </data>
+  <data name="School_NoIntegral" xml:space="preserve">
+    <value>integralo apskaičiuoti negalima: funkcija intervale trūksta</value>
+  </data>
+  <data name="School_NoRootsFound" xml:space="preserve">
+    <value>intervale šaknų nėra</value>
+  </data>
+  <data name="School_TooManyRoots" xml:space="preserve">
+    <value>daugiau nei 20 šaknų, susiaurinkite intervalą</value>
+  </data>
+  <data name="School_NotContinuous" xml:space="preserve">
+    <value>funkcija apibrėžta ne visame intervale</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>Kalba</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Kaip Windows</value>
+  </data>
+  <data name="LanguageRestartNote" xml:space="preserve">
+    <value>Kalba pasikeis iš naujo paleidus programą.</value>
+  </data>
+  <data name="LanguageRestartButton" xml:space="preserve">
+    <value>Paleisti iš naujo</value>
+  </data>
 </root>

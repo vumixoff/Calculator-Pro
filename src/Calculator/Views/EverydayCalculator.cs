@@ -2,6 +2,9 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Text.RegularExpressions;
+using Windows.UI.Xaml.Data;
+using Windows.UI.Xaml.Shapes;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Numerics;
@@ -197,6 +200,12 @@ namespace CalculatorApp
                     string value = Localized(row.Value);
                     Result(results, row.Label.StartsWith("School_", StringComparison.Ordinal) ? row.Label : "", value, Localized(row.Label));
                     found.Add(Localized(row.Label) + ": " + value);
+                    if (mode == ViewMode.Fraction)
+                    {
+                        // The row just added gets its plain "1/2" text redrawn as stacked fractions.
+                        var shown = (StackPanel)results.Children[results.Children.Count - 1];
+                        shown.Children[1] = Stacked(value, Localized(row.Label) + ": " + value);
+                    }
                 }
 
                 if (record && mode == m_mode)
@@ -613,6 +622,66 @@ namespace CalculatorApp
             row.Children.Add(new TextBlock { Text = label, Opacity = 0.7, TextWrapping = TextWrapping.Wrap });
             row.Children.Add(text);
             panel.Children.Add(row);
+        }
+
+        // Draws every "a/b" with a bar, and each step after "=" on a line of its own.
+        private static FrameworkElement Stacked(string value, string name)
+        {
+            var lines = new StackPanel { Spacing = 8, Margin = new Thickness(0, 4, 0, 4) };
+            var steps = value.Split(new[] { " = " }, StringSplitOptions.None);
+            for (int i = 0; i < steps.Length; i++)
+            {
+                var line = new StackPanel { Orientation = Orientation.Horizontal };
+                string text = (i > 0 ? "= " : "") + steps[i];
+                int done = 0;
+                foreach (Match match in Regex.Matches(text, @"([-−]?)(\d+)/(\d+)"))
+                {
+                    Piece(line, text.Substring(done, match.Index - done) + match.Groups[1].Value);
+                    line.Children.Add(Bar(match.Groups[2].Value, match.Groups[3].Value));
+                    done = match.Index + match.Length;
+                }
+                Piece(line, text.Substring(done));
+                lines.Children.Add(line);
+            }
+
+            var scroller = new ScrollViewer
+            {
+                Content = lines,
+                HorizontalScrollMode = ScrollMode.Auto,
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+                VerticalScrollMode = ScrollMode.Disabled,
+                VerticalScrollBarVisibility = ScrollBarVisibility.Disabled
+            };
+            AutomationProperties.SetName(scroller, name);
+            return scroller;
+        }
+
+        private static void Piece(Panel line, string text)
+        {
+            if (text.Length > 0)
+            {
+                // XAML trims the outer spaces of a TextBlock, so they are made non-breaking.
+                line.Children.Add(new TextBlock
+                {
+                    Text = text.Replace(' ', '\u00A0'),
+                    FontSize = 22,
+                    VerticalAlignment = VerticalAlignment.Center
+                });
+            }
+        }
+
+        private static FrameworkElement Bar(string top, string bottom)
+        {
+            var numerator = new TextBlock { Text = top, FontSize = 20, HorizontalAlignment = HorizontalAlignment.Center };
+            var denominator = new TextBlock { Text = bottom, FontSize = 20, HorizontalAlignment = HorizontalAlignment.Center };
+            var rule = new Rectangle { Height = 1.5, MinWidth = 18 };
+            rule.SetBinding(Shape.FillProperty, new Binding { Source = numerator, Path = new PropertyPath("Foreground") });
+
+            var fraction = new StackPanel { Margin = new Thickness(3, 0, 3, 0), VerticalAlignment = VerticalAlignment.Center };
+            fraction.Children.Add(numerator);
+            fraction.Children.Add(rule);
+            fraction.Children.Add(denominator);
+            return fraction;
         }
 
         private static void Message(Panel panel, string key) =>

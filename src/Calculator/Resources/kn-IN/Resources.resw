@@ -4261,4 +4261,730 @@
   <data name="FuelModeText" xml:space="preserve">
     <value>ಇಂಧನ ವೆಚ್ಚ</value>
   </data>
+  <data name="LeftChevron.Text" xml:space="preserve">
+    <value>&lt;&lt;</value>
+  </data>
+  <data name="LocalizedFontFamilyOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedFontWeightOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedUICaptionFontSizeFactorOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedUITextFontSizeFactorOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="Bin" xml:space="preserve">
+    <value>BIN</value>
+  </data>
+  <data name="Dec" xml:space="preserve">
+    <value>DEC</value>
+  </data>
+  <data name="Hex" xml:space="preserve">
+    <value>HEX</value>
+  </data>
+  <data name="Oct" xml:space="preserve">
+    <value>OCT</value>
+  </data>
+  <data name="Everyday_BirthDate" xml:space="preserve">
+    <value>ಹುಟ್ಟಿದ ದಿನಾಂಕ</value>
+  </data>
+  <data name="Everyday_AsOfDate" xml:space="preserve">
+    <value>ವಯಸ್ಸು ಲೆಕ್ಕ ಹಾಕುವ ದಿನಾಂಕ</value>
+  </data>
+  <data name="Everyday_Price" xml:space="preserve">
+    <value>ಬೆಲೆ</value>
+  </data>
+  <data name="Everyday_DiscountPercent" xml:space="preserve">
+    <value>ರಿಯಾಯಿತಿ, %</value>
+  </data>
+  <data name="Everyday_WeightKg" xml:space="preserve">
+    <value>ತೂಕ, kg</value>
+  </data>
+  <data name="Everyday_HeightCm" xml:space="preserve">
+    <value>ಎತ್ತರ, cm</value>
+  </data>
+  <data name="Everyday_LoanAmount" xml:space="preserve">
+    <value>ಸಾಲದ ಮೊತ್ತ</value>
+  </data>
+  <data name="Everyday_AnnualRate" xml:space="preserve">
+    <value>ವಾರ್ಷಿಕ ದರ, %</value>
+  </data>
+  <data name="Everyday_TermMonths" xml:space="preserve">
+    <value>ಅವಧಿ, ತಿಂಗಳುಗಳು</value>
+  </data>
+  <data name="Everyday_Initial" xml:space="preserve">
+    <value>ಆರಂಭಿಕ ಹೂಡಿಕೆ</value>
+  </data>
+  <data name="Everyday_Monthly" xml:space="preserve">
+    <value>ಮಾಸಿಕ ಸೇರ್ಪಡೆ</value>
+  </data>
+  <data name="Everyday_TermYears" xml:space="preserve">
+    <value>ಅವಧಿ, ವರ್ಷಗಳು</value>
+  </data>
+  <data name="Everyday_InvestNote" xml:space="preserve">
+    <value>ಬಡ್ಡಿಯನ್ನು ಮಾಸಿಕವಾಗಿ ಚಕ್ರೀಕರಿಸಲಾಗುತ್ತದೆ; ಸೇರ್ಪಡೆಗಳನ್ನು ಪ್ರತಿ ತಿಂಗಳ ಕೊನೆಯಲ್ಲಿ ಮಾಡಲಾಗುತ್ತದೆ.</value>
+  </data>
+  <data name="Everyday_Amount" xml:space="preserve">
+    <value>ಮೊತ್ತ</value>
+  </data>
+  <data name="Everyday_TaxRate" xml:space="preserve">
+    <value>ತೆರಿಗೆ ದರ, %</value>
+  </data>
+  <data name="Everyday_TaxMode" xml:space="preserve">
+    <value>ಲೆಕ್ಕಾಚಾರ</value>
+  </data>
+  <data name="Everyday_TaxAdd" xml:space="preserve">
+    <value>ಮೊತ್ತಕ್ಕೆ ತೆರಿಗೆ ಸೇರಿಸಿ</value>
+  </data>
+  <data name="Everyday_TaxExtract" xml:space="preserve">
+    <value>ಮೊತ್ತದಿಂದ ತೆರಿಗೆ ಬೇರ್ಪಡಿಸಿ</value>
+  </data>
+  <data name="Everyday_EnterValues" xml:space="preserve">
+    <value>ಫಲಿತಾಂಶ ನೋಡಲು ಕ್ಷೇತ್ರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ.</value>
+  </data>
+  <data name="Everyday_Invalid" xml:space="preserve">
+    <value>ನಮೂದಿಸಿದ ಮೌಲ್ಯಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.</value>
+  </data>
+  <data name="Everyday_Age" xml:space="preserve">
+    <value>ವಯಸ್ಸು</value>
+  </data>
+  <data name="Everyday_YMD" xml:space="preserve">
+    <value>{0} ವ. {1} ತಿಂ. {2} ದಿ.</value>
+  </data>
+  <data name="Everyday_NextBirthday" xml:space="preserve">
+    <value>ಮುಂದಿನ ಹುಟ್ಟುಹಬ್ಬದವರೆಗೆ</value>
+  </data>
+  <data name="Everyday_MD" xml:space="preserve">
+    <value>{0} ತಿಂ. {1} ದಿ. ({2} ದಿನಗಳು)</value>
+  </data>
+  <data name="Everyday_TotalYears" xml:space="preserve">
+    <value>ಪೂರ್ಣ ವರ್ಷಗಳು</value>
+  </data>
+  <data name="Everyday_TotalMonths" xml:space="preserve">
+    <value>ಪೂರ್ಣ ತಿಂಗಳುಗಳು</value>
+  </data>
+  <data name="Everyday_TotalWeeks" xml:space="preserve">
+    <value>ಪೂರ್ಣ ವಾರಗಳು</value>
+  </data>
+  <data name="Everyday_TotalDays" xml:space="preserve">
+    <value>ದಿನಗಳು</value>
+  </data>
+  <data name="Everyday_TotalHours" xml:space="preserve">
+    <value>ಗಂಟೆಗಳು</value>
+  </data>
+  <data name="Everyday_TotalMinutes" xml:space="preserve">
+    <value>ನಿಮಿಷಗಳು</value>
+  </data>
+  <data name="Everyday_FinalPrice" xml:space="preserve">
+    <value>ಅಂತಿಮ ಬೆಲೆ</value>
+  </data>
+  <data name="Everyday_Savings" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಉಳಿತಾಯ</value>
+  </data>
+  <data name="Everyday_Bmi" xml:space="preserve">
+    <value>ದೇಹ ದ್ರವ್ಯರಾಶಿ ಸೂಚ್ಯಂಕ</value>
+  </data>
+  <data name="Everyday_Category" xml:space="preserve">
+    <value>ವರ್ಗ</value>
+  </data>
+  <data name="Everyday_HealthyWeight" xml:space="preserve">
+    <value>ಈ ಎತ್ತರಕ್ಕೆ ಸಾಮಾನ್ಯ ತೂಕ</value>
+  </data>
+  <data name="Everyday_KgRange" xml:space="preserve">
+    <value>{0} – {1} kg</value>
+  </data>
+  <data name="Everyday_Underweight" xml:space="preserve">
+    <value>ಕಡಿಮೆ ತೂಕ</value>
+  </data>
+  <data name="Everyday_Normal" xml:space="preserve">
+    <value>ಸಾಮಾನ್ಯ</value>
+  </data>
+  <data name="Everyday_Overweight" xml:space="preserve">
+    <value>ಅಧಿಕ ತೂಕ</value>
+  </data>
+  <data name="Everyday_Obese" xml:space="preserve">
+    <value>ಬೊಜ್ಜು</value>
+  </data>
+  <data name="Everyday_Annuity" xml:space="preserve">
+    <value>ಸಮಾನ ಕಂತು: ಮಾಸಿಕ ಪಾವತಿ</value>
+  </data>
+  <data name="Everyday_AnnuityInterest" xml:space="preserve">
+    <value>ಸಮಾನ ಕಂತು: ಬಡ್ಡಿ</value>
+  </data>
+  <data name="Everyday_AnnuityTotal" xml:space="preserve">
+    <value>ಸಮಾನ ಕಂತು: ಒಟ್ಟು ಪಾವತಿ</value>
+  </data>
+  <data name="Everyday_DiffFirst" xml:space="preserve">
+    <value>ಇಳಿಕೆ ಕಂತು: ಮೊದಲ ಪಾವತಿ</value>
+  </data>
+  <data name="Everyday_DiffLast" xml:space="preserve">
+    <value>ಇಳಿಕೆ ಕಂತು: ಕೊನೆಯ ಪಾವತಿ</value>
+  </data>
+  <data name="Everyday_DiffInterest" xml:space="preserve">
+    <value>ಇಳಿಕೆ ಕಂತು: ಬಡ್ಡಿ</value>
+  </data>
+  <data name="Everyday_DiffTotal" xml:space="preserve">
+    <value>ಇಳಿಕೆ ಕಂತು: ಒಟ್ಟು ಪಾವತಿ</value>
+  </data>
+  <data name="Everyday_FutureValue" xml:space="preserve">
+    <value>ಅಂತಿಮ ಮೌಲ್ಯ</value>
+  </data>
+  <data name="Everyday_Contributed" xml:space="preserve">
+    <value>ಹೂಡಿಕೆ ಮಾಡಿದ್ದು</value>
+  </data>
+  <data name="Everyday_Earnings" xml:space="preserve">
+    <value>ಗಳಿಕೆ</value>
+  </data>
+  <data name="Everyday_Net" xml:space="preserve">
+    <value>ತೆರಿಗೆ ರಹಿತ ಮೊತ್ತ</value>
+  </data>
+  <data name="Everyday_Tax" xml:space="preserve">
+    <value>ತೆರಿಗೆ</value>
+  </data>
+  <data name="Everyday_Gross" xml:space="preserve">
+    <value>ತೆರಿಗೆ ಸಹಿತ ಮೊತ್ತ</value>
+  </data>
+  <data name="UnitName_Picometer" xml:space="preserve">
+    <value>ಪಿಕೋಮೀಟರ್‌ಗಳು</value>
+  </data>
+  <data name="UnitName_LightYear" xml:space="preserve">
+    <value>ಜ್ಯೋತಿರ್ವರ್ಷಗಳು</value>
+  </data>
+  <data name="UnitName_AstronomicalUnit" xml:space="preserve">
+    <value>ಖಗೋಳ ಮಾನಗಳು</value>
+  </data>
+  <data name="UnitName_Parsec" xml:space="preserve">
+    <value>ಪಾರ್ಸೆಕ್‌ಗಳು</value>
+  </data>
+  <data name="UnitName_LengthChineseLi" xml:space="preserve">
+    <value>ಲಿ (ಚೀನಾ)</value>
+  </data>
+  <data name="UnitName_LengthChineseZhang" xml:space="preserve">
+    <value>ಝಾಂಗ್ (ಚೀನಾ)</value>
+  </data>
+  <data name="UnitName_LengthChineseChi" xml:space="preserve">
+    <value>ಚಿ (ಚೀನಾ)</value>
+  </data>
+  <data name="UnitName_LengthChineseCun" xml:space="preserve">
+    <value>ಸುನ್ (ಚೀನಾ)</value>
+  </data>
+  <data name="UnitName_LengthChineseFen" xml:space="preserve">
+    <value>ಫೆನ್ (ಚೀನಾ)</value>
+  </data>
+  <data name="UnitName_SquareDecimeter" xml:space="preserve">
+    <value>ಚದರ ಡೆಸಿಮೀಟರ್‌ಗಳು</value>
+  </data>
+  <data name="UnitName_Are" xml:space="preserve">
+    <value>ಆರ್‌ಗಳು</value>
+  </data>
+  <data name="UnitName_AreaChineseQing" xml:space="preserve">
+    <value>ಚಿಂಗ್ (ಚೀನಾ)</value>
+  </data>
+  <data name="UnitName_AreaChineseMu" xml:space="preserve">
+    <value>ಮು (ಚೀನಾ)</value>
+  </data>
+  <data name="UnitName_AreaChineseFen" xml:space="preserve">
+    <value>ಭೂಮಿಯ ಫೆನ್ (ಚೀನಾ)</value>
+  </data>
+  <data name="UnitName_CubicMillimeter" xml:space="preserve">
+    <value>ಘನ ಮಿಲಿಮೀಟರ್‌ಗಳು</value>
+  </data>
+  <data name="UnitName_CubicDecimeter" xml:space="preserve">
+    <value>ಘನ ಡೆಸಿಮೀಟರ್‌ಗಳು</value>
+  </data>
+  <data name="UnitName_Hectoliter" xml:space="preserve">
+    <value>ಹೆಕ್ಟೋಲೀಟರ್‌ಗಳು</value>
+  </data>
+  <data name="UnitName_BarrelOil" xml:space="preserve">
+    <value>ಬ್ಯಾರೆಲ್‌ಗಳು (ತೈಲ)</value>
+  </data>
+  <data name="UnitName_BarrelUSLiquid" xml:space="preserve">
+    <value>ಬ್ಯಾರೆಲ್‌ಗಳು (US ದ್ರವ)</value>
+  </data>
+  <data name="UnitName_BarrelUK" xml:space="preserve">
+    <value>ಬ್ಯಾರೆಲ್‌ಗಳು (UK)</value>
+  </data>
+  <data name="UnitName_Microgram" xml:space="preserve">
+    <value>ಮೈಕ್ರೋಗ್ರಾಂಗಳು</value>
+  </data>
+  <data name="UnitName_Grain" xml:space="preserve">
+    <value>ಗ್ರೇನ್‌ಗಳು</value>
+  </data>
+  <data name="UnitName_Centner" xml:space="preserve">
+    <value>ಕ್ವಿಂಟಲ್‌ಗಳು (100 kg)</value>
+  </data>
+  <data name="UnitName_WeightChineseDan" xml:space="preserve">
+    <value>ಡಾನ್ (ಚೀನಾ)</value>
+  </data>
+  <data name="UnitName_WeightChineseJin" xml:space="preserve">
+    <value>ಜಿನ್ (ಚೀನಾ)</value>
+  </data>
+  <data name="UnitName_WeightChineseLiang" xml:space="preserve">
+    <value>ಲಿಯಾಂಗ್ (ಚೀನಾ)</value>
+  </data>
+  <data name="UnitName_WeightChineseQian" xml:space="preserve">
+    <value>ಚಿಯಾನ್ (ಚೀನಾ)</value>
+  </data>
+  <data name="UnitName_IndianMaund" xml:space="preserve">
+    <value>ಮಣಗಳು (ಭಾರತ)</value>
+  </data>
+  <data name="UnitName_IndianSeer" xml:space="preserve">
+    <value>ಸೇರುಗಳು (ಭಾರತ)</value>
+  </data>
+  <data name="UnitName_IndianTola" xml:space="preserve">
+    <value>ತೊಲೆಗಳು (ಭಾರತ)</value>
+  </data>
+  <data name="UnitName_IndianMasha" xml:space="preserve">
+    <value>ಮಾಷ (ಭಾರತ)</value>
+  </data>
+  <data name="UnitName_IndianRatti" xml:space="preserve">
+    <value>ರತ್ತಿ (ಭಾರತ)</value>
+  </data>
+  <data name="UnitName_KilometersPerSecond" xml:space="preserve">
+    <value>ಪ್ರತಿ ಸೆಕೆಂಡಿಗೆ ಕಿಲೋಮೀಟರ್‌ಗಳು</value>
+  </data>
+  <data name="UnitName_SpeedOfLight" xml:space="preserve">
+    <value>ಬೆಳಕಿನ ವೇಗ</value>
+  </data>
+  <data name="UnitName_Picosecond" xml:space="preserve">
+    <value>ಪಿಕೋಸೆಕೆಂಡ್‌ಗಳು</value>
+  </data>
+  <data name="UnitName_DegreesRankine" xml:space="preserve">
+    <value>ರ‍್ಯಾಂಕಿನ್</value>
+  </data>
+  <data name="UnitName_DegreesReaumur" xml:space="preserve">
+    <value>ರೋಮರ್</value>
+  </data>
+  <data name="Everyday_AgeYears" xml:space="preserve">
+    <value>ವಯಸ್ಸು, ವರ್ಷಗಳು</value>
+  </data>
+  <data name="Everyday_Sex" xml:space="preserve">
+    <value>ಲಿಂಗ</value>
+  </data>
+  <data name="Everyday_Male" xml:space="preserve">
+    <value>ಪುರುಷ</value>
+  </data>
+  <data name="Everyday_Female" xml:space="preserve">
+    <value>ಮಹಿಳೆ</value>
+  </data>
+  <data name="Everyday_ChildNote" xml:space="preserve">
+    <value>19 ವರ್ಷಕ್ಕಿಂತ ಕೆಳಗಿನವರಿಗೆ ವರ್ಗವು WHO ದ ವಯಸ್ಸಿನ ಪ್ರಕಾರ BMI ಕೋಷ್ಟಕಗಳನ್ನು ಅನುಸರಿಸುತ್ತದೆ. ಮಗುವಿನ ಬೆಳವಣಿಗೆಯನ್ನು ವೈದ್ಯರು ನಿರ್ಣಯಿಸಬೇಕು.</value>
+  </data>
+  <data name="Everyday_NumberA" xml:space="preserve">
+    <value>ಸಂಖ್ಯೆ A</value>
+  </data>
+  <data name="Everyday_NumberB" xml:space="preserve">
+    <value>ಸಂಖ್ಯೆ B (ಶೇಕಡಾ)</value>
+  </data>
+  <data name="Everyday_PercentOf" xml:space="preserve">
+    <value>A ಯ B%</value>
+  </data>
+  <data name="Everyday_PercentAdd" xml:space="preserve">
+    <value>A ಕೂಡಿಸು B%</value>
+  </data>
+  <data name="Everyday_PercentSubtract" xml:space="preserve">
+    <value>A ಕಳೆ B%</value>
+  </data>
+  <data name="Everyday_PercentRatio" xml:space="preserve">
+    <value>B ಯ ಶೇಕಡಾವಾರಾಗಿ A</value>
+  </data>
+  <data name="Everyday_Bill" xml:space="preserve">
+    <value>ಬಿಲ್ ಮೊತ್ತ</value>
+  </data>
+  <data name="Everyday_People" xml:space="preserve">
+    <value>ಜನರು</value>
+  </data>
+  <data name="Everyday_Tip" xml:space="preserve">
+    <value>ಟಿಪ್, %</value>
+  </data>
+  <data name="Everyday_PerPerson" xml:space="preserve">
+    <value>ಪ್ರತಿಯೊಬ್ಬರ ಪಾವತಿ</value>
+  </data>
+  <data name="Everyday_TipAmount" xml:space="preserve">
+    <value>ಟಿಪ್</value>
+  </data>
+  <data name="Everyday_BillTotal" xml:space="preserve">
+    <value>ಟಿಪ್ ಸೇರಿ ಒಟ್ಟು</value>
+  </data>
+  <data name="Everyday_Number" xml:space="preserve">
+    <value>ಸಂಖ್ಯೆ</value>
+  </data>
+  <data name="Everyday_FromBase" xml:space="preserve">
+    <value>ನಮೂದಿಸಿದ ಸಂಖ್ಯೆಯ ಆಧಾರ</value>
+  </data>
+  <data name="Everyday_Decimal" xml:space="preserve">
+    <value>ದಶಮಾನ</value>
+  </data>
+  <data name="Everyday_Binary" xml:space="preserve">
+    <value>ದ್ವಿಮಾನ</value>
+  </data>
+  <data name="Everyday_Octal" xml:space="preserve">
+    <value>ಅಷ್ಟಮಾನ</value>
+  </data>
+  <data name="Everyday_Hex" xml:space="preserve">
+    <value>ಷೋಡಶಮಾನ</value>
+  </data>
+  <data name="Everyday_Distance" xml:space="preserve">
+    <value>ದೂರ, km</value>
+  </data>
+  <data name="Everyday_Consumption" xml:space="preserve">
+    <value>ಇಂಧನ ಬಳಕೆ, L/100 km</value>
+  </data>
+  <data name="Everyday_FuelPrice" xml:space="preserve">
+    <value>ಪ್ರತಿ ಲೀಟರ್ ಬೆಲೆ</value>
+  </data>
+  <data name="Everyday_Liters" xml:space="preserve">
+    <value>ಬೇಕಾದ ಇಂಧನ, L</value>
+  </data>
+  <data name="Everyday_TripCost" xml:space="preserve">
+    <value>ಪ್ರಯಾಣ ವೆಚ್ಚ</value>
+  </data>
+  <data name="Everyday_CostPerKm" xml:space="preserve">
+    <value>ಪ್ರತಿ km ವೆಚ್ಚ</value>
+  </data>
+  <data name="UpdateHeader" xml:space="preserve">
+    <value>ನವೀಕರಣಗಳು</value>
+  </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>ನವೀಕರಣಗಳಿಗಾಗಿ ಪರಿಶೀಲಿಸಿ</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>ಹೊಸ ಆವೃತ್ತಿ ಲಭ್ಯವಿದೆ:</value>
+  </data>
+  <data name="UpdateDownload" xml:space="preserve">
+    <value>ಡೌನ್‌ಲೋಡ್</value>
+  </data>
+  <data name="UpdateNone" xml:space="preserve">
+    <value>ನಿಮ್ಮಲ್ಲಿ ಇತ್ತೀಚಿನ ಆವೃತ್ತಿ ಇದೆ.</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>ನವೀಕರಣಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ.</value>
+  </data>
+  <data name="ForkLink" xml:space="preserve">
+    <value>GitHub ನಲ್ಲಿ Calculator Pro</value>
+  </data>
+  <data name="Journal_Title" xml:space="preserve">
+    <value>ದಿನಚರಿ</value>
+  </data>
+  <data name="Journal_Clear" xml:space="preserve">
+    <value>ಅಳಿಸಿ</value>
+  </data>
+  <data name="Journal_Empty" xml:space="preserve">
+    <value>ಇಲ್ಲಿ ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.</value>
+  </data>
+  <data name="Graph_Reset" xml:space="preserve">
+    <value>ನೋಟ ಮರುಹೊಂದಿಸಿ</value>
+  </data>
+  <data name="Graph_Hint" xml:space="preserve">
+    <value>x ನ ಫಲನವನ್ನು ಟೈಪ್ ಮಾಡಿ. ಸರಿಸಲು ಎಳೆಯಿರಿ, ಜೂಮ್ ಮಾಡಲು ವೀಲ್ ಬಳಸಿ.</value>
+  </data>
+  <data name="Graph_Error" xml:space="preserve">
+    <value>ಫಲನವನ್ನು ಓದಲಾಗುತ್ತಿಲ್ಲ</value>
+  </data>
+  <data name="DataUnitsHeader" xml:space="preserve">
+    <value>KB, MB, GB ಅನ್ನು 1024 ರಿಂದ ಎಣಿಸಿ</value>
+  </data>
+  <data name="DataUnitsDescription" xml:space="preserve">
+    <value>ಆಫ್: Microsoft Calculator ನಲ್ಲಿರುವಂತೆ 1 GB = 1000 MB. ಆ್ಯಪ್ ಮರುಪ್ರಾರಂಭಿಸಿದ ನಂತರ ಜಾರಿಗೆ ಬರುತ್ತದೆ.</value>
+  </data>
+  <data name="School_Task" xml:space="preserve">
+    <value>ಕಾರ್ಯ</value>
+  </data>
+  <data name="School_Tool_Expression" xml:space="preserve">
+    <value>ಭಿನ್ನರಾಶಿ ಕ್ಯಾಲ್ಕುಲೇಟರ್</value>
+  </data>
+  <data name="School_Tool_Compare" xml:space="preserve">
+    <value>ಭಿನ್ನರಾಶಿಗಳನ್ನು ಹೋಲಿಸಿ</value>
+  </data>
+  <data name="School_Tool_Quadratic" xml:space="preserve">
+    <value>ವರ್ಗ ಸಮೀಕರಣ ax² + bx + c = 0</value>
+  </data>
+  <data name="School_Tool_System" xml:space="preserve">
+    <value>ಎರಡು ಸಮೀಕರಣಗಳ ವ್ಯವಸ್ಥೆ ax + by = c</value>
+  </data>
+  <data name="School_Tool_Gcd" xml:space="preserve">
+    <value>ಮ.ಸಾ.ಅ ಮತ್ತು ಲ.ಸಾ.ಅ</value>
+  </data>
+  <data name="School_Tool_Primes" xml:space="preserve">
+    <value>ಅವಿಭಾಜ್ಯ ಅಪವರ್ತನಗಳು</value>
+  </data>
+  <data name="School_Tool_Arithmetic" xml:space="preserve">
+    <value>ಸಮಾಂತರ ಶ್ರೇಢಿ</value>
+  </data>
+  <data name="School_Tool_Geometric" xml:space="preserve">
+    <value>ಗುಣೋತ್ತರ ಶ್ರೇಢಿ</value>
+  </data>
+  <data name="School_Tool_Statistics" xml:space="preserve">
+    <value>ಸರಾಸರಿ, ಮಧ್ಯಾಂಕ, ಬಹುಲಕ</value>
+  </data>
+  <data name="School_Tool_Triangle" xml:space="preserve">
+    <value>ಮೂರು ಬಾಹುಗಳಿಂದ ತ್ರಿಭುಜ</value>
+  </data>
+  <data name="School_Tool_RightTriangle" xml:space="preserve">
+    <value>ಪಾದಗಳಿಂದ ಲಂಬಕೋನ ತ್ರಿಭುಜ</value>
+  </data>
+  <data name="School_Tool_Circle" xml:space="preserve">
+    <value>ವೃತ್ತ</value>
+  </data>
+  <data name="School_Tool_Rectangle" xml:space="preserve">
+    <value>ಆಯತ</value>
+  </data>
+  <data name="School_Tool_Trapezoid" xml:space="preserve">
+    <value>ತ್ರಾಪಿಜ್ಯ</value>
+  </data>
+  <data name="School_Tool_Box" xml:space="preserve">
+    <value>ಆಯತ ಘನ</value>
+  </data>
+  <data name="School_Tool_Cylinder" xml:space="preserve">
+    <value>ಸಿಲಿಂಡರ್</value>
+  </data>
+  <data name="School_Tool_Cone" xml:space="preserve">
+    <value>ಶಂಕು</value>
+  </data>
+  <data name="School_Tool_Sphere" xml:space="preserve">
+    <value>ಗೋಳ</value>
+  </data>
+  <data name="School_Tool_Degrees" xml:space="preserve">
+    <value>ಡಿಗ್ರಿಗಳಲ್ಲಿ ಕೋನ</value>
+  </data>
+  <data name="School_Tool_Radians" xml:space="preserve">
+    <value>ರೇಡಿಯನ್‌ಗಳಲ್ಲಿ ಕೋನ</value>
+  </data>
+  <data name="School_Tool_Arc" xml:space="preserve">
+    <value>ವಿಲೋಮ ಫಲನಗಳು</value>
+  </data>
+  <data name="School_Tool_SinEquation" xml:space="preserve">
+    <value>ಸಮೀಕರಣ sin x = a</value>
+  </data>
+  <data name="School_Tool_CosEquation" xml:space="preserve">
+    <value>ಸಮೀಕರಣ cos x = a</value>
+  </data>
+  <data name="School_Tool_TanEquation" xml:space="preserve">
+    <value>ಸಮೀಕರಣ tg x = a</value>
+  </data>
+  <data name="School_Tool_Derivative" xml:space="preserve">
+    <value>ಒಂದು ಬಿಂದುವಿನಲ್ಲಿ ನಿಷ್ಪನ್ನ</value>
+  </data>
+  <data name="School_Tool_Integral" xml:space="preserve">
+    <value>ನಿಶ್ಚಿತ ಅನುಕಲ</value>
+  </data>
+  <data name="School_Tool_Roots" xml:space="preserve">
+    <value>ಅಂತರಾಳದಲ್ಲಿನ ಮೂಲಗಳು</value>
+  </data>
+  <data name="School_Tool_Extremes" xml:space="preserve">
+    <value>ಅಂತರಾಳದಲ್ಲಿ ಕನಿಷ್ಠ ಮತ್ತು ಗರಿಷ್ಠ</value>
+  </data>
+  <data name="School_Expression" xml:space="preserve">
+    <value>ಬೀಜೋಕ್ತಿ, ಉದಾ. 1 2/3 + 5/6</value>
+  </data>
+  <data name="School_First" xml:space="preserve">
+    <value>ಮೊದಲ ಭಿನ್ನರಾಶಿ</value>
+  </data>
+  <data name="School_Second" xml:space="preserve">
+    <value>ಎರಡನೇ ಭಿನ್ನರಾಶಿ</value>
+  </data>
+  <data name="School_Integers" xml:space="preserve">
+    <value>ಸ್ಪೇಸ್‌ನಿಂದ ಬೇರ್ಪಡಿಸಿದ ಪೂರ್ಣ ಸಂಖ್ಯೆಗಳು</value>
+  </data>
+  <data name="School_Integer" xml:space="preserve">
+    <value>ಪೂರ್ಣ ಸಂಖ್ಯೆ</value>
+  </data>
+  <data name="School_Numbers" xml:space="preserve">
+    <value>ಸ್ಪೇಸ್‌ನಿಂದ ಬೇರ್ಪಡಿಸಿದ ಸಂಖ್ಯೆಗಳು</value>
+  </data>
+  <data name="School_Leg1" xml:space="preserve">
+    <value>ಪಾದ a</value>
+  </data>
+  <data name="School_Leg2" xml:space="preserve">
+    <value>ಪಾದ b</value>
+  </data>
+  <data name="School_Radius" xml:space="preserve">
+    <value>ತ್ರಿಜ್ಯ</value>
+  </data>
+  <data name="School_AngleDegrees" xml:space="preserve">
+    <value>ಕೋನ, ಡಿಗ್ರಿಗಳು</value>
+  </data>
+  <data name="School_AngleRadians" xml:space="preserve">
+    <value>ಕೋನ, ರೇಡಿಯನ್‌ಗಳು (pi/6)</value>
+  </data>
+  <data name="School_Value" xml:space="preserve">
+    <value>ಮೌಲ್ಯ</value>
+  </data>
+  <data name="School_Result" xml:space="preserve">
+    <value>ಉತ್ತರ</value>
+  </data>
+  <data name="School_Answer" xml:space="preserve">
+    <value>ಉತ್ತರ</value>
+  </data>
+  <data name="School_Mixed" xml:space="preserve">
+    <value>ಮಿಶ್ರ ಭಿನ್ನರಾಶಿ</value>
+  </data>
+  <data name="School_Decimal" xml:space="preserve">
+    <value>ದಶಮಾಂಶ</value>
+  </data>
+  <data name="School_Solution" xml:space="preserve">
+    <value>ಪರಿಹಾರ</value>
+  </data>
+  <data name="School_CommonDenominator" xml:space="preserve">
+    <value>ಸಾಮಾನ್ಯ ಛೇದ</value>
+  </data>
+  <data name="School_AnyX" xml:space="preserve">
+    <value>ಯಾವುದೇ x</value>
+  </data>
+  <data name="School_NoSolutions" xml:space="preserve">
+    <value>ಪರಿಹಾರಗಳಿಲ್ಲ</value>
+  </data>
+  <data name="School_NoRealRoots" xml:space="preserve">
+    <value>ವಾಸ್ತವ ಮೂಲಗಳಿಲ್ಲ</value>
+  </data>
+  <data name="School_Exact" xml:space="preserve">
+    <value>ನಿಖರ ಮೂಲಗಳು</value>
+  </data>
+  <data name="School_Vertex" xml:space="preserve">
+    <value>ಪರವಲಯದ ಶೃಂಗ</value>
+  </data>
+  <data name="School_InfiniteSolutions" xml:space="preserve">
+    <value>ಅನಂತ ಪರಿಹಾರಗಳು</value>
+  </data>
+  <data name="School_Gcd" xml:space="preserve">
+    <value>ಮ.ಸಾ.ಅ</value>
+  </data>
+  <data name="School_Lcm" xml:space="preserve">
+    <value>ಲ.ಸಾ.ಅ</value>
+  </data>
+  <data name="School_Factors" xml:space="preserve">
+    <value>ಅಪವರ್ತನ</value>
+  </data>
+  <data name="School_Kind" xml:space="preserve">
+    <value>ಪ್ರಕಾರ</value>
+  </data>
+  <data name="School_Prime" xml:space="preserve">
+    <value>ಅವಿಭಾಜ್ಯ</value>
+  </data>
+  <data name="School_Composite" xml:space="preserve">
+    <value>ಸಂಯುಕ್ತ</value>
+  </data>
+  <data name="School_DivisorCount" xml:space="preserve">
+    <value>ಭಾಜಕಗಳ ಸಂಖ್ಯೆ</value>
+  </data>
+  <data name="School_InfiniteSum" xml:space="preserve">
+    <value>ಅನಂತ ಶ್ರೇಢಿಯ ಮೊತ್ತ</value>
+  </data>
+  <data name="School_Count" xml:space="preserve">
+    <value>ಎಣಿಕೆ</value>
+  </data>
+  <data name="School_Sum" xml:space="preserve">
+    <value>ಮೊತ್ತ</value>
+  </data>
+  <data name="School_Mean" xml:space="preserve">
+    <value>ಸರಾಸರಿ</value>
+  </data>
+  <data name="School_Median" xml:space="preserve">
+    <value>ಮಧ್ಯಾಂಕ</value>
+  </data>
+  <data name="School_Mode" xml:space="preserve">
+    <value>ಬಹುಲಕ</value>
+  </data>
+  <data name="School_Min" xml:space="preserve">
+    <value>ಕನಿಷ್ಠ</value>
+  </data>
+  <data name="School_Max" xml:space="preserve">
+    <value>ಗರಿಷ್ಠ</value>
+  </data>
+  <data name="School_Range" xml:space="preserve">
+    <value>ವ್ಯಾಪ್ತಿ</value>
+  </data>
+  <data name="School_Circumference" xml:space="preserve">
+    <value>ಪರಿಧಿ</value>
+  </data>
+  <data name="School_Area" xml:space="preserve">
+    <value>ವಿಸ್ತೀರ್ಣ</value>
+  </data>
+  <data name="School_Perimeter" xml:space="preserve">
+    <value>ಸುತ್ತಳತೆ</value>
+  </data>
+  <data name="School_Diagonal" xml:space="preserve">
+    <value>ಕರ್ಣ</value>
+  </data>
+  <data name="School_Midline" xml:space="preserve">
+    <value>ಮಧ್ಯರೇಖೆ</value>
+  </data>
+  <data name="School_Volume" xml:space="preserve">
+    <value>ಘನಫಲ</value>
+  </data>
+  <data name="School_Surface" xml:space="preserve">
+    <value>ಪೂರ್ಣ ಮೇಲ್ಮೈ ವಿಸ್ತೀರ್ಣ</value>
+  </data>
+  <data name="School_Lateral" xml:space="preserve">
+    <value>ಪಾರ್ಶ್ವ ಮೇಲ್ಮೈ ವಿಸ್ತೀರ್ಣ</value>
+  </data>
+  <data name="School_Slant" xml:space="preserve">
+    <value>ಓರೆ ಎತ್ತರ</value>
+  </data>
+  <data name="School_Hypotenuse" xml:space="preserve">
+    <value>ವಿಕರ್ಣ</value>
+  </data>
+  <data name="School_NoTriangle" xml:space="preserve">
+    <value>ಅಂತಹ ತ್ರಿಭುಜ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ</value>
+  </data>
+  <data name="School_Right" xml:space="preserve">
+    <value>ಲಂಬಕೋನ</value>
+  </data>
+  <data name="School_Obtuse" xml:space="preserve">
+    <value>ಅಧಿಕಕೋನ</value>
+  </data>
+  <data name="School_Acute" xml:space="preserve">
+    <value>ಲಘುಕೋನ</value>
+  </data>
+  <data name="School_Inradius" xml:space="preserve">
+    <value>ಅಂತರ್ವೃತ್ತ ತ್ರಿಜ್ಯ</value>
+  </data>
+  <data name="School_Circumradius" xml:space="preserve">
+    <value>ಪರಿವೃತ್ತ ತ್ರಿಜ್ಯ</value>
+  </data>
+  <data name="School_InRadians" xml:space="preserve">
+    <value>ರೇಡಿಯನ್‌ಗಳಲ್ಲಿ</value>
+  </data>
+  <data name="School_InDegrees" xml:space="preserve">
+    <value>ಡಿಗ್ರಿಗಳಲ್ಲಿ</value>
+  </data>
+  <data name="School_AnyInteger" xml:space="preserve">
+    <value>ಯಾವುದೇ ಪೂರ್ಣಾಂಕ</value>
+  </data>
+  <data name="School_NoDerivative" xml:space="preserve">
+    <value>ಈ ಬಿಂದುವಿನಲ್ಲಿ ನಿಷ್ಪನ್ನವಿಲ್ಲ</value>
+  </data>
+  <data name="School_Tangent" xml:space="preserve">
+    <value>ಸ್ಪರ್ಶಕ ರೇಖೆ</value>
+  </data>
+  <data name="School_NoIntegral" xml:space="preserve">
+    <value>ಅನುಕಲವನ್ನು ಲೆಕ್ಕ ಹಾಕಲಾಗದು: ಅಂತರಾಳದಲ್ಲಿ ಫಲನವು ಅವಿಚ್ಛಿನ್ನವಾಗಿಲ್ಲ</value>
+  </data>
+  <data name="School_NoRootsFound" xml:space="preserve">
+    <value>ಅಂತರಾಳದಲ್ಲಿ ಮೂಲಗಳಿಲ್ಲ</value>
+  </data>
+  <data name="School_TooManyRoots" xml:space="preserve">
+    <value>20 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಮೂಲಗಳಿವೆ, ಅಂತರಾಳವನ್ನು ಕಿರಿದಾಗಿಸಿ</value>
+  </data>
+  <data name="School_NotContinuous" xml:space="preserve">
+    <value>ಫಲನವು ಇಡೀ ಅಂತರಾಳದಲ್ಲಿ ವ್ಯಾಖ್ಯಾನಿಸಲ್ಪಟ್ಟಿಲ್ಲ</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>ಭಾಷೆ</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Windows ನಂತೆಯೇ</value>
+  </data>
+  <data name="LanguageRestartNote" xml:space="preserve">
+    <value>ಆ್ಯಪ್ ಮರುಪ್ರಾರಂಭವಾದ ನಂತರ ಭಾಷೆ ಬದಲಾಗುತ್ತದೆ.</value>
+  </data>
+  <data name="LanguageRestartButton" xml:space="preserve">
+    <value>ಮರುಪ್ರಾರಂಭಿಸಿ</value>
+  </data>
 </root>

@@ -567,6 +567,16 @@
     <PRIResource Include="Resources\da-DK\Resources.resw" />
     <PRIResource Include="Resources\de-de\CEngineStrings.resw" />
     <PRIResource Include="Resources\de-de\Resources.resw" />
+    <PRIResource Include="Resources\be-BY\Resources.resw" />
+    <PRIResource Include="Resources\bn-BD\Resources.resw" />
+    <PRIResource Include="Resources\hy-AM\Resources.resw" />
+    <PRIResource Include="Resources\ka-GE\Resources.resw" />
+    <PRIResource Include="Resources\ky-KG\Resources.resw" />
+    <PRIResource Include="Resources\mn-MN\Resources.resw" />
+    <PRIResource Include="Resources\sw-KE\Resources.resw" />
+    <PRIResource Include="Resources\tg-Cyrl-TJ\Resources.resw" />
+    <PRIResource Include="Resources\ur-PK\Resources.resw" />
+    <PRIResource Include="Resources\uz-Latn-UZ\Resources.resw" />
     <PRIResource Include="Resources\el-GR\CEngineStrings.resw" />
     <PRIResource Include="Resources\el-GR\Resources.resw" />
     <PRIResource Include="Resources\en-gb\CEngineStrings.resw" />

@@ -4261,4 +4261,730 @@
   <data name="FuelModeText" xml:space="preserve">
     <value>עלות דלק</value>
   </data>
+  <data name="LeftChevron.Text" xml:space="preserve">
+    <value>&lt;&lt;</value>
+  </data>
+  <data name="LocalizedFontFamilyOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedFontWeightOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedUICaptionFontSizeFactorOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedUITextFontSizeFactorOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="Bin" xml:space="preserve">
+    <value>BIN</value>
+  </data>
+  <data name="Dec" xml:space="preserve">
+    <value>DEC</value>
+  </data>
+  <data name="Hex" xml:space="preserve">
+    <value>HEX</value>
+  </data>
+  <data name="Oct" xml:space="preserve">
+    <value>OCT</value>
+  </data>
+  <data name="Everyday_BirthDate" xml:space="preserve">
+    <value>תאריך לידה</value>
+  </data>
+  <data name="Everyday_AsOfDate" xml:space="preserve">
+    <value>חישוב הגיל בתאריך</value>
+  </data>
+  <data name="Everyday_Price" xml:space="preserve">
+    <value>מחיר</value>
+  </data>
+  <data name="Everyday_DiscountPercent" xml:space="preserve">
+    <value>הנחה, %</value>
+  </data>
+  <data name="Everyday_WeightKg" xml:space="preserve">
+    <value>משקל, ק"ג</value>
+  </data>
+  <data name="Everyday_HeightCm" xml:space="preserve">
+    <value>גובה, ס"מ</value>
+  </data>
+  <data name="Everyday_LoanAmount" xml:space="preserve">
+    <value>סכום ההלוואה</value>
+  </data>
+  <data name="Everyday_AnnualRate" xml:space="preserve">
+    <value>ריבית שנתית, %</value>
+  </data>
+  <data name="Everyday_TermMonths" xml:space="preserve">
+    <value>תקופה, חודשים</value>
+  </data>
+  <data name="Everyday_Initial" xml:space="preserve">
+    <value>השקעה ראשונית</value>
+  </data>
+  <data name="Everyday_Monthly" xml:space="preserve">
+    <value>הפקדה חודשית</value>
+  </data>
+  <data name="Everyday_TermYears" xml:space="preserve">
+    <value>תקופה, שנים</value>
+  </data>
+  <data name="Everyday_InvestNote" xml:space="preserve">
+    <value>הריבית מחושבת מדי חודש; ההפקדות מתבצעות בסוף כל חודש.</value>
+  </data>
+  <data name="Everyday_Amount" xml:space="preserve">
+    <value>סכום</value>
+  </data>
+  <data name="Everyday_TaxRate" xml:space="preserve">
+    <value>שיעור המס, %</value>
+  </data>
+  <data name="Everyday_TaxMode" xml:space="preserve">
+    <value>חישוב</value>
+  </data>
+  <data name="Everyday_TaxAdd" xml:space="preserve">
+    <value>הוספת מס לסכום</value>
+  </data>
+  <data name="Everyday_TaxExtract" xml:space="preserve">
+    <value>חילוץ המס מהסכום</value>
+  </data>
+  <data name="Everyday_EnterValues" xml:space="preserve">
+    <value>מלאו את השדות כדי לראות את התוצאה.</value>
+  </data>
+  <data name="Everyday_Invalid" xml:space="preserve">
+    <value>בדקו את הערכים שהוזנו.</value>
+  </data>
+  <data name="Everyday_Age" xml:space="preserve">
+    <value>גיל</value>
+  </data>
+  <data name="Everyday_YMD" xml:space="preserve">
+    <value>{0} שנ' {1} חוד' {2} ימ'</value>
+  </data>
+  <data name="Everyday_NextBirthday" xml:space="preserve">
+    <value>עד יום ההולדת הבא</value>
+  </data>
+  <data name="Everyday_MD" xml:space="preserve">
+    <value>{0} חוד' {1} ימ' ({2} ימים)</value>
+  </data>
+  <data name="Everyday_TotalYears" xml:space="preserve">
+    <value>שנים מלאות</value>
+  </data>
+  <data name="Everyday_TotalMonths" xml:space="preserve">
+    <value>חודשים מלאים</value>
+  </data>
+  <data name="Everyday_TotalWeeks" xml:space="preserve">
+    <value>שבועות מלאים</value>
+  </data>
+  <data name="Everyday_TotalDays" xml:space="preserve">
+    <value>ימים</value>
+  </data>
+  <data name="Everyday_TotalHours" xml:space="preserve">
+    <value>שעות</value>
+  </data>
+  <data name="Everyday_TotalMinutes" xml:space="preserve">
+    <value>דקות</value>
+  </data>
+  <data name="Everyday_FinalPrice" xml:space="preserve">
+    <value>מחיר סופי</value>
+  </data>
+  <data name="Everyday_Savings" xml:space="preserve">
+    <value>החיסכון שלך</value>
+  </data>
+  <data name="Everyday_Bmi" xml:space="preserve">
+    <value>מדד מסת הגוף</value>
+  </data>
+  <data name="Everyday_Category" xml:space="preserve">
+    <value>קטגוריה</value>
+  </data>
+  <data name="Everyday_HealthyWeight" xml:space="preserve">
+    <value>משקל תקין לגובה זה</value>
+  </data>
+  <data name="Everyday_KgRange" xml:space="preserve">
+    <value>{0} – {1} ק"ג</value>
+  </data>
+  <data name="Everyday_Underweight" xml:space="preserve">
+    <value>תת-משקל</value>
+  </data>
+  <data name="Everyday_Normal" xml:space="preserve">
+    <value>תקין</value>
+  </data>
+  <data name="Everyday_Overweight" xml:space="preserve">
+    <value>עודף משקל</value>
+  </data>
+  <data name="Everyday_Obese" xml:space="preserve">
+    <value>השמנה</value>
+  </data>
+  <data name="Everyday_Annuity" xml:space="preserve">
+    <value>שפיצר: תשלום חודשי</value>
+  </data>
+  <data name="Everyday_AnnuityInterest" xml:space="preserve">
+    <value>שפיצר: ריבית</value>
+  </data>
+  <data name="Everyday_AnnuityTotal" xml:space="preserve">
+    <value>שפיצר: סך התשלומים</value>
+  </data>
+  <data name="Everyday_DiffFirst" xml:space="preserve">
+    <value>קרן שווה: תשלום ראשון</value>
+  </data>
+  <data name="Everyday_DiffLast" xml:space="preserve">
+    <value>קרן שווה: תשלום אחרון</value>
+  </data>
+  <data name="Everyday_DiffInterest" xml:space="preserve">
+    <value>קרן שווה: ריבית</value>
+  </data>
+  <data name="Everyday_DiffTotal" xml:space="preserve">
+    <value>קרן שווה: סך התשלומים</value>
+  </data>
+  <data name="Everyday_FutureValue" xml:space="preserve">
+    <value>ערך סופי</value>
+  </data>
+  <data name="Everyday_Contributed" xml:space="preserve">
+    <value>סכום שהושקע</value>
+  </data>
+  <data name="Everyday_Earnings" xml:space="preserve">
+    <value>רווח</value>
+  </data>
+  <data name="Everyday_Net" xml:space="preserve">
+    <value>סכום ללא מס</value>
+  </data>
+  <data name="Everyday_Tax" xml:space="preserve">
+    <value>מס</value>
+  </data>
+  <data name="Everyday_Gross" xml:space="preserve">
+    <value>סכום כולל מס</value>
+  </data>
+  <data name="UnitName_Picometer" xml:space="preserve">
+    <value>פיקומטרים</value>
+  </data>
+  <data name="UnitName_LightYear" xml:space="preserve">
+    <value>שנות אור</value>
+  </data>
+  <data name="UnitName_AstronomicalUnit" xml:space="preserve">
+    <value>יחידות אסטרונומיות</value>
+  </data>
+  <data name="UnitName_Parsec" xml:space="preserve">
+    <value>פרסקים</value>
+  </data>
+  <data name="UnitName_LengthChineseLi" xml:space="preserve">
+    <value>לי (סין)</value>
+  </data>
+  <data name="UnitName_LengthChineseZhang" xml:space="preserve">
+    <value>ג'אנג (סין)</value>
+  </data>
+  <data name="UnitName_LengthChineseChi" xml:space="preserve">
+    <value>צ'י (סין)</value>
+  </data>
+  <data name="UnitName_LengthChineseCun" xml:space="preserve">
+    <value>צון (סין)</value>
+  </data>
+  <data name="UnitName_LengthChineseFen" xml:space="preserve">
+    <value>פן (סין)</value>
+  </data>
+  <data name="UnitName_SquareDecimeter" xml:space="preserve">
+    <value>דצימטרים רבועים</value>
+  </data>
+  <data name="UnitName_Are" xml:space="preserve">
+    <value>אָרים</value>
+  </data>
+  <data name="UnitName_AreaChineseQing" xml:space="preserve">
+    <value>צ'ינג (סין)</value>
+  </data>
+  <data name="UnitName_AreaChineseMu" xml:space="preserve">
+    <value>מו (סין)</value>
+  </data>
+  <data name="UnitName_AreaChineseFen" xml:space="preserve">
+    <value>פן שטח (סין)</value>
+  </data>
+  <data name="UnitName_CubicMillimeter" xml:space="preserve">
+    <value>מילימטרים מעוקבים</value>
+  </data>
+  <data name="UnitName_CubicDecimeter" xml:space="preserve">
+    <value>דצימטרים מעוקבים</value>
+  </data>
+  <data name="UnitName_Hectoliter" xml:space="preserve">
+    <value>הקטוליטרים</value>
+  </data>
+  <data name="UnitName_BarrelOil" xml:space="preserve">
+    <value>חביות (נפט)</value>
+  </data>
+  <data name="UnitName_BarrelUSLiquid" xml:space="preserve">
+    <value>חביות (נוזל, ארה"ב)</value>
+  </data>
+  <data name="UnitName_BarrelUK" xml:space="preserve">
+    <value>חביות (בריטניה)</value>
+  </data>
+  <data name="UnitName_Microgram" xml:space="preserve">
+    <value>מיקרוגרמים</value>
+  </data>
+  <data name="UnitName_Grain" xml:space="preserve">
+    <value>גריינים</value>
+  </data>
+  <data name="UnitName_Centner" xml:space="preserve">
+    <value>קווינטלים (100 ק"ג)</value>
+  </data>
+  <data name="UnitName_WeightChineseDan" xml:space="preserve">
+    <value>דאן (סין)</value>
+  </data>
+  <data name="UnitName_WeightChineseJin" xml:space="preserve">
+    <value>ג'ין (סין)</value>
+  </data>
+  <data name="UnitName_WeightChineseLiang" xml:space="preserve">
+    <value>ליאנג (סין)</value>
+  </data>
+  <data name="UnitName_WeightChineseQian" xml:space="preserve">
+    <value>צ'יאן (סין)</value>
+  </data>
+  <data name="UnitName_IndianMaund" xml:space="preserve">
+    <value>מאונדים (הודו)</value>
+  </data>
+  <data name="UnitName_IndianSeer" xml:space="preserve">
+    <value>סירים (הודו)</value>
+  </data>
+  <data name="UnitName_IndianTola" xml:space="preserve">
+    <value>טולות (הודו)</value>
+  </data>
+  <data name="UnitName_IndianMasha" xml:space="preserve">
+    <value>מאשה (הודו)</value>
+  </data>
+  <data name="UnitName_IndianRatti" xml:space="preserve">
+    <value>ראטי (הודו)</value>
+  </data>
+  <data name="UnitName_KilometersPerSecond" xml:space="preserve">
+    <value>קילומטרים לשנייה</value>
+  </data>
+  <data name="UnitName_SpeedOfLight" xml:space="preserve">
+    <value>מהירות האור</value>
+  </data>
+  <data name="UnitName_Picosecond" xml:space="preserve">
+    <value>פיקושניות</value>
+  </data>
+  <data name="UnitName_DegreesRankine" xml:space="preserve">
+    <value>רנקין</value>
+  </data>
+  <data name="UnitName_DegreesReaumur" xml:space="preserve">
+    <value>ראומור</value>
+  </data>
+  <data name="Everyday_AgeYears" xml:space="preserve">
+    <value>גיל, שנים</value>
+  </data>
+  <data name="Everyday_Sex" xml:space="preserve">
+    <value>מין</value>
+  </data>
+  <data name="Everyday_Male" xml:space="preserve">
+    <value>זכר</value>
+  </data>
+  <data name="Everyday_Female" xml:space="preserve">
+    <value>נקבה</value>
+  </data>
+  <data name="Everyday_ChildNote" xml:space="preserve">
+    <value>מתחת לגיל 19 הקטגוריה נקבעת לפי טבלאות BMI לגיל של ארגון הבריאות העולמי. את גדילת הילד צריך להעריך רופא.</value>
+  </data>
+  <data name="Everyday_NumberA" xml:space="preserve">
+    <value>מספר A</value>
+  </data>
+  <data name="Everyday_NumberB" xml:space="preserve">
+    <value>מספר B (אחוזים)</value>
+  </data>
+  <data name="Everyday_PercentOf" xml:space="preserve">
+    <value>B% מתוך A</value>
+  </data>
+  <data name="Everyday_PercentAdd" xml:space="preserve">
+    <value>A ועוד B%</value>
+  </data>
+  <data name="Everyday_PercentSubtract" xml:space="preserve">
+    <value>A פחות B%</value>
+  </data>
+  <data name="Everyday_PercentRatio" xml:space="preserve">
+    <value>A כאחוז מתוך B</value>
+  </data>
+  <data name="Everyday_Bill" xml:space="preserve">
+    <value>סכום החשבון</value>
+  </data>
+  <data name="Everyday_People" xml:space="preserve">
+    <value>מספר אנשים</value>
+  </data>
+  <data name="Everyday_Tip" xml:space="preserve">
+    <value>טיפ, %</value>
+  </data>
+  <data name="Everyday_PerPerson" xml:space="preserve">
+    <value>כל אחד משלם</value>
+  </data>
+  <data name="Everyday_TipAmount" xml:space="preserve">
+    <value>טיפ</value>
+  </data>
+  <data name="Everyday_BillTotal" xml:space="preserve">
+    <value>סה"כ כולל טיפ</value>
+  </data>
+  <data name="Everyday_Number" xml:space="preserve">
+    <value>מספר</value>
+  </data>
+  <data name="Everyday_FromBase" xml:space="preserve">
+    <value>בסיס המספר שהוזן</value>
+  </data>
+  <data name="Everyday_Decimal" xml:space="preserve">
+    <value>עשרוני</value>
+  </data>
+  <data name="Everyday_Binary" xml:space="preserve">
+    <value>בינארי</value>
+  </data>
+  <data name="Everyday_Octal" xml:space="preserve">
+    <value>אוקטלי</value>
+  </data>
+  <data name="Everyday_Hex" xml:space="preserve">
+    <value>הקסדצימלי</value>
+  </data>
+  <data name="Everyday_Distance" xml:space="preserve">
+    <value>מרחק, ק"מ</value>
+  </data>
+  <data name="Everyday_Consumption" xml:space="preserve">
+    <value>צריכה, ליטר ל-100 ק"מ</value>
+  </data>
+  <data name="Everyday_FuelPrice" xml:space="preserve">
+    <value>מחיר לליטר</value>
+  </data>
+  <data name="Everyday_Liters" xml:space="preserve">
+    <value>דלק נדרש, ליטר</value>
+  </data>
+  <data name="Everyday_TripCost" xml:space="preserve">
+    <value>עלות הנסיעה</value>
+  </data>
+  <data name="Everyday_CostPerKm" xml:space="preserve">
+    <value>עלות לק"מ</value>
+  </data>
+  <data name="UpdateHeader" xml:space="preserve">
+    <value>עדכונים</value>
+  </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>בדיקת עדכונים</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>בודק…</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>גרסה חדשה זמינה:</value>
+  </data>
+  <data name="UpdateDownload" xml:space="preserve">
+    <value>הורדה</value>
+  </data>
+  <data name="UpdateNone" xml:space="preserve">
+    <value>הגרסה העדכנית ביותר מותקנת.</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>לא ניתן לבדוק אם יש עדכונים. בדקו את החיבור לאינטרנט.</value>
+  </data>
+  <data name="ForkLink" xml:space="preserve">
+    <value>Calculator Pro ב-GitHub</value>
+  </data>
+  <data name="Journal_Title" xml:space="preserve">
+    <value>יומן</value>
+  </data>
+  <data name="Journal_Clear" xml:space="preserve">
+    <value>ניקוי</value>
+  </data>
+  <data name="Journal_Empty" xml:space="preserve">
+    <value>אין כאן עדיין כלום.</value>
+  </data>
+  <data name="Graph_Reset" xml:space="preserve">
+    <value>איפוס התצוגה</value>
+  </data>
+  <data name="Graph_Hint" xml:space="preserve">
+    <value>הקלידו פונקציה של x. גררו להזזה, השתמשו בגלגלת לשינוי התקריב.</value>
+  </data>
+  <data name="Graph_Error" xml:space="preserve">
+    <value>לא ניתן לקרוא את הפונקציה</value>
+  </data>
+  <data name="DataUnitsHeader" xml:space="preserve">
+    <value>חישוב KB, MB, GB לפי 1024</value>
+  </data>
+  <data name="DataUnitsDescription" xml:space="preserve">
+    <value>כבוי: 1 GB = 1000 MB, כמו במחשבון של Microsoft. ייכנס לתוקף לאחר הפעלה מחדש של האפליקציה.</value>
+  </data>
+  <data name="School_Task" xml:space="preserve">
+    <value>משימה</value>
+  </data>
+  <data name="School_Tool_Expression" xml:space="preserve">
+    <value>מחשבון שברים</value>
+  </data>
+  <data name="School_Tool_Compare" xml:space="preserve">
+    <value>השוואת שברים</value>
+  </data>
+  <data name="School_Tool_Quadratic" xml:space="preserve">
+    <value>משוואה ריבועית ax² + bx + c = 0</value>
+  </data>
+  <data name="School_Tool_System" xml:space="preserve">
+    <value>מערכת של שתי משוואות ax + by = c</value>
+  </data>
+  <data name="School_Tool_Gcd" xml:space="preserve">
+    <value>מחלק משותף מקסימלי וכפולה משותפת מינימלית</value>
+  </data>
+  <data name="School_Tool_Primes" xml:space="preserve">
+    <value>גורמים ראשוניים</value>
+  </data>
+  <data name="School_Tool_Arithmetic" xml:space="preserve">
+    <value>סדרה חשבונית</value>
+  </data>
+  <data name="School_Tool_Geometric" xml:space="preserve">
+    <value>סדרה הנדסית</value>
+  </data>
+  <data name="School_Tool_Statistics" xml:space="preserve">
+    <value>ממוצע, חציון, שכיח</value>
+  </data>
+  <data name="School_Tool_Triangle" xml:space="preserve">
+    <value>משולש לפי שלוש צלעות</value>
+  </data>
+  <data name="School_Tool_RightTriangle" xml:space="preserve">
+    <value>משולש ישר זווית לפי הניצבים</value>
+  </data>
+  <data name="School_Tool_Circle" xml:space="preserve">
+    <value>מעגל</value>
+  </data>
+  <data name="School_Tool_Rectangle" xml:space="preserve">
+    <value>מלבן</value>
+  </data>
+  <data name="School_Tool_Trapezoid" xml:space="preserve">
+    <value>טרפז</value>
+  </data>
+  <data name="School_Tool_Box" xml:space="preserve">
+    <value>תיבה</value>
+  </data>
+  <data name="School_Tool_Cylinder" xml:space="preserve">
+    <value>גליל</value>
+  </data>
+  <data name="School_Tool_Cone" xml:space="preserve">
+    <value>חרוט</value>
+  </data>
+  <data name="School_Tool_Sphere" xml:space="preserve">
+    <value>כדור</value>
+  </data>
+  <data name="School_Tool_Degrees" xml:space="preserve">
+    <value>זווית במעלות</value>
+  </data>
+  <data name="School_Tool_Radians" xml:space="preserve">
+    <value>זווית ברדיאנים</value>
+  </data>
+  <data name="School_Tool_Arc" xml:space="preserve">
+    <value>פונקציות הפוכות</value>
+  </data>
+  <data name="School_Tool_SinEquation" xml:space="preserve">
+    <value>משוואה sin x = a</value>
+  </data>
+  <data name="School_Tool_CosEquation" xml:space="preserve">
+    <value>משוואה cos x = a</value>
+  </data>
+  <data name="School_Tool_TanEquation" xml:space="preserve">
+    <value>משוואה tg x = a</value>
+  </data>
+  <data name="School_Tool_Derivative" xml:space="preserve">
+    <value>נגזרת בנקודה</value>
+  </data>
+  <data name="School_Tool_Integral" xml:space="preserve">
+    <value>אינטגרל מסוים</value>
+  </data>
+  <data name="School_Tool_Roots" xml:space="preserve">
+    <value>שורשים בקטע</value>
+  </data>
+  <data name="School_Tool_Extremes" xml:space="preserve">
+    <value>מינימום ומקסימום בקטע</value>
+  </data>
+  <data name="School_Expression" xml:space="preserve">
+    <value>ביטוי, לדוגמה 1 2/3 + 5/6</value>
+  </data>
+  <data name="School_First" xml:space="preserve">
+    <value>שבר ראשון</value>
+  </data>
+  <data name="School_Second" xml:space="preserve">
+    <value>שבר שני</value>
+  </data>
+  <data name="School_Integers" xml:space="preserve">
+    <value>מספרים שלמים מופרדים ברווחים</value>
+  </data>
+  <data name="School_Integer" xml:space="preserve">
+    <value>מספר שלם</value>
+  </data>
+  <data name="School_Numbers" xml:space="preserve">
+    <value>מספרים מופרדים ברווחים</value>
+  </data>
+  <data name="School_Leg1" xml:space="preserve">
+    <value>ניצב a</value>
+  </data>
+  <data name="School_Leg2" xml:space="preserve">
+    <value>ניצב b</value>
+  </data>
+  <data name="School_Radius" xml:space="preserve">
+    <value>רדיוס</value>
+  </data>
+  <data name="School_AngleDegrees" xml:space="preserve">
+    <value>זווית, מעלות</value>
+  </data>
+  <data name="School_AngleRadians" xml:space="preserve">
+    <value>זווית, רדיאנים (pi/6)</value>
+  </data>
+  <data name="School_Value" xml:space="preserve">
+    <value>ערך</value>
+  </data>
+  <data name="School_Result" xml:space="preserve">
+    <value>תשובה</value>
+  </data>
+  <data name="School_Answer" xml:space="preserve">
+    <value>תשובה</value>
+  </data>
+  <data name="School_Mixed" xml:space="preserve">
+    <value>מספר מעורב</value>
+  </data>
+  <data name="School_Decimal" xml:space="preserve">
+    <value>עשרוני</value>
+  </data>
+  <data name="School_Solution" xml:space="preserve">
+    <value>פתרון</value>
+  </data>
+  <data name="School_CommonDenominator" xml:space="preserve">
+    <value>מכנה משותף</value>
+  </data>
+  <data name="School_AnyX" xml:space="preserve">
+    <value>כל x</value>
+  </data>
+  <data name="School_NoSolutions" xml:space="preserve">
+    <value>אין פתרונות</value>
+  </data>
+  <data name="School_NoRealRoots" xml:space="preserve">
+    <value>אין שורשים ממשיים</value>
+  </data>
+  <data name="School_Exact" xml:space="preserve">
+    <value>שורשים מדויקים</value>
+  </data>
+  <data name="School_Vertex" xml:space="preserve">
+    <value>קדקוד הפרבולה</value>
+  </data>
+  <data name="School_InfiniteSolutions" xml:space="preserve">
+    <value>אינסוף פתרונות</value>
+  </data>
+  <data name="School_Gcd" xml:space="preserve">
+    <value>ממ"מ</value>
+  </data>
+  <data name="School_Lcm" xml:space="preserve">
+    <value>כמ"מ</value>
+  </data>
+  <data name="School_Factors" xml:space="preserve">
+    <value>פירוק לגורמים</value>
+  </data>
+  <data name="School_Kind" xml:space="preserve">
+    <value>סוג</value>
+  </data>
+  <data name="School_Prime" xml:space="preserve">
+    <value>ראשוני</value>
+  </data>
+  <data name="School_Composite" xml:space="preserve">
+    <value>פריק</value>
+  </data>
+  <data name="School_DivisorCount" xml:space="preserve">
+    <value>מספר המחלקים</value>
+  </data>
+  <data name="School_InfiniteSum" xml:space="preserve">
+    <value>סכום הסדרה האינסופית</value>
+  </data>
+  <data name="School_Count" xml:space="preserve">
+    <value>כמות</value>
+  </data>
+  <data name="School_Sum" xml:space="preserve">
+    <value>סכום</value>
+  </data>
+  <data name="School_Mean" xml:space="preserve">
+    <value>ממוצע</value>
+  </data>
+  <data name="School_Median" xml:space="preserve">
+    <value>חציון</value>
+  </data>
+  <data name="School_Mode" xml:space="preserve">
+    <value>שכיח</value>
+  </data>
+  <data name="School_Min" xml:space="preserve">
+    <value>מינימום</value>
+  </data>
+  <data name="School_Max" xml:space="preserve">
+    <value>מקסימום</value>
+  </data>
+  <data name="School_Range" xml:space="preserve">
+    <value>טווח</value>
+  </data>
+  <data name="School_Circumference" xml:space="preserve">
+    <value>היקף המעגל</value>
+  </data>
+  <data name="School_Area" xml:space="preserve">
+    <value>שטח</value>
+  </data>
+  <data name="School_Perimeter" xml:space="preserve">
+    <value>היקף</value>
+  </data>
+  <data name="School_Diagonal" xml:space="preserve">
+    <value>אלכסון</value>
+  </data>
+  <data name="School_Midline" xml:space="preserve">
+    <value>קטע אמצעים</value>
+  </data>
+  <data name="School_Volume" xml:space="preserve">
+    <value>נפח</value>
+  </data>
+  <data name="School_Surface" xml:space="preserve">
+    <value>שטח פנים מלא</value>
+  </data>
+  <data name="School_Lateral" xml:space="preserve">
+    <value>שטח מעטפת</value>
+  </data>
+  <data name="School_Slant" xml:space="preserve">
+    <value>קו יוצר</value>
+  </data>
+  <data name="School_Hypotenuse" xml:space="preserve">
+    <value>יתר</value>
+  </data>
+  <data name="School_NoTriangle" xml:space="preserve">
+    <value>משולש כזה אינו קיים</value>
+  </data>
+  <data name="School_Right" xml:space="preserve">
+    <value>ישר זווית</value>
+  </data>
+  <data name="School_Obtuse" xml:space="preserve">
+    <value>קהה זווית</value>
+  </data>
+  <data name="School_Acute" xml:space="preserve">
+    <value>חד זווית</value>
+  </data>
+  <data name="School_Inradius" xml:space="preserve">
+    <value>רדיוס המעגל החסום</value>
+  </data>
+  <data name="School_Circumradius" xml:space="preserve">
+    <value>רדיוס המעגל החוסם</value>
+  </data>
+  <data name="School_InRadians" xml:space="preserve">
+    <value>ברדיאנים</value>
+  </data>
+  <data name="School_InDegrees" xml:space="preserve">
+    <value>במעלות</value>
+  </data>
+  <data name="School_AnyInteger" xml:space="preserve">
+    <value>כל מספר שלם</value>
+  </data>
+  <data name="School_NoDerivative" xml:space="preserve">
+    <value>אין נגזרת בנקודה זו</value>
+  </data>
+  <data name="School_Tangent" xml:space="preserve">
+    <value>משיק</value>
+  </data>
+  <data name="School_NoIntegral" xml:space="preserve">
+    <value>לא ניתן לחשב את האינטגרל: הפונקציה אינה רציפה בקטע</value>
+  </data>
+  <data name="School_NoRootsFound" xml:space="preserve">
+    <value>אין שורשים בקטע</value>
+  </data>
+  <data name="School_TooManyRoots" xml:space="preserve">
+    <value>יותר מ-20 שורשים, צמצמו את הקטע</value>
+  </data>
+  <data name="School_NotContinuous" xml:space="preserve">
+    <value>הפונקציה אינה מוגדרת בכל הקטע</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>שפה</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>כמו ב-Windows</value>
+  </data>
+  <data name="LanguageRestartNote" xml:space="preserve">
+    <value>השפה תשתנה לאחר הפעלה מחדש של האפליקציה.</value>
+  </data>
+  <data name="LanguageRestartButton" xml:space="preserve">
+    <value>הפעלה מחדש</value>
+  </data>
 </root>

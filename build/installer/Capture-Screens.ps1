@@ -137,6 +137,8 @@ Restart; Size 1600 900; Shot 'w-english-after-restart'
 if (Go 'Algebra') { Fill @('1','-5','6'); Shot 'w-english-algebra' }
 $script:step = 'back'; PickLanguage 'Deutsch'
 Restart; Size 1600 900; Press-Button 'TogglePaneButton'; Shot 'w-german-menu'; Press-Button 'TogglePaneButton'; Assert-Alive 'German'
+$script:step = 'new'; PickLanguage 'Kiswahili'
+Restart; Size 1600 900; if (Go 'Fraction') { Fill @('1 2/3 + 5/6'); Shot 'w-swahili-fraction' }; Press-Button 'TogglePaneButton'; Shot 'w-swahili-menu'; Press-Button 'TogglePaneButton'; Assert-Alive 'new language'
 $script:step = 'system'; PickLanguage '{HOME}'
 Restart; Size 1600 900; Shot 'w-russian-again'
 Write-Host "::notice::alive=$(@(Get-Process | Where-Object { $_.ProcessName -like 'Calculator*' }).Count)"

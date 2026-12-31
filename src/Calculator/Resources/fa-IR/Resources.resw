@@ -4261,4 +4261,730 @@
   <data name="FuelModeText" xml:space="preserve">
     <value>هزینه سوخت</value>
   </data>
+  <data name="LeftChevron.Text" xml:space="preserve">
+    <value>&lt;&lt;</value>
+  </data>
+  <data name="LocalizedFontFamilyOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedFontWeightOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedUICaptionFontSizeFactorOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="LocalizedUITextFontSizeFactorOverride" xml:space="preserve">
+    <value>RESERVED_FOR_FONTLOC</value>
+  </data>
+  <data name="Bin" xml:space="preserve">
+    <value>BIN</value>
+  </data>
+  <data name="Dec" xml:space="preserve">
+    <value>DEC</value>
+  </data>
+  <data name="Hex" xml:space="preserve">
+    <value>HEX</value>
+  </data>
+  <data name="Oct" xml:space="preserve">
+    <value>OCT</value>
+  </data>
+  <data name="Everyday_BirthDate" xml:space="preserve">
+    <value>تاریخ تولد</value>
+  </data>
+  <data name="Everyday_AsOfDate" xml:space="preserve">
+    <value>محاسبه سن در تاریخ</value>
+  </data>
+  <data name="Everyday_Price" xml:space="preserve">
+    <value>قیمت</value>
+  </data>
+  <data name="Everyday_DiscountPercent" xml:space="preserve">
+    <value>تخفیف، ٪</value>
+  </data>
+  <data name="Everyday_WeightKg" xml:space="preserve">
+    <value>وزن، kg</value>
+  </data>
+  <data name="Everyday_HeightCm" xml:space="preserve">
+    <value>قد، cm</value>
+  </data>
+  <data name="Everyday_LoanAmount" xml:space="preserve">
+    <value>مبلغ وام</value>
+  </data>
+  <data name="Everyday_AnnualRate" xml:space="preserve">
+    <value>نرخ سالانه، ٪</value>
+  </data>
+  <data name="Everyday_TermMonths" xml:space="preserve">
+    <value>مدت، ماه</value>
+  </data>
+  <data name="Everyday_Initial" xml:space="preserve">
+    <value>سرمایه اولیه</value>
+  </data>
+  <data name="Everyday_Monthly" xml:space="preserve">
+    <value>واریز ماهانه</value>
+  </data>
+  <data name="Everyday_TermYears" xml:space="preserve">
+    <value>مدت، سال</value>
+  </data>
+  <data name="Everyday_InvestNote" xml:space="preserve">
+    <value>سود به‌صورت ماهانه مرکب می‌شود؛ واریزها در پایان هر ماه انجام می‌شوند.</value>
+  </data>
+  <data name="Everyday_Amount" xml:space="preserve">
+    <value>مبلغ</value>
+  </data>
+  <data name="Everyday_TaxRate" xml:space="preserve">
+    <value>نرخ مالیات، ٪</value>
+  </data>
+  <data name="Everyday_TaxMode" xml:space="preserve">
+    <value>محاسبه</value>
+  </data>
+  <data name="Everyday_TaxAdd" xml:space="preserve">
+    <value>افزودن مالیات به مبلغ</value>
+  </data>
+  <data name="Everyday_TaxExtract" xml:space="preserve">
+    <value>جدا کردن مالیات از مبلغ</value>
+  </data>
+  <data name="Everyday_EnterValues" xml:space="preserve">
+    <value>برای دیدن نتیجه، فیلدها را پر کنید.</value>
+  </data>
+  <data name="Everyday_Invalid" xml:space="preserve">
+    <value>مقادیر واردشده را بررسی کنید.</value>
+  </data>
+  <data name="Everyday_Age" xml:space="preserve">
+    <value>سن</value>
+  </data>
+  <data name="Everyday_YMD" xml:space="preserve">
+    <value>{0} سال و {1} ماه و {2} روز</value>
+  </data>
+  <data name="Everyday_NextBirthday" xml:space="preserve">
+    <value>تا تولد بعدی</value>
+  </data>
+  <data name="Everyday_MD" xml:space="preserve">
+    <value>{0} ماه و {1} روز ({2} روز)</value>
+  </data>
+  <data name="Everyday_TotalYears" xml:space="preserve">
+    <value>سال‌های کامل</value>
+  </data>
+  <data name="Everyday_TotalMonths" xml:space="preserve">
+    <value>ماه‌های کامل</value>
+  </data>
+  <data name="Everyday_TotalWeeks" xml:space="preserve">
+    <value>هفته‌های کامل</value>
+  </data>
+  <data name="Everyday_TotalDays" xml:space="preserve">
+    <value>روزها</value>
+  </data>
+  <data name="Everyday_TotalHours" xml:space="preserve">
+    <value>ساعت‌ها</value>
+  </data>
+  <data name="Everyday_TotalMinutes" xml:space="preserve">
+    <value>دقیقه‌ها</value>
+  </data>
+  <data name="Everyday_FinalPrice" xml:space="preserve">
+    <value>قیمت نهایی</value>
+  </data>
+  <data name="Everyday_Savings" xml:space="preserve">
+    <value>میزان صرفه‌جویی</value>
+  </data>
+  <data name="Everyday_Bmi" xml:space="preserve">
+    <value>شاخص توده بدنی</value>
+  </data>
+  <data name="Everyday_Category" xml:space="preserve">
+    <value>دسته</value>
+  </data>
+  <data name="Everyday_HealthyWeight" xml:space="preserve">
+    <value>وزن طبیعی برای این قد</value>
+  </data>
+  <data name="Everyday_KgRange" xml:space="preserve">
+    <value>{0} – {1} kg</value>
+  </data>
+  <data name="Everyday_Underweight" xml:space="preserve">
+    <value>کم‌وزنی</value>
+  </data>
+  <data name="Everyday_Normal" xml:space="preserve">
+    <value>طبیعی</value>
+  </data>
+  <data name="Everyday_Overweight" xml:space="preserve">
+    <value>اضافه‌وزن</value>
+  </data>
+  <data name="Everyday_Obese" xml:space="preserve">
+    <value>چاقی</value>
+  </data>
+  <data name="Everyday_Annuity" xml:space="preserve">
+    <value>اقساط مساوی: قسط ماهانه</value>
+  </data>
+  <data name="Everyday_AnnuityInterest" xml:space="preserve">
+    <value>اقساط مساوی: سود</value>
+  </data>
+  <data name="Everyday_AnnuityTotal" xml:space="preserve">
+    <value>اقساط مساوی: کل پرداختی</value>
+  </data>
+  <data name="Everyday_DiffFirst" xml:space="preserve">
+    <value>اقساط نزولی: اولین قسط</value>
+  </data>
+  <data name="Everyday_DiffLast" xml:space="preserve">
+    <value>اقساط نزولی: آخرین قسط</value>
+  </data>
+  <data name="Everyday_DiffInterest" xml:space="preserve">
+    <value>اقساط نزولی: سود</value>
+  </data>
+  <data name="Everyday_DiffTotal" xml:space="preserve">
+    <value>اقساط نزولی: کل پرداختی</value>
+  </data>
+  <data name="Everyday_FutureValue" xml:space="preserve">
+    <value>ارزش نهایی</value>
+  </data>
+  <data name="Everyday_Contributed" xml:space="preserve">
+    <value>مبلغ سرمایه‌گذاری‌شده</value>
+  </data>
+  <data name="Everyday_Earnings" xml:space="preserve">
+    <value>سود حاصل</value>
+  </data>
+  <data name="Everyday_Net" xml:space="preserve">
+    <value>مبلغ بدون مالیات</value>
+  </data>
+  <data name="Everyday_Tax" xml:space="preserve">
+    <value>مالیات</value>
+  </data>
+  <data name="Everyday_Gross" xml:space="preserve">
+    <value>مبلغ با مالیات</value>
+  </data>
+  <data name="UnitName_Picometer" xml:space="preserve">
+    <value>پیکومتر</value>
+  </data>
+  <data name="UnitName_LightYear" xml:space="preserve">
+    <value>سال نوری</value>
+  </data>
+  <data name="UnitName_AstronomicalUnit" xml:space="preserve">
+    <value>واحد نجومی</value>
+  </data>
+  <data name="UnitName_Parsec" xml:space="preserve">
+    <value>پارسک</value>
+  </data>
+  <data name="UnitName_LengthChineseLi" xml:space="preserve">
+    <value>لی (چین)</value>
+  </data>
+  <data name="UnitName_LengthChineseZhang" xml:space="preserve">
+    <value>ژانگ (چین)</value>
+  </data>
+  <data name="UnitName_LengthChineseChi" xml:space="preserve">
+    <value>چی (چین)</value>
+  </data>
+  <data name="UnitName_LengthChineseCun" xml:space="preserve">
+    <value>تسون (چین)</value>
+  </data>
+  <data name="UnitName_LengthChineseFen" xml:space="preserve">
+    <value>فن (چین)</value>
+  </data>
+  <data name="UnitName_SquareDecimeter" xml:space="preserve">
+    <value>دسی‌متر مربع</value>
+  </data>
+  <data name="UnitName_Are" xml:space="preserve">
+    <value>آر</value>
+  </data>
+  <data name="UnitName_AreaChineseQing" xml:space="preserve">
+    <value>چینگ (چین)</value>
+  </data>
+  <data name="UnitName_AreaChineseMu" xml:space="preserve">
+    <value>مو (چین)</value>
+  </data>
+  <data name="UnitName_AreaChineseFen" xml:space="preserve">
+    <value>فن زمین (چین)</value>
+  </data>
+  <data name="UnitName_CubicMillimeter" xml:space="preserve">
+    <value>میلی‌متر مکعب</value>
+  </data>
+  <data name="UnitName_CubicDecimeter" xml:space="preserve">
+    <value>دسی‌متر مکعب</value>
+  </data>
+  <data name="UnitName_Hectoliter" xml:space="preserve">
+    <value>هکتولیتر</value>
+  </data>
+  <data name="UnitName_BarrelOil" xml:space="preserve">
+    <value>بشکه (نفت)</value>
+  </data>
+  <data name="UnitName_BarrelUSLiquid" xml:space="preserve">
+    <value>بشکه (مایعات آمریکا)</value>
+  </data>
+  <data name="UnitName_BarrelUK" xml:space="preserve">
+    <value>بشکه (بریتانیا)</value>
+  </data>
+  <data name="UnitName_Microgram" xml:space="preserve">
+    <value>میکروگرم</value>
+  </data>
+  <data name="UnitName_Grain" xml:space="preserve">
+    <value>گرین</value>
+  </data>
+  <data name="UnitName_Centner" xml:space="preserve">
+    <value>کنتال (100 kg)</value>
+  </data>
+  <data name="UnitName_WeightChineseDan" xml:space="preserve">
+    <value>دان (چین)</value>
+  </data>
+  <data name="UnitName_WeightChineseJin" xml:space="preserve">
+    <value>جین (چین)</value>
+  </data>
+  <data name="UnitName_WeightChineseLiang" xml:space="preserve">
+    <value>لیانگ (چین)</value>
+  </data>
+  <data name="UnitName_WeightChineseQian" xml:space="preserve">
+    <value>چیان (چین)</value>
+  </data>
+  <data name="UnitName_IndianMaund" xml:space="preserve">
+    <value>من (هند)</value>
+  </data>
+  <data name="UnitName_IndianSeer" xml:space="preserve">
+    <value>سیر (هند)</value>
+  </data>
+  <data name="UnitName_IndianTola" xml:space="preserve">
+    <value>تولا (هند)</value>
+  </data>
+  <data name="UnitName_IndianMasha" xml:space="preserve">
+    <value>ماشا (هند)</value>
+  </data>
+  <data name="UnitName_IndianRatti" xml:space="preserve">
+    <value>راتی (هند)</value>
+  </data>
+  <data name="UnitName_KilometersPerSecond" xml:space="preserve">
+    <value>کیلومتر بر ثانیه</value>
+  </data>
+  <data name="UnitName_SpeedOfLight" xml:space="preserve">
+    <value>سرعت نور</value>
+  </data>
+  <data name="UnitName_Picosecond" xml:space="preserve">
+    <value>پیکوثانیه</value>
+  </data>
+  <data name="UnitName_DegreesRankine" xml:space="preserve">
+    <value>رانکین</value>
+  </data>
+  <data name="UnitName_DegreesReaumur" xml:space="preserve">
+    <value>رئومور</value>
+  </data>
+  <data name="Everyday_AgeYears" xml:space="preserve">
+    <value>سن، سال</value>
+  </data>
+  <data name="Everyday_Sex" xml:space="preserve">
+    <value>جنسیت</value>
+  </data>
+  <data name="Everyday_Male" xml:space="preserve">
+    <value>مرد</value>
+  </data>
+  <data name="Everyday_Female" xml:space="preserve">
+    <value>زن</value>
+  </data>
+  <data name="Everyday_ChildNote" xml:space="preserve">
+    <value>زیر ۱۹ سال، دسته‌بندی بر اساس جدول‌های BMI برای سن سازمان جهانی بهداشت است. رشد کودک باید توسط پزشک ارزیابی شود.</value>
+  </data>
+  <data name="Everyday_NumberA" xml:space="preserve">
+    <value>عدد A</value>
+  </data>
+  <data name="Everyday_NumberB" xml:space="preserve">
+    <value>عدد B (درصد)</value>
+  </data>
+  <data name="Everyday_PercentOf" xml:space="preserve">
+    <value>B% از A</value>
+  </data>
+  <data name="Everyday_PercentAdd" xml:space="preserve">
+    <value>A به‌اضافه B%</value>
+  </data>
+  <data name="Everyday_PercentSubtract" xml:space="preserve">
+    <value>A منهای B%</value>
+  </data>
+  <data name="Everyday_PercentRatio" xml:space="preserve">
+    <value>A به‌صورت درصدی از B</value>
+  </data>
+  <data name="Everyday_Bill" xml:space="preserve">
+    <value>مبلغ صورت‌حساب</value>
+  </data>
+  <data name="Everyday_People" xml:space="preserve">
+    <value>تعداد افراد</value>
+  </data>
+  <data name="Everyday_Tip" xml:space="preserve">
+    <value>انعام، ٪</value>
+  </data>
+  <data name="Everyday_PerPerson" xml:space="preserve">
+    <value>سهم هر نفر</value>
+  </data>
+  <data name="Everyday_TipAmount" xml:space="preserve">
+    <value>انعام</value>
+  </data>
+  <data name="Everyday_BillTotal" xml:space="preserve">
+    <value>مجموع با انعام</value>
+  </data>
+  <data name="Everyday_Number" xml:space="preserve">
+    <value>عدد</value>
+  </data>
+  <data name="Everyday_FromBase" xml:space="preserve">
+    <value>مبنای عدد واردشده</value>
+  </data>
+  <data name="Everyday_Decimal" xml:space="preserve">
+    <value>دهدهی</value>
+  </data>
+  <data name="Everyday_Binary" xml:space="preserve">
+    <value>دودویی</value>
+  </data>
+  <data name="Everyday_Octal" xml:space="preserve">
+    <value>هشت‌هشتی</value>
+  </data>
+  <data name="Everyday_Hex" xml:space="preserve">
+    <value>شانزده‌شانزدهی</value>
+  </data>
+  <data name="Everyday_Distance" xml:space="preserve">
+    <value>مسافت، km</value>
+  </data>
+  <data name="Everyday_Consumption" xml:space="preserve">
+    <value>مصرف سوخت، L/100 km</value>
+  </data>
+  <data name="Everyday_FuelPrice" xml:space="preserve">
+    <value>قیمت هر لیتر</value>
+  </data>
+  <data name="Everyday_Liters" xml:space="preserve">
+    <value>سوخت لازم، L</value>
+  </data>
+  <data name="Everyday_TripCost" xml:space="preserve">
+    <value>هزینه سفر</value>
+  </data>
+  <data name="Everyday_CostPerKm" xml:space="preserve">
+    <value>هزینه هر km</value>
+  </data>
+  <data name="UpdateHeader" xml:space="preserve">
+    <value>به‌روزرسانی‌ها</value>
+  </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>بررسی به‌روزرسانی</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>در حال بررسی…</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>نسخه جدید موجود است:</value>
+  </data>
+  <data name="UpdateDownload" xml:space="preserve">
+    <value>دانلود</value>
+  </data>
+  <data name="UpdateNone" xml:space="preserve">
+    <value>آخرین نسخه را دارید.</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>بررسی به‌روزرسانی ممکن نشد. اتصال اینترنت را بررسی کنید.</value>
+  </data>
+  <data name="ForkLink" xml:space="preserve">
+    <value>Calculator Pro در GitHub</value>
+  </data>
+  <data name="Journal_Title" xml:space="preserve">
+    <value>تاریخچه</value>
+  </data>
+  <data name="Journal_Clear" xml:space="preserve">
+    <value>پاک کردن</value>
+  </data>
+  <data name="Journal_Empty" xml:space="preserve">
+    <value>هنوز چیزی اینجا نیست.</value>
+  </data>
+  <data name="Graph_Reset" xml:space="preserve">
+    <value>بازنشانی نما</value>
+  </data>
+  <data name="Graph_Hint" xml:space="preserve">
+    <value>تابعی بر حسب x بنویسید. برای جابه‌جایی بکشید و برای بزرگ‌نمایی از چرخ ماوس استفاده کنید.</value>
+  </data>
+  <data name="Graph_Error" xml:space="preserve">
+    <value>تابع خوانده نمی‌شود</value>
+  </data>
+  <data name="DataUnitsHeader" xml:space="preserve">
+    <value>محاسبه KB، MB و GB بر پایه 1024</value>
+  </data>
+  <data name="DataUnitsDescription" xml:space="preserve">
+    <value>خاموش: 1 GB = 1000 MB، مانند ماشین‌حساب Microsoft. پس از راه‌اندازی مجدد برنامه اعمال می‌شود.</value>
+  </data>
+  <data name="School_Task" xml:space="preserve">
+    <value>مسئله</value>
+  </data>
+  <data name="School_Tool_Expression" xml:space="preserve">
+    <value>ماشین‌حساب کسر</value>
+  </data>
+  <data name="School_Tool_Compare" xml:space="preserve">
+    <value>مقایسه کسرها</value>
+  </data>
+  <data name="School_Tool_Quadratic" xml:space="preserve">
+    <value>معادله درجه دوم ax² + bx + c = 0</value>
+  </data>
+  <data name="School_Tool_System" xml:space="preserve">
+    <value>دستگاه دو معادله ax + by = c</value>
+  </data>
+  <data name="School_Tool_Gcd" xml:space="preserve">
+    <value>ب.م.م و ک.م.م</value>
+  </data>
+  <data name="School_Tool_Primes" xml:space="preserve">
+    <value>عامل‌های اول</value>
+  </data>
+  <data name="School_Tool_Arithmetic" xml:space="preserve">
+    <value>دنباله حسابی</value>
+  </data>
+  <data name="School_Tool_Geometric" xml:space="preserve">
+    <value>دنباله هندسی</value>
+  </data>
+  <data name="School_Tool_Statistics" xml:space="preserve">
+    <value>میانگین، میانه، مد</value>
+  </data>
+  <data name="School_Tool_Triangle" xml:space="preserve">
+    <value>مثلث با سه ضلع</value>
+  </data>
+  <data name="School_Tool_RightTriangle" xml:space="preserve">
+    <value>مثلث قائم‌الزاویه با دو ضلع قائم</value>
+  </data>
+  <data name="School_Tool_Circle" xml:space="preserve">
+    <value>دایره</value>
+  </data>
+  <data name="School_Tool_Rectangle" xml:space="preserve">
+    <value>مستطیل</value>
+  </data>
+  <data name="School_Tool_Trapezoid" xml:space="preserve">
+    <value>ذوزنقه</value>
+  </data>
+  <data name="School_Tool_Box" xml:space="preserve">
+    <value>مکعب‌مستطیل</value>
+  </data>
+  <data name="School_Tool_Cylinder" xml:space="preserve">
+    <value>استوانه</value>
+  </data>
+  <data name="School_Tool_Cone" xml:space="preserve">
+    <value>مخروط</value>
+  </data>
+  <data name="School_Tool_Sphere" xml:space="preserve">
+    <value>کره</value>
+  </data>
+  <data name="School_Tool_Degrees" xml:space="preserve">
+    <value>زاویه بر حسب درجه</value>
+  </data>
+  <data name="School_Tool_Radians" xml:space="preserve">
+    <value>زاویه بر حسب رادیان</value>
+  </data>
+  <data name="School_Tool_Arc" xml:space="preserve">
+    <value>توابع وارون</value>
+  </data>
+  <data name="School_Tool_SinEquation" xml:space="preserve">
+    <value>معادله sin x = a</value>
+  </data>
+  <data name="School_Tool_CosEquation" xml:space="preserve">
+    <value>معادله cos x = a</value>
+  </data>
+  <data name="School_Tool_TanEquation" xml:space="preserve">
+    <value>معادله tg x = a</value>
+  </data>
+  <data name="School_Tool_Derivative" xml:space="preserve">
+    <value>مشتق در یک نقطه</value>
+  </data>
+  <data name="School_Tool_Integral" xml:space="preserve">
+    <value>انتگرال معین</value>
+  </data>
+  <data name="School_Tool_Roots" xml:space="preserve">
+    <value>ریشه‌ها در یک بازه</value>
+  </data>
+  <data name="School_Tool_Extremes" xml:space="preserve">
+    <value>کمینه و بیشینه در یک بازه</value>
+  </data>
+  <data name="School_Expression" xml:space="preserve">
+    <value>عبارت، مثلاً 1 2/3 + 5/6</value>
+  </data>
+  <data name="School_First" xml:space="preserve">
+    <value>کسر اول</value>
+  </data>
+  <data name="School_Second" xml:space="preserve">
+    <value>کسر دوم</value>
+  </data>
+  <data name="School_Integers" xml:space="preserve">
+    <value>اعداد صحیح با فاصله از هم</value>
+  </data>
+  <data name="School_Integer" xml:space="preserve">
+    <value>عدد صحیح</value>
+  </data>
+  <data name="School_Numbers" xml:space="preserve">
+    <value>اعداد با فاصله از هم</value>
+  </data>
+  <data name="School_Leg1" xml:space="preserve">
+    <value>ضلع قائم a</value>
+  </data>
+  <data name="School_Leg2" xml:space="preserve">
+    <value>ضلع قائم b</value>
+  </data>
+  <data name="School_Radius" xml:space="preserve">
+    <value>شعاع</value>
+  </data>
+  <data name="School_AngleDegrees" xml:space="preserve">
+    <value>زاویه، درجه</value>
+  </data>
+  <data name="School_AngleRadians" xml:space="preserve">
+    <value>زاویه، رادیان (pi/6)</value>
+  </data>
+  <data name="School_Value" xml:space="preserve">
+    <value>مقدار</value>
+  </data>
+  <data name="School_Result" xml:space="preserve">
+    <value>پاسخ</value>
+  </data>
+  <data name="School_Answer" xml:space="preserve">
+    <value>پاسخ</value>
+  </data>
+  <data name="School_Mixed" xml:space="preserve">
+    <value>عدد مخلوط</value>
+  </data>
+  <data name="School_Decimal" xml:space="preserve">
+    <value>عدد اعشاری</value>
+  </data>
+  <data name="School_Solution" xml:space="preserve">
+    <value>راه‌حل</value>
+  </data>
+  <data name="School_CommonDenominator" xml:space="preserve">
+    <value>مخرج مشترک</value>
+  </data>
+  <data name="School_AnyX" xml:space="preserve">
+    <value>هر x</value>
+  </data>
+  <data name="School_NoSolutions" xml:space="preserve">
+    <value>بدون جواب</value>
+  </data>
+  <data name="School_NoRealRoots" xml:space="preserve">
+    <value>ریشه حقیقی ندارد</value>
+  </data>
+  <data name="School_Exact" xml:space="preserve">
+    <value>ریشه‌های دقیق</value>
+  </data>
+  <data name="School_Vertex" xml:space="preserve">
+    <value>رأس سهمی</value>
+  </data>
+  <data name="School_InfiniteSolutions" xml:space="preserve">
+    <value>بی‌شمار جواب</value>
+  </data>
+  <data name="School_Gcd" xml:space="preserve">
+    <value>ب.م.م</value>
+  </data>
+  <data name="School_Lcm" xml:space="preserve">
+    <value>ک.م.م</value>
+  </data>
+  <data name="School_Factors" xml:space="preserve">
+    <value>تجزیه به عوامل</value>
+  </data>
+  <data name="School_Kind" xml:space="preserve">
+    <value>نوع</value>
+  </data>
+  <data name="School_Prime" xml:space="preserve">
+    <value>اول</value>
+  </data>
+  <data name="School_Composite" xml:space="preserve">
+    <value>مرکب</value>
+  </data>
+  <data name="School_DivisorCount" xml:space="preserve">
+    <value>تعداد مقسوم‌علیه‌ها</value>
+  </data>
+  <data name="School_InfiniteSum" xml:space="preserve">
+    <value>مجموع دنباله نامتناهی</value>
+  </data>
+  <data name="School_Count" xml:space="preserve">
+    <value>تعداد</value>
+  </data>
+  <data name="School_Sum" xml:space="preserve">
+    <value>مجموع</value>
+  </data>
+  <data name="School_Mean" xml:space="preserve">
+    <value>میانگین</value>
+  </data>
+  <data name="School_Median" xml:space="preserve">
+    <value>میانه</value>
+  </data>
+  <data name="School_Mode" xml:space="preserve">
+    <value>مد</value>
+  </data>
+  <data name="School_Min" xml:space="preserve">
+    <value>کمینه</value>
+  </data>
+  <data name="School_Max" xml:space="preserve">
+    <value>بیشینه</value>
+  </data>
+  <data name="School_Range" xml:space="preserve">
+    <value>دامنه تغییرات</value>
+  </data>
+  <data name="School_Circumference" xml:space="preserve">
+    <value>محیط دایره</value>
+  </data>
+  <data name="School_Area" xml:space="preserve">
+    <value>مساحت</value>
+  </data>
+  <data name="School_Perimeter" xml:space="preserve">
+    <value>محیط</value>
+  </data>
+  <data name="School_Diagonal" xml:space="preserve">
+    <value>قطر</value>
+  </data>
+  <data name="School_Midline" xml:space="preserve">
+    <value>میان‌خط</value>
+  </data>
+  <data name="School_Volume" xml:space="preserve">
+    <value>حجم</value>
+  </data>
+  <data name="School_Surface" xml:space="preserve">
+    <value>مساحت کل</value>
+  </data>
+  <data name="School_Lateral" xml:space="preserve">
+    <value>مساحت جانبی</value>
+  </data>
+  <data name="School_Slant" xml:space="preserve">
+    <value>مولد</value>
+  </data>
+  <data name="School_Hypotenuse" xml:space="preserve">
+    <value>وتر</value>
+  </data>
+  <data name="School_NoTriangle" xml:space="preserve">
+    <value>چنین مثلثی وجود ندارد</value>
+  </data>
+  <data name="School_Right" xml:space="preserve">
+    <value>قائم‌الزاویه</value>
+  </data>
+  <data name="School_Obtuse" xml:space="preserve">
+    <value>منفرجه‌الزاویه</value>
+  </data>
+  <data name="School_Acute" xml:space="preserve">
+    <value>حاده‌الزاویه</value>
+  </data>
+  <data name="School_Inradius" xml:space="preserve">
+    <value>شعاع دایره محاطی</value>
+  </data>
+  <data name="School_Circumradius" xml:space="preserve">
+    <value>شعاع دایره محیطی</value>
+  </data>
+  <data name="School_InRadians" xml:space="preserve">
+    <value>بر حسب رادیان</value>
+  </data>
+  <data name="School_InDegrees" xml:space="preserve">
+    <value>بر حسب درجه</value>
+  </data>
+  <data name="School_AnyInteger" xml:space="preserve">
+    <value>هر عدد صحیح</value>
+  </data>
+  <data name="School_NoDerivative" xml:space="preserve">
+    <value>در این نقطه مشتق وجود ندارد</value>
+  </data>
+  <data name="School_Tangent" xml:space="preserve">
+    <value>خط مماس</value>
+  </data>
+  <data name="School_NoIntegral" xml:space="preserve">
+    <value>انتگرال قابل محاسبه نیست: تابع در این بازه ناپیوسته است</value>
+  </data>
+  <data name="School_NoRootsFound" xml:space="preserve">
+    <value>در این بازه ریشه‌ای نیست</value>
+  </data>
+  <data name="School_TooManyRoots" xml:space="preserve">
+    <value>بیش از 20 ریشه وجود دارد؛ بازه را کوچک‌تر کنید</value>
+  </data>
+  <data name="School_NotContinuous" xml:space="preserve">
+    <value>تابع در کل بازه تعریف نشده است</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>زبان</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>همانند Windows</value>
+  </data>
+  <data name="LanguageRestartNote" xml:space="preserve">
+    <value>زبان پس از راه‌اندازی مجدد برنامه تغییر می‌کند.</value>
+  </data>
+  <data name="LanguageRestartButton" xml:space="preserve">
+    <value>راه‌اندازی مجدد</value>
+  </data>
 </root>
