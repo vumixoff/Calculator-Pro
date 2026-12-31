@@ -12,6 +12,7 @@ using System.Numerics;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Automation;
 using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Controls.Primitives;
 using Windows.UI.Xaml.Input;
 using Windows.UI.Xaml.Media;
 
@@ -220,6 +221,7 @@ namespace CalculatorApp
                 }
             }
 
+            Control firstCell = null;
             for (int t = 0; t < tools.Length; t++)
             {
                 task.Items.Add(Text("School_Tool_" + tools[t].Id));
@@ -238,7 +240,19 @@ namespace CalculatorApp
                     };
                     box.TextChanged += (s, e) => Update(true);
                     fields[t][i] = box;
-                    panel.Children.Add(box);
+                    if (mode == ViewMode.Fraction)
+                    {
+                        // The box only carries the text to the solver; the pupil fills in cells.
+                        panel.Children.Add(FractionInput(box, tools[t].Id == "Expression", out var first));
+                        if (t == 0 && i == 0)
+                        {
+                            firstCell = first;
+                        }
+                    }
+                    else
+                    {
+                        panel.Children.Add(box);
+                    }
                 }
             }
             host.Child = panels[0];
@@ -250,7 +264,7 @@ namespace CalculatorApp
                 host.Child = panels[Math.Max(0, task.SelectedIndex)];
                 Update(false);
             };
-            m_firstInputs[mode] = fields[0][0];
+            m_firstInputs[mode] = firstCell ?? fields[0][0];
             Update(false);
         }
 
@@ -624,6 +638,169 @@ namespace CalculatorApp
             panel.Children.Add(row);
         }
 
+        // Cells laid out like a written fraction. A whole example may have several of them
+        // with signs between, and can be switched to a typed line for brackets and powers.
+        private static FrameworkElement FractionInput(TextBox line, bool several, out Control first)
+        {
+            const int MaxTerms = 5;
+            var terms = new List<TextBox[]>();
+            var signs = new List<ComboBox>();
+            var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Padding = new Thickness(0, 0, 0, 8) };
+            string header = (string)line.Header;
+
+            void Compose()
+            {
+                var text = new System.Text.StringBuilder();
+                for (int i = 0; i < terms.Count; i++)
+                {
+                    string whole = terms[i][0].Text.Trim();
+                    string top = terms[i][1].Text.Trim();
+                    string bottom = terms[i][2].Text.Trim();
+                    bool fraction = top.Length > 0 && bottom.Length > 0;
+                    if (!fraction && (whole.Length == 0 || top.Length > 0 || bottom.Length > 0))
+                    {
+                        line.Text = "";
+                        return;
+                    }
+                    if (i > 0)
+                    {
+                        text.Append(' ').Append((string)signs[i - 1].SelectedItem).Append(' ');
+                    }
+                    text.Append(whole);
+                    if (fraction)
+                    {
+                        text.Append(whole.Length > 0 ? " " : "").Append(top).Append('/').Append(bottom);
+                    }
+                }
+                line.Text = text.ToString();
+            }
+
+            TextBox Cell(string example, double width, string name)
+            {
+                var cell = new TextBox
+                {
+                    PlaceholderText = example,
+                    Width = width,
+                    MinWidth = 0,
+                    FontSize = 20,
+                    MaxLength = 12,
+                    TextAlignment = TextAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center,
+                    IsSpellCheckEnabled = false,
+                    IsTextPredictionEnabled = false
+                };
+                AutomationProperties.SetName(cell, name);
+                cell.TextChanged += (s, e) => Compose();
+                return cell;
+            }
+
+            void AddTerm(string whole, string top, string bottom)
+            {
+                if (terms.Count > 0)
+                {
+                    var sign = new ComboBox { VerticalAlignment = VerticalAlignment.Center, MinWidth = 0, FontSize = 20 };
+                    foreach (var symbol in new[] { "+", "−", "×", ":" })
+                    {
+                        sign.Items.Add(symbol);
+                    }
+                    sign.SelectedIndex = 0;
+                    sign.SelectionChanged += (s, e) => Compose();
+                    signs.Add(sign);
+                    row.Children.Add(sign);
+                }
+
+                string name = header + " " + (terms.Count + 1);
+                var cells = new[] { Cell(whole, 58, name + " (1)"), Cell(top, 72, name + " (a)"), Cell(bottom, 72, name + " (b)") };
+                terms.Add(cells);
+
+                var stack = new StackPanel { Spacing = 6 };
+                var rule = new Rectangle { Height = 2 };
+                rule.SetBinding(Shape.FillProperty, new Binding { Source = cells[1], Path = new PropertyPath("Foreground") });
+                stack.Children.Add(cells[1]);
+                stack.Children.Add(rule);
+                stack.Children.Add(cells[2]);
+
+                var term = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
+                term.Children.Add(cells[0]);
+                term.Children.Add(stack);
+                row.Children.Add(term);
+            }
+
+            if (several)
+            {
+                AddTerm("1", "2", "3");
+                AddTerm("", "5", "6");
+            }
+            else
+            {
+                // The example of a single fraction is written "3/4".
+                var parts = line.PlaceholderText.Split('/');
+                AddTerm("", parts[0], parts[parts.Length - 1]);
+            }
+            first = terms[0][0];
+
+            var cellsView = new ScrollViewer
+            {
+                Content = row,
+                HorizontalScrollMode = ScrollMode.Auto,
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+                VerticalScrollMode = ScrollMode.Disabled,
+                VerticalScrollBarVisibility = ScrollBarVisibility.Disabled
+            };
+            var editor = new StackPanel { Spacing = 8 };
+            editor.Children.Add(new TextBlock { Text = header, TextWrapping = TextWrapping.Wrap });
+            editor.Children.Add(cellsView);
+            if (!several)
+            {
+                return editor;
+            }
+
+            var add = new Button { Content = "+ a/b" };
+            var remove = new Button { Content = "− a/b", IsEnabled = false };
+            var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+            buttons.Children.Add(add);
+            buttons.Children.Add(remove);
+            editor.Children.Add(buttons);
+
+            void Count()
+            {
+                add.IsEnabled = terms.Count < MaxTerms;
+                remove.IsEnabled = terms.Count > 2;
+                Compose();
+            }
+            add.Click += (s, e) =>
+            {
+                AddTerm("", "", "");
+                Count();
+            };
+            remove.Click += (s, e) =>
+            {
+                terms.RemoveAt(terms.Count - 1);
+                signs.RemoveAt(signs.Count - 1);
+                // The last term and the sign before it.
+                row.Children.RemoveAt(row.Children.Count - 1);
+                row.Children.RemoveAt(row.Children.Count - 1);
+                Count();
+            };
+
+            var host = new Border { Child = editor };
+            var mode = new ToggleButton { Content = "( ) xⁿ", HorizontalAlignment = HorizontalAlignment.Right };
+            mode.Click += (s, e) =>
+            {
+                bool typed = mode.IsChecked == true;
+                host.Child = typed ? (UIElement)line : editor;
+                if (!typed)
+                {
+                    Compose();
+                }
+            };
+
+            var both = new StackPanel { Spacing = 8 };
+            both.Children.Add(host);
+            both.Children.Add(mode);
+            return both;
+        }
+
         // Draws every "a/b" with a bar, and each step after "=" on a line of its own.
         private static FrameworkElement Stacked(string value, string name)
         {
@@ -664,7 +841,7 @@ namespace CalculatorApp
                 line.Children.Add(new TextBlock
                 {
                     Text = text.Replace(' ', '\u00A0'),
-                    FontSize = 22,
+                    FontSize = 24,
                     VerticalAlignment = VerticalAlignment.Center
                 });
             }
@@ -672,9 +849,9 @@ namespace CalculatorApp
 
         private static FrameworkElement Bar(string top, string bottom)
         {
-            var numerator = new TextBlock { Text = top, FontSize = 20, HorizontalAlignment = HorizontalAlignment.Center };
-            var denominator = new TextBlock { Text = bottom, FontSize = 20, HorizontalAlignment = HorizontalAlignment.Center };
-            var rule = new Rectangle { Height = 1.5, MinWidth = 18 };
+            var numerator = new TextBlock { Text = top, FontSize = 22, HorizontalAlignment = HorizontalAlignment.Center };
+            var denominator = new TextBlock { Text = bottom, FontSize = 22, HorizontalAlignment = HorizontalAlignment.Center };
+            var rule = new Rectangle { Height = 2, MinWidth = 22 };
             rule.SetBinding(Shape.FillProperty, new Binding { Source = numerator, Path = new PropertyPath("Foreground") });
 
             var fraction = new StackPanel { Margin = new Thickness(3, 0, 3, 0), VerticalAlignment = VerticalAlignment.Center };

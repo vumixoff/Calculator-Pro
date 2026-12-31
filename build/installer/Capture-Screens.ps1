@@ -88,7 +88,7 @@ foreach ($size in @(@(1600, 900, 'w'), @(420, 700, 'n'), @(900, 420, 's'))) {
     if (Go 'Date') { Shot "$($size[2])-date-diff"; DateMode; Shot "$($size[2])-date-add"; DateMode; Keys '{UP}' }
 }
 $tools = [ordered]@{
-    Fraction = @(@('1 2/3 + 5/6'), @('3/4', '5/7'))
+    Fraction = @(@('1', '2', '3', '', '5', '6'), @('', '3', '4', '', '5', '7'))
     Algebra = @(@('1','-5','6'), @('2','3','8','1','-1','-1'), @('12 18 30'), @('360'), @('2','3','10'), @('3','2','8'), @('5 4 3 5 5 4'))
     Geometry = @(@('3','4','5'), @('3','4'), @('5'), @('4','6'), @('8','4','3'), @('2','3','4'), @('3','5'), @('3','4'), @('5'))
     Trigonometry = @(@('30'), @('pi/6'), @('0,5'), @('0,5'), @('0,5'), @('1'))
@@ -106,7 +106,7 @@ foreach ($mode in $tools.Keys) {
     }
 }
 Start-Sleep 3; Press-Button 'JournalButton'; Shot 'w-school-journal'; Press-Button 'JournalButton'
-if (Go 'Fraction') { Fill @('1/0'); Shot 'w-Fraction-bad' }
+if (Go 'Fraction') { Fill @('', '1', '0', '', '1', '2'); Shot 'w-Fraction-bad' }
 Size 420 700
 if (Go 'Algebra') { Shot 'n-Algebra' }
 if (Go 'Calculus') { Shot 'n-Calculus' }
@@ -138,7 +138,7 @@ if (Go 'Algebra') { Fill @('1','-5','6'); Shot 'w-english-algebra' }
 $script:step = 'back'; PickLanguage 'Deutsch'
 Restart; Size 1600 900; Press-Button 'TogglePaneButton'; Shot 'w-german-menu'; Press-Button 'TogglePaneButton'; Assert-Alive 'German'
 $script:step = 'new'; PickLanguage 'Kiswahili'
-Restart; Size 1600 900; if (Go 'Fraction') { Fill @('1 2/3 + 5/6'); Shot 'w-swahili-fraction' }; Press-Button 'TogglePaneButton'; Shot 'w-swahili-menu'; Press-Button 'TogglePaneButton'; Assert-Alive 'new language'
+Restart; Size 1600 900; if (Go 'Fraction') { Fill @('1', '2', '3', '', '5', '6'); Shot 'w-swahili-fraction' }; Press-Button 'TogglePaneButton'; Shot 'w-swahili-menu'; Press-Button 'TogglePaneButton'; Assert-Alive 'new language'
 $script:step = 'system'; PickLanguage '{HOME}'
 Restart; Size 1600 900; Shot 'w-russian-again'
 Write-Host "::notice::alive=$(@(Get-Process | Where-Object { $_.ProcessName -like 'Calculator*' }).Count)"
