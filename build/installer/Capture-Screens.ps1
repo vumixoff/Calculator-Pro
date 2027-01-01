@@ -83,6 +83,9 @@ foreach ($press in 1..4) {
 }
 Size 420 700; Press-Button 'KeyboardToggleButton'; Assert-Alive 'keyboard button, narrow'; Shot 'n-keyboard-hidden'; Press-Button 'KeyboardToggleButton'
 Write-Host '::notice::keyboard button pressed six times, app alive'
+$min = (Get-AppxPackageManifest $app).Package.Dependencies.TargetDeviceFamily.MinVersion
+if ([version]$min -gt [version]'10.0.17763.0') { Write-Host "::error::The package needs Windows $min"; exit 1 }
+Write-Host "::notice::The package runs on Windows $min and later"
 # Enter must walk from the numerator to the denominator and on to the next fraction.
 if (Go 'Fraction') {
     $edit = New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit)
