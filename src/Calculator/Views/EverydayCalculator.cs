@@ -686,8 +686,8 @@ namespace CalculatorApp
                 var cell = new TextBox
                 {
                     PlaceholderText = example,
-                    Width = width,
-                    MinWidth = 0,
+                    MinWidth = width,
+                    CornerRadius = new CornerRadius(8),
                     FontSize = 20,
                     MaxLength = 12,
                     TextAlignment = TextAlignment.Center,
@@ -697,6 +697,37 @@ namespace CalculatorApp
                 };
                 AutomationProperties.SetName(cell, name);
                 cell.TextChanged += (s, e) => Compose();
+                cell.KeyDown += (s, e) =>
+                {
+                    bool enter = e.Key == Windows.System.VirtualKey.Enter;
+                    bool up = e.Key == Windows.System.VirtualKey.Up;
+                    if (!enter && !up && e.Key != Windows.System.VirtualKey.Down)
+                    {
+                        return;
+                    }
+
+                    int term = terms.FindIndex(cells => Array.IndexOf(cells, cell) >= 0);
+                    int place = Array.IndexOf(terms[term], cell);
+                    e.Handled = true;
+
+                    // Whole part, numerator, denominator, then the numerator of the next fraction.
+                    if (up)
+                    {
+                        if (place == 2) { terms[term][1].Focus(FocusState.Keyboard); }
+                    }
+                    else if (place < 2 && (enter || place == 1))
+                    {
+                        terms[term][place + 1].Focus(FocusState.Keyboard);
+                    }
+                    else if (enter && term + 1 < terms.Count)
+                    {
+                        terms[term + 1][1].Focus(FocusState.Keyboard);
+                    }
+                    else if (enter)
+                    {
+                        FocusManager.TryMoveFocus(FocusNavigationDirection.Next);
+                    }
+                };
                 return cell;
             }
 
@@ -716,17 +747,17 @@ namespace CalculatorApp
                 }
 
                 string name = header + " " + (terms.Count + 1);
-                var cells = new[] { Cell(whole, 58, name + " (1)"), Cell(top, 72, name + " (a)"), Cell(bottom, 72, name + " (b)") };
+                var cells = new[] { Cell(whole, 56, name + " (1)"), Cell(top, 76, name + " (a)"), Cell(bottom, 76, name + " (b)") };
                 terms.Add(cells);
 
                 var stack = new StackPanel { Spacing = 6 };
-                var rule = new Rectangle { Height = 2 };
+                var rule = new Rectangle { Height = 3, RadiusX = 1.5, RadiusY = 1.5, Margin = new Thickness(-4, 0, -4, 0) };
                 rule.SetBinding(Shape.FillProperty, new Binding { Source = cells[1], Path = new PropertyPath("Foreground") });
                 stack.Children.Add(cells[1]);
                 stack.Children.Add(rule);
                 stack.Children.Add(cells[2]);
 
-                var term = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
+                var term = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, Margin = new Thickness(4, 0, 4, 0) };
                 term.Children.Add(cells[0]);
                 term.Children.Add(stack);
                 row.Children.Add(term);
@@ -812,10 +843,23 @@ namespace CalculatorApp
         {
             var lines = new StackPanel { Spacing = 8, Margin = new Thickness(0, 4, 0, 4) };
             var steps = value.Split(new[] { " = " }, StringSplitOptions.None);
+            var packed = new List<string>();
             for (int i = 0; i < steps.Length; i++)
             {
+                string step = (i > 0 ? "= " : "") + steps[i];
+                if (i > 0 && packed[packed.Count - 1].Length + step.Length <= 24)
+                {
+                    packed[packed.Count - 1] += " " + step;
+                }
+                else
+                {
+                    packed.Add(step);
+                }
+            }
+
+            foreach (string text in packed)
+            {
                 var line = new StackPanel { Orientation = Orientation.Horizontal };
-                string text = (i > 0 ? "= " : "") + steps[i];
                 int done = 0;
                 foreach (Match match in Regex.Matches(text, @"([-−]?)(\d+)/(\d+)"))
                 {

@@ -83,6 +83,18 @@ foreach ($press in 1..4) {
 }
 Size 420 700; Press-Button 'KeyboardToggleButton'; Assert-Alive 'keyboard button, narrow'; Shot 'n-keyboard-hidden'; Press-Button 'KeyboardToggleButton'
 Write-Host '::notice::keyboard button pressed six times, app alive'
+# Enter must walk from the numerator to the denominator and on to the next fraction.
+if (Go 'Fraction') {
+    $edit = New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit)
+    $boxes = @($window.FindAll($Scope::Descendants, $edit) | Where-Object { -not $_.Current.IsOffscreen })
+    [Win]::SetForegroundWindow($handle) | Out-Null
+    $boxes[1].SetFocus(); Start-Sleep 1
+    Keys '3{ENTER}4{ENTER}1{ENTER}6'
+    Shot 'w-enter'
+    $typed = ($boxes | ForEach-Object { $_.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value }) -join ','
+    if ($typed -ne ',3,4,,1,6') { Write-Host "::error::Enter moved wrongly: $typed"; exit 1 }
+    Write-Host '::notice::Enter moves between fraction cells'
+}
 foreach ($size in @(@(1600, 900, 'w'), @(420, 700, 'n'), @(900, 420, 's'))) {
     Size $size[0] $size[1]
     if (Go 'Date') { Shot "$($size[2])-date-diff"; DateMode; Shot "$($size[2])-date-add"; DateMode; Keys '{UP}' }
